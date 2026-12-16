@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-16",
+  "shops": 2389,
+  "statuses": {
+    "listed": 1573,
+    "dead": 131,
+    "duplicate": 38,
+    "ok": 629,
+    "moved": 2,
+    "not-music": 9,
+    "blocked": 7
+  },
+  "crawledRecords": 5481684,
+  "sourceBytes": {
+    "shops": 451863649
+  }
+}
