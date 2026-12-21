@@ -1,3 +1,4 @@
+import { normalize } from './tokenize.js';
 import { releaseKey } from './release-key.js';
 import { splitTitle } from './title.js';
 import { detectFormat } from './format.js';
@@ -84,8 +85,16 @@ export function groupView(group, filters, sort) {
   };
 }
 
-/** Groups in rank order; with `near`, those with a copy in stock in the viewer's country first. */
-export const orderGroups = (views, near) => (near ? [...views.filter((v) => v.local), ...views.filter((v) => !v.local)] : views);
+/**
+ * Groups in rank order; with `near`, those with a copy in stock in the viewer's country first, but never before a record
+ * whose name starts with what was searched ("C/FE"): the viewer's country comes first inside each of the two.
+ */
+export function orderGroups(views, near, query = '') {
+  if (!near) return views;
+  const phrase = normalize(query);
+  const place = (v) => (phrase && normalize(v.group?.title).startsWith(phrase) ? 0 : 2) + (v.local ? 0 : 1);
+  return [...views].sort((a, b) => place(a) - place(b));
+}
 
 /** Totals for the count line: records (groups), copies and shops of what is shown. */
 export function totals(views) {

@@ -54,8 +54,9 @@ vf-price small { font-size: var(--size-xs); font-weight: normal; color: var(--co
   vf-release vf-name > vf-title { flex: 1 1 0; }
   vf-release vf-meta abbr { display: inline; }
   vf-release vf-meta { min-inline-size: 0; overflow: hidden; }
-  vf-release vf-meta > span { flex: none; }
-  vf-release vf-meta > span:first-of-type { flex: 0 1 auto; }
+  /* short of room, the formats give way: never how many shops have it */
+  vf-release vf-meta > :is(span, vf-origin) { flex: none; }
+  vf-release vf-meta > span:nth-of-type(n+2) { flex: 0 1 auto; }
   vf-release vf-meta > span:nth-of-type(3) { display: none; }
 }
 @media (min-width: 90rem) {

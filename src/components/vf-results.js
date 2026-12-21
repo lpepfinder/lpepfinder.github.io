@@ -70,6 +70,7 @@ export class VfResults extends HTMLElement {
 
   /** New result set: heading, empty list. total: matched copies. */
   start(query, total) {
+    this.query = query;
     this.total = total;
     this.shown = 0;
     this.groups = new Map();
@@ -118,7 +119,7 @@ export class VfResults extends HTMLElement {
       if (view) views.push({ group, ...view });
       for (const o of group.offers) if (o.format && (!filters.inStock || o.available)) byFormat.set(o.format, (byFormat.get(o.format) || 0) + 1);
     }
-    const ordered = orderGroups(views, filters.near);
+    const ordered = orderGroups(views, filters.near, this.query);
     const fresh = [];
     const touched = [];
     ordered.forEach((v, index) => {

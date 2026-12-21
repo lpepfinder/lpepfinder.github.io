@@ -81,11 +81,15 @@ test('an artist search shows different albums, one row each', async ({ page }) =
 });
 
 test('a row says how many shops have the record, not cut off by its formats', async ({ page }) => {
-  await page.goto('/');
-  await search(page, 'radiohead');
-  const cut = await page.locator('vf-results ol vf-release vf-meta').evaluateAll((all) => all.slice(0, 8).filter((m) => {
-    const first = m.querySelector('span');
-    return first.getBoundingClientRect().left < m.getBoundingClientRect().left - 1 || first.scrollWidth > first.clientWidth;
-  }).length);
-  expect(cut).toBe(0);
+  for (const q of ['radiohead', 'jazz', 'miles davis']) {
+    await page.goto('/');
+    await search(page, q);
+    const cut = await page.locator('vf-results ol vf-release vf-meta').evaluateAll((all) => all.filter((m) => {
+      // a single copy names its shop, and a long name may end in "…"
+      if (m.closest('vf-release').getAttribute('offers') === '1') return false;
+      const first = m.querySelector('span');
+      return first.getBoundingClientRect().left < m.getBoundingClientRect().left - 1 || first.scrollWidth > first.clientWidth;
+    }).length);
+    expect(cut, q).toBe(0);
+  }
 });

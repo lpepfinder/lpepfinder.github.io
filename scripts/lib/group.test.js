@@ -38,3 +38,11 @@ test('filters drop copies and empty groups; near puts local groups first', () =>
   assert.deepEqual(orderGroups(views, true).map((v) => v.offers[0].shop.id), ['b', 'a']);
   assert.deepEqual(totals(views), { records: 2, copies: 2, shops: 2 });
 });
+
+test('orderGroups: a record named like the search comes before nearer ones that only mention it', () => {
+  const view = (title, local) => ({ group: { title }, local });
+  const views = [view('C/FE – Approaching The Gaz Giant', false), view('Argo, CFE – The Cy Touff Quintet', false), view('Alexander Lucas – Alexander Lucas', true)];
+  const titles = (q) => orderGroups(views, true, q).map((v) => v.group.title.slice(0, 4));
+  assert.deepEqual(titles('C/FE'), ['C/FE', 'Alex', 'Argo']);
+  assert.deepEqual(titles(''), ['Alex', 'C/FE', 'Argo']);
+});
