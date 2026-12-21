@@ -325,8 +325,9 @@ export class VfWatchPage extends HTMLElement {
     this.toggleAttribute('empty', !keys.length);
     // the answer first: how many of your records a shop has today
     const title = document.querySelector('vf-me-head h1');
+    this.plainTitle ??= title?.textContent;
     if (keys.length && title) title.textContent = counts.all.in ? tn('me.inStock', counts.all.in) : t('me.none');
-    else if (title) title.textContent = t('tabMe');
+    else if (title) title.textContent = this.plainTitle;
     this.cards.view = { counts, source: this.source(), empty: !keys.length };
     this.renderTabs(this.views.now.getAttribute('count') * 1 || null);
   }

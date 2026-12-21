@@ -13,7 +13,7 @@ const COMPILATION = /^(?:various|va$|soundtrack|ost$)/;
 export function plain(title) {
   const short = title.replace(/\s*[([{][^)\]}]*[)\]}]?/g, '').split(/\s+[|/]\s+/)[0]
     .replace(/\s+[–-]\s+(?:m|nm|ex|vg|g)\+*$/i, '')
-    .replace(/(?:[\s,–-]+(?:\d{0,2}\s?x?\s?(?:lps?|eps?)|vinyl|records?|album|new|sealed|for sale|(?:7|10|12)(?:"|”|''|\s?inch)))+$/i, '').trim();
+    .replace(/(?:[\s,–-]+(?:\d{0,2}\s?x?\s?(?:lps?|eps?)|1\d0\s?gr?(?:ams?)?\.?|vinyl|records?|album|new|sealed|for sale|(?:7|10|12)(?:"|”|''|\s?inch)))+$/i, '').trim();
   return short || title;
 }
 

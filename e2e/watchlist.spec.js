@@ -14,6 +14,7 @@ test('watchlist: Discogs import, copies of a record, max price, Bought and Undo'
   await page.goto('/me/');
   const watch = page.locator('vf-watch-page');
   await expect(watch).toHaveAttribute('empty');
+  await expect(page.locator('vf-me-head h1')).toHaveText(en.tabMe);
 
   // one sheet for both Discogs lists: its title says which one the username is for
   const title = page.locator('vf-sheet[name="discogs"] header h2');
