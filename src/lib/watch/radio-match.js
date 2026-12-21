@@ -29,14 +29,17 @@ const LOOK_AT = 300;
 /**
  * Candidates for each track, in the radio's order: { track, ref } for a Discogs link,
  * { track, song, groups: [{ key, title, offers }] } for a song found on records in stock.
- * onFound(candidate) as each is found, onProgress(done, total) after each track.
+ * onFound(candidate) as each is found, onProgress(done, total) after each track. `concurrency` tracks are looked at
+ * together: nearly all the time goes to waiting for index files, one after the other for each track.
  */
-export async function matchRadio(tracks, { maxCandidates = 3, onProgress, onFound } = {}) {
+export async function matchRadio(tracks, { maxCandidates = 3, concurrency = 1, onProgress, onFound } = {}) {
   client ??= new SearchClient();
   const out = [];
-  const found = (candidate) => { out.push(candidate); onFound?.(candidate); };
   let done = 0;
-  for (const track of tracks) {
+  let next = 0;
+  const look = async (index) => {
+    const track = tracks[index];
+    const found = (candidate) => { out[index] = candidate; onFound?.(candidate); };
     const ref = discogsRef(track.discogsUrl);
     const song = !ref && songOf(track.title);
     if (ref) found({ track, ref });
@@ -55,6 +58,7 @@ export async function matchRadio(tracks, { maxCandidates = 3, onProgress, onFoun
       }
     }
     onProgress?.(++done, tracks.length);
-  }
-  return out;
+  };
+  await Promise.all(Array.from({ length: concurrency }, async () => { while (next < tracks.length) await look(next++); }));
+  return out.filter(Boolean);
 }

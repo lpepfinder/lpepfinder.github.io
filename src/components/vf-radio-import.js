@@ -63,6 +63,7 @@ export class VfRadioImport extends HTMLElement {
       const known = new Set(Object.values(load().items).flatMap((it) => it.p || []));
       await matchRadio(tracks, {
         maxCandidates: config.radio.maxCandidates,
+        concurrency: config.radio.concurrency,
         onFound: (m) => {
           // asked before, in a search left halfway: its record is in the list already
           if (m.ref) { if (!known.has(m.track.uri)) linked.push(m); }
