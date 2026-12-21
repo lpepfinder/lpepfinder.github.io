@@ -17,6 +17,14 @@
   "navLanguage": "言語",
   "languageFilter": "言語を検索",
   "homeCountriesTitle": "国別のレコード店",
+  "record": {
+    "title": "レコード",
+    "description": "このレコードを扱うすべてのインディペンデント店と価格。",
+    "more": "{artist} のほかのレコード",
+    "missing": "今日このレコードを扱う店はありません",
+    "missingText": "売れてしまった可能性があります。もう一度検索するか、ウォッチして再入荷を確認してください。",
+    "search": "検索する"
+  },
   "home": {
     "title": "インディペンデントのレコード店でレコードを探す",
     "stats": "{shops} 店舗の {records} 枚",

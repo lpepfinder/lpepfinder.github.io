@@ -9,16 +9,21 @@ import { el, listen, unlisten } from './dom.js';
 export class VfShelf extends HTMLElement {
   connectedCallback() {
     listen(this, window, CURRENCY_EVENT, () => this.draw());
+    this.covers();
+    this.draw();
+  }
+
+  disconnectedCallback() { unlisten(this); }
+
+  /** Watch the covers: called again when the records are drawn in the browser. */
+  covers() {
     for (const img of this.querySelectorAll('img')) {
       const others = JSON.parse(img.dataset.others || '[]');
       const next = () => { if (others.length) img.src = others.shift(); else img.replaceWith(el('vf-cover')); };
       img.addEventListener('error', next);
       if (img.complete && img.currentSrc && !img.naturalWidth) next();
     }
-    this.draw();
   }
-
-  disconnectedCallback() { unlisten(this); }
 
   async draw() {
     const table = await rates();

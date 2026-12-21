@@ -17,6 +17,14 @@
   "navLanguage": "Langue",
   "languageFilter": "Trouver une langue",
   "homeCountriesTitle": "Disquaires par pays",
+  "record": {
+    "title": "Disque",
+    "description": "Tous les disquaires indépendants qui ont ce disque, avec leur prix.",
+    "more": "Autres disques de {artist}",
+    "missing": "Aucun disquaire n’a ce disque aujourd’hui",
+    "missingText": "Il a peut-être été vendu. Relancez la recherche, ou suivez-le pour savoir quand il revient.",
+    "search": "Le rechercher"
+  },
   "home": {
     "title": "Trouvez un disque chez un disquaire indépendant",
     "stats": "{records} disques chez {shops} disquaires",

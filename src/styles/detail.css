@@ -4,7 +4,7 @@ vf-detail > :not(img, vf-cover, hgroup) { grid-column: 1 / -1; }
 vf-detail > :is(img, vf-cover) { display: block; inline-size: var(--cover-detail); block-size: var(--cover-detail); border-radius: var(--radius); object-fit: cover; background: var(--color-skeleton) var(--thumb-fallback) center / 80% no-repeat; }
 vf-detail:not(:has(> :is(img, vf-cover))) > hgroup { grid-column: 1 / -1; }
 vf-detail hgroup { align-self: end; }
-vf-detail h2 { margin: 0; font-size: var(--size-xl); overflow-wrap: anywhere; }
+vf-detail hgroup > :is(h1, h2) { margin: 0; font-size: var(--size-xl); overflow-wrap: anywhere; }
 vf-detail hgroup p { margin: var(--space-xs) 0 0; }
 vf-detail[status="empty"] { grid-template-columns: minmax(0, 1fr); color: var(--color-muted); }
 vf-detail > p { margin: 0; }

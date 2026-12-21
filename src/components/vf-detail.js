@@ -31,7 +31,7 @@ function condition(offers) {
  * (the "compare" level): cover, title, price range, condition, actions (Watch, Share, cheapest copy),
  * copies in stock (the first 8, then "Show all"), and the sold out ones in a closed <details>.
  * Set `view` to { group, view, rates, value, checked, search } (search: path of the search page, for the
- * artist link from other pages), or call empty(). Fires "share".
+ * artist link from other pages), or call empty(). Fires "share". On a record's own page: heading="h1", cover="800" (pixels).
  */
 export class VfDetail extends HTMLElement {
   set view(data) {
@@ -57,9 +57,10 @@ export class VfDetail extends HTMLElement {
     const shown = this.all ? inStock : inStock.slice(0, FIRST);
     const cheapest = inStock.length ? v.cheapest : null;
     this.replaceChildren(...[
-      cover(v.offers.find((o) => o.image)?.image, 0),
+      // a new copy's picture is the sleeve itself, a used one's often a photo of it
+      cover((v.offers.find((o) => o.image && !o.used) || v.offers.find((o) => o.image))?.image, 0, { width: Number(this.getAttribute('cover')) || undefined }),
       el('hgroup', {},
-        el('h2', { id: 'detail-title', tabIndex: -1, textContent: title }),
+        el(this.getAttribute('heading') || 'h2', { id: 'detail-title', tabIndex: -1, textContent: title }),
         artist && el('p', { textContent: artist })),
       el('dl', {},
         el('dt', { textContent: t('detail.price') }), el('dd', {}, spread || price(v.cheapest.price, v.cheapest.currency, rates)),
@@ -97,6 +98,6 @@ export class VfDetail extends HTMLElement {
     this.querySelectorAll('vf-offer > a[rel]')[from]?.focus();
   }
 
-  focusTitle() { this.querySelector('h2')?.focus(); }
+  focusTitle() { this.querySelector('#detail-title')?.focus(); }
 }
 customElements.define('vf-detail', VfDetail);

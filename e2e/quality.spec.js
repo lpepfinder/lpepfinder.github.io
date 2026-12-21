@@ -31,6 +31,13 @@ const ADS = ['ins.adsbygoogle'];
 qualityTests([
   { name: 'home', path: '/', touch: 44 },
   { name: 'search', path: '/?q=jazz', touch: 44 },
+  {
+    name: 'record', touch: 44,
+    open: async (page) => {
+      await page.goto('/record/?q=miles+davis+kind+of+blue');
+      await page.locator('vf-record-page[status="ready"]').waitFor();
+    },
+  },
   { name: 'artist', path: `/artist/${artists[0].slug}/`, touch: 44 },
   { name: 'shop', path: `/shop/${shop.id}/`, touch: 44 },
   { name: 'shops', path: '/shops/', touch: 44 },

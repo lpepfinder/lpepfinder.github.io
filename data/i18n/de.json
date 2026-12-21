@@ -17,6 +17,14 @@
   "navLanguage": "Sprache",
   "languageFilter": "Sprache suchen",
   "homeCountriesTitle": "Plattenläden nach Land",
+  "record": {
+    "title": "Platte",
+    "description": "Alle unabhängigen Läden, die diese Platte haben, mit Preis.",
+    "more": "Mehr von {artist}",
+    "missing": "Heute hat kein Laden diese Platte",
+    "missingText": "Vielleicht wurde sie verkauft. Such noch einmal danach oder beobachte sie, um zu erfahren, wann sie wieder da ist.",
+    "search": "Danach suchen"
+  },
   "home": {
     "title": "Finde jede Platte in einem unabhängigen Laden",
     "stats": "{records} Platten in {shops} Läden",

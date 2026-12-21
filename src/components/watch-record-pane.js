@@ -9,7 +9,9 @@ import { formatPrice } from './i18n.js';
 import { toast } from './vf-toast.js';
 import { selected, select, unselect, forget } from './selection.js';
 import { comparable, region } from './viewer.js';
-import { t, formatDay } from './i18n.js';
+import { t, formatDay, localPath } from './i18n.js';
+import { recordHref } from '../lib/search/record.js';
+import { shareLink } from './share.js';
 import { sourcesOf } from '../lib/watch/source.js';
 import { el, attrs, listen } from './dom.js';
 import { findTrack } from '../lib/watch/radio-tracks.js';
@@ -210,11 +212,7 @@ export class WatchRecordPane {
   async share() {
     const it = load().items[this.current];
     if (!it) return;
-    const url = new URL(this.searchHref(this.current, it), location.origin).href;
-    try {
-      if (navigator.share) await navigator.share({ title: it.t, url });
-      else await navigator.clipboard.writeText(url);
-    } catch {}
+    await shareLink(new URL(recordHref(localPath('/record/'), { title: it.t, key: this.current }), location.origin).href, it.t);
   }
 
   fromUrl() {

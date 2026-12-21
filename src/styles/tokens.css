@@ -50,6 +50,7 @@
   --field-min: 10rem;
   --cover-row: 2.5rem;
   --cover-detail: 7.5rem;
+  --cover-page: 32rem;    /* the cover on a record's own page, at most */
   --rail-w: 15rem;
   --list-min: 24rem;
   --detail-min: 26rem;

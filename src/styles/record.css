@@ -1,0 +1,22 @@
+/* /record/: one record on its own page. Phones: a big cover, then the shops; wide screens: the cover beside them. */
+vf-record-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-l); }
+vf-record-page:not([status="ready"]) > :is(vf-detail-pane, section) { display: none; }
+vf-record-page > output { color: var(--color-muted); }
+vf-record-page:is([status="ready"], [status="missing"]) > output { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+vf-record-page vf-detail { grid-template-columns: minmax(0, 1fr); padding-block-start: 0; }
+vf-record-page vf-detail > :is(img, vf-cover) { inline-size: 100%; block-size: auto; max-inline-size: var(--cover-page); aspect-ratio: 1; justify-self: center; background-size: cover; }
+vf-record-page vf-detail h1 { font-size: var(--size-xxl); overflow-wrap: anywhere; }
+vf-record-page vf-detail hgroup p { font-size: var(--size-lg); color: var(--color-muted); }
+vf-record-page vf-detail > menu > li:last-child:has(> a) { flex: 1 1 100%; order: -1; }
+vf-record-page vf-shelf h2 { margin: 0; font-size: var(--size-lg); }
+vf-record-page vf-detail-pane > vf-ad { margin-block: 0; }
+@media (min-width: 48rem) {
+  vf-record-page vf-detail { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto auto auto 1fr; column-gap: var(--space-xl); }
+  vf-record-page vf-detail > :not(img, vf-cover) { grid-column: 2; }
+  vf-record-page vf-detail > :is(img, vf-cover) { grid-area: 1 / 1 / span 6; justify-self: start; position: sticky; inset-block-start: calc(var(--header-h) + var(--space-m)); }
+  vf-record-page vf-detail:not(:has(> :is(img, vf-cover))) > * { grid-column: 1 / -1; }
+  vf-record-page vf-detail > menu > li:last-child:has(> a) { flex: 0 1 auto; }
+}
+vf-record-page > vf-empty { display: grid; justify-items: start; gap: var(--space-sm); }
+vf-record-page > [hidden] { display: none; }
+vf-record-page > vf-empty :is(h1, p) { margin: 0; }

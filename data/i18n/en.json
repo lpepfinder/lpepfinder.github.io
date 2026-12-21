@@ -17,6 +17,14 @@
   "navLanguage": "Language",
   "languageFilter": "Find a language",
   "homeCountriesTitle": "Record shops by country",
+  "record": {
+    "title": "Record",
+    "description": "Every independent shop that has this record, with its price.",
+    "more": "More by {artist}",
+    "missing": "No shop has this record today",
+    "missingText": "It may have been sold. Search for it again, or watch it to know when it’s back.",
+    "search": "Search for it"
+  },
   "home": {
     "title": "Find any record in an independent shop",
     "stats": "{records} records in {shops} shops",

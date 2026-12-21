@@ -1,4 +1,6 @@
-import { t } from './i18n.js';
+import { t, localPath } from './i18n.js';
+import { recordHref } from '../lib/search/record.js';
+import { shareLink } from './share.js';
 import { groupView } from '../lib/search/group.js';
 import { selected, select, unselect, forget } from './selection.js';
 import './vf-sheet.js';
@@ -42,8 +44,15 @@ export class ReleaseDetail {
     });
     this.sheet.addEventListener('dismiss', () => unselect());
     this.sheet.addEventListener('dock', () => this.redock());
-    this.detail.addEventListener('share', () => results.share());
+    this.detail.addEventListener('share', () => this.share());
     listen(results, window, 'vf-popstate', () => this.fromUrl());
+  }
+
+  /** Share the record's own page, not the list it was found in. */
+  async share() {
+    const { title } = this.detail.data.group;
+    const url = new URL(recordHref(localPath('/record/'), { title, key: this.detail.getAttribute('release') }), location.origin).href;
+    if (await shareLink(url, title)) this.results.live.textContent = t('results.linkCopied');
   }
 
   /** A new result set. */

@@ -129,3 +129,13 @@ test('home: one ad, among its records', async ({ page }) => {
   await search(page, 'jazz');
   await expect(ad).toBeHidden();
 });
+
+test('record page: one ad, after the shops that have the record', async ({ page }) => {
+  await page.goto('/record/?q=miles+davis+kind+of+blue');
+  await expect(page.locator('vf-record-page')).toHaveAttribute('status', 'ready');
+  const ad = page.locator(`vf-record-page vf-ad[slot-id="${slots.detail}"]`);
+  await expect(ad).toHaveCount(1);
+  await ad.scrollIntoViewIfNeeded();
+  await touch(page);
+  await expect(ad.locator('ins')).toBeAttached();
+});

@@ -1,0 +1,37 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ad from '../../components/Ad.astro';
+import { t, localeParams, localPath } from '../../lib/i18n.js';
+import { pageTitle } from '../../lib/seo.js';
+
+/**
+ * /record/?q=<its words>&r=<its key>: the page of any record, drawn in the browser from the search index (vf-record-page.js), so
+ * a million records need one page per language and no build time. Every shop that has it, an ad, more by the artist.
+ * Not for search engines: they get the artist pages, which are built.
+ */
+export const getStaticPaths = localeParams;
+const { lang } = Astro.props;
+---
+<Base lang={lang} path="/record/" title={pageTitle(t(lang, 'record.title'))} description={t(lang, 'record.description')} noindex strings={['record']}>
+  <vf-record-page status="loading" aria-busy="true">
+    <vf-detail-pane>
+      <vf-detail status="empty" heading="h1" cover="800"></vf-detail>
+      <Ad lang={lang} place="detail" />
+    </vf-detail-pane>
+    <section aria-labelledby="record-more" hidden>
+      <vf-shelf>
+        <header><h2 id="record-more"></h2><a>{t(lang, 'home.all')}</a></header>
+        <ol aria-labelledby="record-more"></ol>
+      </vf-shelf>
+    </section>
+    <vf-empty hidden>
+      <h1 tabindex="-1">{t(lang, 'record.missing')}</h1>
+      <p>{t(lang, 'record.missingText')}</p>
+      <a href={localPath(lang, '/')} kind="strong">{t(lang, 'record.search')}</a>
+    </vf-empty>
+    <output aria-live="polite">{t(lang, 'searching')}</output>
+  </vf-record-page>
+</Base>
+<script>
+  import '../../components/vf-record-page.js';
+</script>

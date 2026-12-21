@@ -1,14 +1,15 @@
 ---
 import { t, tn, price, localPath } from '../lib/i18n.js';
 import { thumb } from '../lib/thumb.js';
+import { recordHref } from '../lib/search/record.js';
 
 /**
- * A shelf of record covers (<vf-shelf>), each opening the record in the search, with every shop that has it.
+ * A shelf of record covers (<vf-shelf>), each opening the record's page, with every shop that has it.
  * Props: lang, id, title, records ([{ query, key?, artist, title, images, price, currency, shops? | shopName? }]), more ({ href, label }).
  * Prices are drawn again in the viewer's currency (vf-shelf.js).
  */
 const { lang, id, title, records, more, eager = 0 } = Astro.props;
-const href = (r) => `${localPath(lang, '/')}?${new URLSearchParams({ q: r.query, ...(r.key && { r: r.key }) })}`;
+const href = (r) => recordHref(localPath(lang, '/record/'), r);
 ---
 <section aria-labelledby={id}>
   <vf-shelf>

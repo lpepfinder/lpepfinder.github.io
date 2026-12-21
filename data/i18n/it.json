@@ -17,6 +17,14 @@
   "navLanguage": "Lingua",
   "languageFilter": "Cerca una lingua",
   "homeCountriesTitle": "Negozi di dischi per paese",
+  "record": {
+    "title": "Disco",
+    "description": "Tutti i negozi indipendenti che hanno questo disco, con il prezzo.",
+    "more": "Altri dischi di {artist}",
+    "missing": "Oggi nessun negozio ha questo disco",
+    "missingText": "Forse è stato venduto. Cercalo di nuovo o seguilo per sapere quando torna.",
+    "search": "Cercalo"
+  },
   "home": {
     "title": "Trova un disco in un negozio indipendente",
     "stats": "{records} dischi in {shops} negozi",

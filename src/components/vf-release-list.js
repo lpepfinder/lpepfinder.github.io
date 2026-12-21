@@ -60,13 +60,5 @@ export class VfReleaseList extends HTMLElement {
     const value = (o) => comparable(o.price, o.currency, this.rates);
     return { filters: { inStock: false, formats: new Set() }, sort: { country: region, near: false, value } };
   }
-
-  async share() {
-    try {
-      if (navigator.share && matchMedia('(pointer: coarse)').matches) return await navigator.share({ title: document.title, url: location.href });
-      await navigator.clipboard.writeText(location.href);
-      this.live.textContent = t('results.linkCopied');
-    } catch { /* dismissed or blocked */ }
-  }
 }
 customElements.define('vf-release-list', VfReleaseList);
