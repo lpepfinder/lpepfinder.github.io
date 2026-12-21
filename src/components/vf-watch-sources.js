@@ -21,8 +21,8 @@ const SOURCE = { wants: 'discogs', radio: 'radio' };
  * A list's card also says whether it is up to date
  * (Discogs counts checked at most daily, the radio's newest track: sources.js), with Resync when it changed or is
  * old, or Find records when the radio has tracks not read yet. The collection marks records Owned: a card without
- * records to pick. Lists not connected yet are in "Add a list", a menu; with nothing watched, they are cards of
- * their own, each with what it brings and Connect.
+ * records to pick. Lists not connected yet are in "Add a list", a menu; with nothing watched, the wantlist has
+ * its own field (<vf-watch-start>) and the others are cards with what they bring and Connect.
  * Set `view` to { counts: { all: { n, in, shops, fresh }, discogs: { n, in }, … }, source, empty } (vf-watch-page).
  */
 export class VfWatchSources extends HTMLElement {
@@ -42,8 +42,21 @@ export class VfWatchSources extends HTMLElement {
       if (button?.value === 'radio') this.readRadio();
       else if (button) this.resync(button.value);
     });
+    const start = this.parentElement.querySelector('vf-watch-start form');
+    start?.addEventListener('submit', (e) => { e.preventDefault(); this.importWants(start.elements.user.value.trim()); });
     this.render();
     this.check();
+  }
+
+  /** The first screen's field: the wantlist of this username, read in the Discogs sheet, which shows how far it got. */
+  importWants(user) {
+    const sheet = this.closest('vf-watch-page')?.querySelector('vf-sheet[name="discogs"]');
+    const importer = sheet?.querySelector('vf-watch-import');
+    if (!user || !importer) return;
+    importer.kind = 'wants';
+    importer.user.value = user;
+    sheet.open();
+    importer.fromDiscogs();
   }
 
   set view(view) {
@@ -67,9 +80,10 @@ export class VfWatchSources extends HTMLElement {
     const lists = { wants: freshness('wants', s), collection: freshness('collection', s), radio: radioFreshness(s) };
     // a list being read for the first time already has its card, to show how far it got
     for (const kind of Object.keys(lists)) if (!lists[kind] && activity()[kind]) lists[kind] = { state: 'current', handle: s.radio?.handle, at: null };
-    // nothing watched yet: every list as a card that says what it brings
+    // nothing watched yet: the wantlist has the field above (vf-watch-start), the others are cards that say what they bring
+    this.querySelector('h2').textContent = t(empty ? 'me.startMore' : 'me.lists');
     if (empty) {
-      const rows = ['wants', 'collection', 'radio'].map((kind) => (lists[kind] ? this.listCard(kind, lists[kind], s, null, source) : this.none(kind)));
+      const rows = ['wants', 'collection', 'radio'].filter((kind) => kind !== 'wants' || lists[kind]).map((kind) => (lists[kind] ? this.listCard(kind, lists[kind], s, null, source) : this.none(kind)));
       this.list.replaceChildren(...rows.map((row) => el('li', {}, row)));
       return;
     }

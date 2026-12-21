@@ -295,6 +295,8 @@ export class VfWatchPage extends HTMLElement {
       const data = a.querySelector('data');
       data.value = n ?? '';
       data.textContent = n ? formatNumber(n) : '';
+      // no changes since the last visit: one tab less, unless it is the one shown
+      if (a.getAttribute('view') === 'changes') a.parentElement.hidden = !n && a.getAttribute('aria-current') !== 'page';
     }
   }
 
@@ -321,6 +323,10 @@ export class VfWatchPage extends HTMLElement {
       counts[source] = { n: mine.length, in: mine.filter(inStock).length };
     }
     this.toggleAttribute('empty', !keys.length);
+    // the answer first: how many of your records a shop has today
+    const title = document.querySelector('vf-me-head h1');
+    if (keys.length && title) title.textContent = counts.all.in ? tn('me.inStock', counts.all.in) : t('me.none');
+    else if (title) title.textContent = t('tabMe');
     this.cards.view = { counts, source: this.source(), empty: !keys.length };
     this.renderTabs(this.views.now.getAttribute('count') * 1 || null);
   }

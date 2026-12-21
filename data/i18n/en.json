@@ -704,8 +704,15 @@
   "settingsBrowser": "This browser",
   "me": {
     "lists": "Your lists",
-    "empty": "Nothing watched yet. Connect a list above, or",
-    "emptySearch": "watch records from the search (☆)."
+    "startTitle": "Where’s your music?",
+    "startText": "Give your Discogs username once: every day, see which records on your wantlist are in stock, and where.",
+    "startAction": "Find my records",
+    "startMore": "Or start with",
+    "inStock": {
+      "one": "1 of your records is in stock",
+      "other": "{count} of your records are in stock"
+    },
+    "none": "None of your records are in stock today"
   },
   "explore": {
     "intro": "Everything on LP/EP Finder besides the search: what's new in the shops, shops by country, artists, collectors and the open data. {records} records in stock at {shops} shops.",

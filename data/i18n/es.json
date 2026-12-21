@@ -704,8 +704,15 @@
   "settingsBrowser": "Este navegador",
   "me": {
     "lists": "Tus listas",
-    "empty": "Aún no sigues nada. Conecta una lista arriba, o",
-    "emptySearch": "sigue discos desde la búsqueda (☆)."
+    "startTitle": "¿Dónde está tu música?",
+    "startText": "Indica una vez tu usuario de Discogs y mira cada día qué discos de tu wantlist están en stock, y dónde.",
+    "startAction": "Buscar mis discos",
+    "startMore": "O empieza con",
+    "inStock": {
+      "one": "1 de tus discos está en stock",
+      "other": "{count} de tus discos están en stock"
+    },
+    "none": "Hoy ninguno de tus discos está en stock"
   },
   "explore": {
     "intro": "Todo LP/EP Finder además de la búsqueda: lo nuevo en las tiendas, tiendas por país, artistas, coleccionistas y los datos abiertos. {records} discos en stock en {shops} tiendas.",

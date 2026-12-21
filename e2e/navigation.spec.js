@@ -28,9 +28,11 @@ test('tab bar: client-side navigation without reloads, no raw i18n keys; languag
   await expect(page).toHaveURL(/\/shops\/[a-z]{2}\/$/);
   await expect(page.locator('vf-tabbar a[href="/shops/"]')).toHaveAttribute('aria-current', 'true');
 
-  // Settings is the fourth tab
-  await page.locator('vf-tabbar a[href="/settings/"]').click();
-  await expect(page.locator('vf-tabbar a[href="/settings/"]')).toHaveAttribute('aria-current', 'page');
+  // Settings opens from the foot of Me, whose tab stays lit
+  await page.locator('vf-tabbar a[href="/me/"]').click();
+  await page.locator('vf-me-more a[href="/settings/"]').click();
+  await expect(page).toHaveURL(/\/settings\/$/);
+  await expect(page.locator('vf-tabbar a[href="/me/"]')).toHaveAttribute('aria-current', 'true');
   await page.locator('vf-settings-rows button[value="language"]').click();
   await expect(page.locator('vf-languages a[hreflang="fr"]')).toBeVisible();
   await page.locator('vf-languages a[hreflang="fr"]').click();
@@ -63,7 +65,7 @@ test('moved pages: /more/, /watch/, /explore/ and /u/ (and their translations) s
   await expect(page.locator('vf-sheet[name="transfer"]')).toHaveAttribute('open', '');
   await page.goto('/fr/watch/');
   await expect(page).toHaveURL(/\/fr\/me\/$/);
-  await expect(page.locator('vf-me-head h1')).toBeVisible();
+  await expect(page.locator('vf-watch-start h2')).toBeVisible();
   await page.goto('/de/explore/');
   await expect(page).toHaveURL(/\/de\/$/);
   await expect(page.locator('vf-results')).toBeAttached();

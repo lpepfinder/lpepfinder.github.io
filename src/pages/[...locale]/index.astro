@@ -55,7 +55,7 @@ const ld = [{
     <vf-invite>
       <h2 id="home-wants">{t(lang, 'home.wants')}</h2>
       <p>{t(lang, 'home.wantsText')}</p>
-      <a href={localPath(lang, '/me/')} role="button">{t(lang, 'home.wantsAction')}</a>
+      <a href={localPath(lang, '/me/')} kind="strong">{t(lang, 'home.wantsAction')}</a>
     </vf-invite>
   </section>
   {c.artists.length > 0 && (

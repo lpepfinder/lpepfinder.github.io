@@ -9,7 +9,7 @@ audience: users
 
 LP/EP Finder has no accounts. Your list (the records you watch, your Discogs lists, your radio, your filters) is kept in your browser, nowhere else. Nothing about you is stored on our side.
 
-- **Another device**: **Settings › Move to another device › Download my list** makes a file; open it in the other browser with **Open a file**. Opening a file adds its records to the list there.
+- **Another device**: **Me › Settings › Move to another device › Download my list** makes a file; open it in the other browser with **Open a file**. Opening a file adds its records to the list there.
 - **A Discogs wantlist** can also be imported again by its username on any device.
 - **Clearing your browser's site data** clears the list: download it first if you want to keep it.
 

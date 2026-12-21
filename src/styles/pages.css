@@ -84,7 +84,7 @@ vf-shop-card > a { grid-area: name; }
 vf-shop-card > span { grid-area: meta; }
 vf-grid li > vf-shop-card::after { grid-area: go; align-self: center; }
 vf-shop-card[searchable="false"] > a { color: var(--color-muted); font-weight: normal; }
-/* <vf-settings>: the Settings tab, settings of this browser then links, as an app screen; its groups side by side
+/* <vf-settings>: the Settings page (from Me), settings of this browser then links, as an app screen; its groups side by side
    as the screen widens */
 vf-settings { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--menu-min)), 1fr)); gap: var(--space-l) var(--space-xl); align-items: start; }
 vf-settings > :is(h1, p) { grid-column: 1 / -1; }

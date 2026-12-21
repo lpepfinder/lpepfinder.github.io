@@ -151,8 +151,23 @@ vf-source[busy="review"] > small { color: var(--color-watching); }
 
 /* empty list: the start screen alone, with the import form */
 vf-watch-start, vf-watch-start > *, vf-watch-import, vf-watch-import > * { min-inline-size: 0; }
-vf-watch-start { display: block; max-inline-size: var(--measure); color: var(--color-muted); }
-vf-watch-start p { margin: 0; }
+vf-watch-start { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); margin-block-end: var(--space-m); }
+vf-watch-start h2 { font-size: var(--size-xxl); line-height: var(--line-height-tight); }
+vf-watch-start p { margin: 0; max-inline-size: var(--measure); }
+vf-watch-start form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-s); max-inline-size: var(--hero-w); }
+vf-watch-start label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+vf-watch-start :is(input, button) { min-block-size: var(--hero-input-h); border-radius: var(--radius-pill); }
+vf-watch-start input { padding-inline: var(--space-l); }
+vf-watch-start button { justify-content: center; padding-inline: var(--space-l); font-weight: var(--weight-semi); }
+@media (min-width: 40rem) { vf-watch-start form { grid-template-columns: minmax(0, 1fr) auto; } }
+/* the question is the first screen's title: the page's own is for assistive tech */
+vf-app:has(vf-watch-page[empty]) vf-me-head { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+vf-watch-page[empty] vf-watch-sources > h2 { margin-block-end: var(--space-s); font-size: var(--size-base); }
+/* the foot of the page: the way to Settings */
+vf-me-more { display: block; margin-block-start: var(--space-l); border-block-start: var(--hairline) solid var(--color-line); }
+vf-me-more > a { display: flex; align-items: center; gap: var(--space-sm); min-block-size: var(--row-h); color: inherit; text-decoration: none; }
+vf-me-more > a > span { flex: 1; }
+vf-me-more > a::after { content: ""; flex: none; inline-size: var(--icon-size); block-size: var(--icon-size); background: var(--color-muted); mask: var(--icon-next) center / contain no-repeat; }
 vf-watch-page:not([empty]) > vf-watch-start, vf-watch-page[empty] > :is(nav, vf-watch-filters, vf-watch-available, vf-watch-now, vf-watch-changes, vf-watch-all) { display: none; }
 
 /* the import form (start screen and Discogs sheet) */
@@ -229,7 +244,7 @@ vf-watch-all >
 vf-watch-page > nav ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 vf-watch-page > nav li { flex: none; }
 @media (max-width: 40rem) { vf-watch-page > nav a { padding-inline: var(--space-s); } }
-/* small phones: the four tabs fit without their icons */
+/* small phones: the tabs fit without their icons */
 @media (max-width: 30rem) { vf-watch-page > nav a > vf-icon { display: none; } }
 
 /* the record's pane, one scrolling body of the sheet: why it's on the list, its copies, then its own settings

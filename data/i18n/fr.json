@@ -704,8 +704,15 @@
   "settingsBrowser": "Ce navigateur",
   "me": {
     "lists": "Vos listes",
-    "empty": "Rien de suivi pour l’instant. Connectez une liste ci-dessus, ou",
-    "emptySearch": "suivez des disques depuis la recherche (☆)."
+    "startTitle": "Où est votre musique ?",
+    "startText": "Donnez une fois votre nom d’utilisateur Discogs : chaque jour, voyez quels disques de votre wantlist sont en stock, et où.",
+    "startAction": "Trouver mes disques",
+    "startMore": "Ou commencez avec",
+    "inStock": {
+      "one": "1 de vos disques est en stock",
+      "other": "{count} de vos disques sont en stock"
+    },
+    "none": "Aucun de vos disques n’est en stock aujourd’hui"
   },
   "explore": {
     "intro": "Tout LP/EP Finder hors recherche : les nouveautés des disquaires, les disquaires par pays, les artistes, les collectionneurs et les données ouvertes. {records} disques en stock chez {shops} disquaires.",

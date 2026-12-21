@@ -10,7 +10,6 @@ The owner finds the site messy and wants it to lean toward diggers: people explo
 - Dig, the digger's page, is four buttons halfway down Explore, under a heading.
 - Search results say what and how much, but not where. The shop's name is small and grey, and its country is a flag on some rows only. "Ships to me" is a filter in a sheet.
 - Explore ends in a pile of links: collectors, data status, JSON, llms.txt, Atom, docs.
-- Settings, used once, has one of the four tabs.
 
 The idea: the site answers "where can I find records like this, near me or shipping to me?" The place comes first, then the crate, then the record.
 
@@ -22,7 +21,7 @@ Dig as it is (every new record, back in stock or cheaper, in every shop, as a co
 |---|---|---|
 | **Search** (home) | The field on top. Empty, it shows what's new for you (records from your lists in stock, new at the shops you follow, new near you), recent searches and popular artists. Results lead with the place: the nearest shop, or "ships to you", then the price. | Home, popular artists, Dig's "Your records" |
 | **Shops** | Where the shops are: near me (a list by distance; a map later, see below), then by city and by country. A shop's page leads with what's new there this week, then everything in stock, with **Follow**. | Shops by country, cities, Dig's new arrivals per shop |
-| **Me** | Your lists, as today, plus the shops you follow. Settings go in its ⋯ menu. | Settings tab |
+| **Me** | Your lists, as today, plus the shops you follow. Settings open from its foot (done 2026-12-21). | Settings tab |
 
 Explore goes away, redirected to Search like `/more/` and `/watch/` before. The Dig crates leave the navigation, but the new arrivals stay whole for robots and agents: `dig.json` and the static `/new/` pages per country and format, which search engines index, linked from the footer instead of a tab. Their data links (status, JSON, llms.txt, docs) move to one footer line on every page and to About.
 
@@ -45,7 +44,7 @@ OpenStreetMap already brings 718 of the 2,399 shops (monthly discovery, `scripts
 ### Order
 
 0. **Before anything: the index to R2.** The site is 853 MB (health issue #9). Deploys stop at 900 MB, and the site grows about 11 MB a day, so that's a few days away. The steps are in "Hosting" below and wait on the owner: R2 enabled, an API token, DNS. A stopgap meanwhile: `ledger.watchDays` 3 → 2 frees 20–40 MB.
-1. **New for you, new this week**: Search's empty state shows "new for you" (the watchlist's records in stock and new, then "most wanted"); a shop's page leads with what's new there this week. The tabs are done (2026-11-22: Search, Shops, Me, Settings; Explore redirected to Search; its data links in Settings; no page max-width).
+1. **New for you, new this week**: Search's empty state shows "new for you" (the watchlist's records in stock and new, then "most wanted"); a shop's page leads with what's new there this week. The tabs are done (Search, Shops, Me; Explore redirected to Search; its data links in Settings; no page max-width).
 2. **"Where I dig" without the map**: country, region and ships-to-me, which the browser already knows. Search results and "new for you" lead with the place.
 3. **Shop coordinates**, then "near me" in Search, Shops and "new for you".
 4. **Follow a shop**, its new records in "new for you".

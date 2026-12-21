@@ -12,8 +12,8 @@ import { pageTitle } from '../../lib/seo.js';
  * Me (/me/, was /watch/), mobile first: the title, then
  * the overview: one card per place the records come from (all of them, the Discogs wantlist, a radio, the search),
  * each with how many are watched and in stock, picked to show only its records in every view, and "Add a list" for
- * the lists not connected (all of them as cards while nothing is watched); then four tabs with counts (in stock,
- * shops, changes, all), filter chips, and the records in stock as search rows whose copies open in a detail pane.
+ * the lists not connected; while nothing is watched, one field (the Discogs username) and the other ways to start; then four tabs with counts (in stock,
+ * shops, changes when there are some, all), filter chips, and the records in stock as search rows whose copies open in a detail pane.
  */
 export const getStaticPaths = localeParams;
 const { lang } = Astro.props;
@@ -22,7 +22,7 @@ const sorts = ['new', 'price', 'price-desc', 'rare', 'rating', 'title'];
 // ads only among records in stock (vf-watch-page.js), never on an empty list
 const ads = settings.ads.enabled && settings.ads.slots.list;
 ---
-<Base lang={lang} path="/me/" title={pageTitle(t(lang, 'tabMe'))} description={t(lang, 'watchPage.description')} noindex strings={['watchPage', 'radio', 'sources', 'legacy']}>
+<Base lang={lang} path="/me/" title={pageTitle(t(lang, 'tabMe'))} description={t(lang, 'watchPage.description')} noindex strings={['me', 'watchPage', 'radio', 'sources', 'legacy']}>
   <vf-watch-shared hidden>
     <h2>{t(lang, 'watchPage.sharedTitle')}</h2>
     <p></p>
@@ -39,14 +39,20 @@ const ads = settings.ads.enabled && settings.ads.slots.list;
     <output aria-live="polite"></output>
   </vf-legacy-profiles>
   <vf-watch-page status="idle" view="available" search={localPath(lang, '/')} empty>
+    <!-- nothing watched yet: one question, one field; the import runs in the Discogs sheet (vf-watch-sources.js) -->
+    <vf-watch-start>
+      <h2>{t(lang, 'me.startTitle')}</h2>
+      <p>{t(lang, 'me.startText')}</p>
+      <form>
+        <label for="start-user">{t(lang, 'watchPage.discogsUser')}</label>
+        <input id="start-user" name="user" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder={t(lang, 'watchPage.discogsUser')}>
+        <button type="submit" kind="strong">{t(lang, 'me.startAction')}</button>
+      </form>
+    </vf-watch-start>
     <vf-watch-sources>
       <h2 id="my-lists">{t(lang, 'me.lists')}</h2>
       <ul aria-labelledby="my-lists"></ul>
     </vf-watch-sources>
-    <!-- nothing watched yet: the lists above connect one; any record of the search can be watched too -->
-    <vf-watch-start>
-      <p>{t(lang, 'me.empty')} <a href={localPath(lang, '/')}>{t(lang, 'me.emptySearch')}</a></p>
-    </vf-watch-start>
     <Sheet lang={lang} name="discogs" mode="bottom" title={t(lang, 'watchPage.discogsTitle')}>
       <vf-sheet-body><WatchImport lang={lang} id="sheet" /></vf-sheet-body>
     </Sheet>
@@ -152,6 +158,9 @@ const ads = settings.ads.enabled && settings.ads.slots.list;
       <button type="button" name="more" kind="secondary" hidden></button>
     </vf-watch-all>
   </vf-watch-page>
+  <vf-me-more>
+    <a href={localPath(lang, '/settings/')}><vf-icon name="settings"></vf-icon><span>{t(lang, 'tabSettings')}</span></a>
+  </vf-me-more>
 </Base>
 <script>
   import '../../components/vf-watch-page.js';

@@ -23,10 +23,10 @@ vf-shelf > ol > li { min-inline-size: 0; }
 /* an invitation: one question, one line, one button */
 vf-invite { display: grid; gap: var(--space-xs) var(--space-l); padding: var(--space-m); background: var(--color-surface); border: var(--hairline) solid var(--color-line); border-radius: var(--radius); }
 vf-invite > p { margin: 0; color: var(--color-muted); }
-vf-invite > a[role="button"] { display: grid; place-items: center; min-block-size: var(--tap); margin-block-start: var(--space-s); padding-inline: var(--space-l); border-radius: var(--radius-pill); background: var(--color-chip-on); color: var(--color-chip-on-fg); font-weight: var(--weight-semi); text-decoration: none; text-align: center; }
+vf-invite > a[kind="strong"] { display: grid; place-items: center; min-block-size: var(--tap); margin-block-start: var(--space-s); padding-inline: var(--space-l); border-radius: var(--radius-pill); font-weight: var(--weight-semi); text-decoration: none; text-align: center; }
 @media (min-width: 48rem) {
   vf-invite { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: var(--space-l); }
-  vf-invite > a[role="button"] { grid-area: 1 / 2 / span 2; margin: 0; }
+  vf-invite > a[kind="strong"] { grid-area: 1 / 2 / span 2; margin: 0; }
 }
 
 /* recent searches: chips with a small × each, then a quiet "Clear" */

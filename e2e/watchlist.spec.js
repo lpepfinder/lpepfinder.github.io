@@ -1,5 +1,5 @@
 import { test, expect, RAW_KEY } from './fixtures.js';
-import { wantsFromSite, discogsPage } from './wants.js';
+import { wantsFromSite, discogsPage, startWantlist } from './wants.js';
 import en from '../data/i18n/en.json' with { type: 'json' };
 
 const USER = 'e2e-collector';
@@ -20,14 +20,13 @@ test('watchlist: Discogs import, copies of a record, max price, Bought and Undo'
   await page.locator('vf-source[kind="collection"] button[name="connect"]').click();
   await expect(title).toHaveText(en.watchPage.collectionTitle);
   await page.keyboard.press('Escape');
-  await page.locator('vf-source[kind="wants"] button[name="connect"]').click();
+  const start = await startWantlist(page, USER);
   await expect(title).toHaveText(en.watchPage.discogsTitle);
-  const start = page.locator('vf-sheet[name="discogs"] vf-watch-import');
-  await start.locator('input[name="user"]').fill(USER);
-  await start.locator('button[type="submit"]').click();
   await expect(start).toHaveAttribute('status', 'done');
   await page.keyboard.press('Escape');
   await expect(watch).not.toHaveAttribute('empty');
+  // the page's title is the answer: how many are in stock
+  await expect(page.locator('vf-me-head h1')).toHaveText(en.me.inStock.other.replace('{count}', String(wants.length)));
   await expect(watch).toHaveAttribute('status', 'done');
 
   // show every record in stock, wherever the shop ships
@@ -87,10 +86,7 @@ test('watchlist: a record found for a radio track shows the track, with Listen; 
   await page.route('https://www.youtube-nocookie.com/**', (route) => { youtube.push(route.request().url()); return route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>player</title>' }); });
   await page.route('https://api.discogs.com/**', (route) => route.fulfill({ json: discogsPage(wants) }));
   await page.goto('/me/');
-  await page.locator('vf-source[kind="wants"] button[name="connect"]').click();
-  const start = page.locator('vf-sheet[name="discogs"] vf-watch-import');
-  await start.locator('input[name="user"]').fill(USER);
-  await start.locator('button[type="submit"]').click();
+  const start = await startWantlist(page, USER);
   await expect(start).toHaveAttribute('status', 'done');
 
   // every record linked to a track of a radio kept in this browser (radio-tracks.js); written before the

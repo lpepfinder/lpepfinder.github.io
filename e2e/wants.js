@@ -44,3 +44,11 @@ export const discogsPage = (wants) => ({
   pagination: { page: 1, pages: 1, per_page: 100, items: wants.length },
   wants: wants.map((w) => ({ id: w.id, rating: 0, basic_information: { id: w.id, title: w.title, artists: [], labels: [], thumb: '' } })),
 });
+
+/** Import a Discogs wantlist from the first screen of /me/ (the page is open, nothing watched): returns the importer, in its sheet. */
+export async function startWantlist(page, user) {
+  const form = page.locator('vf-watch-start form');
+  await form.locator('input[name="user"]').fill(user);
+  await form.locator('button[type="submit"]').click();
+  return page.locator('vf-sheet[name="discogs"] vf-watch-import');
+}

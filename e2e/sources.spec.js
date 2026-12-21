@@ -1,5 +1,5 @@
 import { test, expect } from './fixtures.js';
-import { wantsFromSite, discogsPage } from './wants.js';
+import { wantsFromSite, discogsPage, startWantlist } from './wants.js';
 import en from '../data/i18n/en.json' with { type: 'json' };
 
 const USER = 'e2e-sources';
@@ -16,10 +16,7 @@ test('sources: a wantlist that changed on Discogs offers Resync, which brings it
     return route.fulfill({ json: body });
   });
   await page.goto('/me/');
-  await page.locator('vf-source[kind="wants"] button[name="connect"]').click();
-  const start = page.locator('vf-sheet[name="discogs"] vf-watch-import');
-  await start.locator('input[name="user"]').fill(USER);
-  await start.locator('button[type="submit"]').click();
+  const start = await startWantlist(page, USER);
   await expect(start).toHaveAttribute('status', 'done');
   await page.keyboard.press('Escape');
 
@@ -61,10 +58,7 @@ test('sources: a radio read once shows its tracks, and offers Resync when tracks
   // a watchlist to start from
   await page.route('https://api.discogs.com/**', (route) => route.fulfill({ json: discogsPage(wants) }));
   await page.goto('/me/');
-  await page.locator('vf-source[kind="wants"] button[name="connect"]').click();
-  const start = page.locator('vf-sheet[name="discogs"] vf-watch-import');
-  await start.locator('input[name="user"]').fill(USER);
-  await start.locator('button[type="submit"]').click();
+  const start = await startWantlist(page, USER);
   await expect(start).toHaveAttribute('status', 'done');
   await page.keyboard.press('Escape');
 
@@ -162,10 +156,8 @@ test('sources: an import shows its progress on the card with the sheet closed; t
     return route.fulfill({ json: discogsPage(wants) });
   });
   await page.goto('/me/');
-  await page.locator('vf-source[kind="wants"] button[name="connect"]').click();
+  await startWantlist(page, USER);
   const sheet = page.locator('vf-sheet[name="discogs"]');
-  await sheet.locator('input[name="user"]').fill(USER);
-  await sheet.locator('button[type="submit"]').click();
   await page.keyboard.press('Escape');
   await expect(sheet).not.toHaveAttribute('open');
 
@@ -197,8 +189,8 @@ test('sources: an import shows its progress on the card with the sheet closed; t
   await card.locator('vf-menu > button').click();
   await card.getByRole('button', { name: en.sources.forget }).click();
   await expect(toast).toContainText(en.sources.forgotten.other.replace('{count}', String(wants.length)).replace('{name}', `Discogs wantlist · ${USER}`));
-  // nothing left: the start screen, where the wantlist offers Connect again
-  await expect(card.locator('button[name="connect"]')).toBeVisible();
+  // nothing left: the start screen, with its one field
+  await expect(page.locator('vf-watch-start input[name="user"]')).toBeVisible();
   await toast.getByRole('button', { name: en.watchPage.undo }).click();
   await expect(card).toHaveAttribute('state', 'current');
   await expect(all).toContainText(watched);

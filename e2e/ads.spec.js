@@ -1,6 +1,6 @@
 import config from '../data/config.json' with { type: 'json' };
 import { test, expect, search } from './fixtures.js';
-import { wantsFromSite, discogsPage } from './wants.js';
+import { wantsFromSite, discogsPage, startWantlist } from './wants.js';
 import en from '../data/i18n/en.json' with { type: 'json' };
 
 /** Google's script is mocked: it counts its loads and the units it is asked to fill. */
@@ -108,10 +108,7 @@ test('Me: ads among the records in stock of a list, none on an empty one', async
   await page.route('https://api.discogs.com/**', (route) => route.fulfill({ json: discogsPage(wantsFromSite(count)) }));
   await page.goto('/me/');
   await expect(page.locator('vf-ad:visible')).toHaveCount(0);
-  await page.locator('vf-source[kind="wants"] button[name="connect"]').click();
-  const start = page.locator('vf-sheet[name="discogs"] vf-watch-import');
-  await start.locator('input[name="user"]').fill('e2e-ads');
-  await start.locator('button[type="submit"]').click();
+  const start = await startWantlist(page, 'e2e-ads');
   await expect(start).toHaveAttribute('status', 'done');
   await page.keyboard.press('Escape');
   await expect(page.locator('vf-watch-page')).toHaveAttribute('status', 'done');

@@ -9,7 +9,7 @@ The watchlist is on the **Me** tab (`/me/`). It answers one question: which of t
 
 ## Bring your Discogs wantlist
 
-- **By username**: type your Discogs username and press Import. Your wantlist must be public on Discogs. It's read page by page (Discogs allows a few requests a minute without an account): 10,000 wants take about 5 minutes, and the first results show in seconds.
+- **By username**: type your Discogs username and press **Find my records**. Your wantlist must be public on Discogs. It's read page by page (Discogs allows a few requests a minute without an account): 10,000 wants take about 5 minutes, and the first results show in seconds.
 - **From a file**: on Discogs, Wantlist → Export gives a CSV file; upload it. This works for private wantlists too.
 - **Again later**: importing the same username again syncs: new wants are added, wants you removed on Discogs leave the watchlist (records you added from the search stay).
 - **Is it up to date?** At the top of the page, each list has a card: your Discogs wantlist and collection say when they were read. Once a day, the page asks Discogs how many records each list holds now: one light request per list, the first page of one record. When the count differs, the row says how many more or fewer there are on Discogs and offers **Resync**; a list read more than 30 days ago gets Resync too, since a want swapped for another doesn't change the count.
@@ -33,9 +33,9 @@ A want matches shop listings two ways:
 
 ## The overview
 
-The top of the page is one card per place your records come from: all your records, your Discogs wantlist, your radio, and the records you added from the search. Each says how many are in stock now and how many you watch; the card of all records adds how many shops have them and how many were found since your last visit. Tap a card to see only its records, in every view; the source is in the address (`?source=discogs`, `radio` or `search`), so a filtered view can be bookmarked. Lists you haven't connected are under **Add a list**. On a phone the cards are one row you swipe.
+The page's title is the answer: how many of your records are in stock today. Under it is one card per place your records come from: all your records, your Discogs wantlist, your radio, and the records you added from the search. Each says how many are in stock now and how many you watch; the card of all records adds how many shops have them and how many were found since your last visit. Tap a card to see only its records, in every view; the source is in the address (`?source=discogs`, `radio` or `search`), so a filtered view can be bookmarked. Lists you haven't connected are under **Add a list**. On a phone the cards are one row you swipe.
 
-Each connected list has its own **⋯**: Sync now, Disconnect (its records stay) and Remove its records, each undone from the message that follows. While a list is being read, its card shows how far it got, even with its sheet closed. The **Settings** tab holds the rest: language, prices in (the currency), moving the list to another device.
+Each connected list has its own **⋯**: Sync now, Disconnect (its records stay) and Remove its records, each undone from the message that follows. While a list is being read, its card shows how far it got, even with its sheet closed. **Settings**, at the foot of the page, holds the rest: language, prices in (the currency), moving the list to another device.
 
 ## The views
 

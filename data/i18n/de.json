@@ -704,8 +704,15 @@
   "settingsBrowser": "Dieser Browser",
   "me": {
     "lists": "Deine Listen",
-    "empty": "Noch nichts beobachtet. Verbinde oben eine Liste oder",
-    "emptySearch": "beobachte Platten aus der Suche (☆)."
+    "startTitle": "Wo ist deine Musik?",
+    "startText": "Gib einmal deinen Discogs-Namen an und sieh jeden Tag, welche Platten deiner Wantlist vorrätig sind, und wo.",
+    "startAction": "Meine Platten finden",
+    "startMore": "Oder beginne mit",
+    "inStock": {
+      "one": "1 deiner Platten ist vorrätig",
+      "other": "{count} deiner Platten sind vorrätig"
+    },
+    "none": "Heute ist keine deiner Platten vorrätig"
   },
   "explore": {
     "intro": "Alles auf LP/EP Finder außer der Suche: Neues in den Läden, Läden nach Land, Künstler, Sammler und die offenen Daten. {records} Platten auf Lager in {shops} Läden.",
