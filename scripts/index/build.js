@@ -6,6 +6,7 @@ import { readJson, writeJson } from '../lib/json.js';
 import { loadCatalog, sortDocs } from './catalog.js';
 import { buildSearchIndex, writeStatic } from './search-index.js';
 import { buildSiteData, artistList } from './site-data.js';
+import { popularRecords } from './popular.js';
 import { today } from '../ledger/day.js';
 import { updateLedger } from '../ledger/update.js';
 import { crawlDays } from '../ledger/crawl-days.js';
@@ -78,7 +79,7 @@ const lastCrawl = Object.fromEntries(Object.entries(ledger.meta.shops).map(([id,
 const meta = buildSearchIndex({ ...catalog, docs, outDir, docsPerChunk: config.search.docsPerChunk, lastCrawl });
 // customs zones (CMS-editable) for the browser: same zone or import
 writeJson(path.join(PUBLIC, 'regions.json'), readJson(path.join(DATA, 'regions.json')));
-const siteData = buildSiteData({ ...catalog, seo: config.seo });
+const siteData = { ...buildSiteData({ ...catalog, seo: config.seo }), popular: popularRecords({ docs: catalog.docs, shops: catalog.shops, rates, max: config.seo.homeRecords }) };
 writeJson(path.join(GENERATED, 'site-data.json'), siteData);
 writeStatic(path.join(outDir, 'artists.json'), JSON.stringify(artistList(siteData.artists, config.search.maxArtists)));
 console.log('index built in', Math.round((Date.now() - t0) / 1000), 's', meta, 'artist pages:', siteData.artists.length);

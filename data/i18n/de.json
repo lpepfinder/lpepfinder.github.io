@@ -17,6 +17,16 @@
   "navLanguage": "Sprache",
   "languageFilter": "Sprache suchen",
   "homeCountriesTitle": "Plattenläden nach Land",
+  "home": {
+    "title": "Finde jede Platte in einem unabhängigen Laden",
+    "stats": "{records} Platten in {shops} Läden",
+    "popular": "In den meisten Läden",
+    "fresh": "Neu in den Läden",
+    "all": "Alle ansehen",
+    "wants": "Welche deiner gesuchten Platten sind vorrätig?",
+    "wantsText": "Dein Discogs-Name genügt, ohne Konto.",
+    "wantsAction": "Meine Wantlist prüfen"
+  },
   "homeArtistsTitle": "Beliebte Künstler auf Lager",
   "shopsTitle": "Unabhängige Plattenläden",
   "shopsIntro": "{shops} Plattenläden mit Onlineshop in {countries} Ländern.",

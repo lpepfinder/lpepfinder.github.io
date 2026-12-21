@@ -17,6 +17,16 @@
   "navLanguage": "Language",
   "languageFilter": "Find a language",
   "homeCountriesTitle": "Record shops by country",
+  "home": {
+    "title": "Find any record in an independent shop",
+    "stats": "{records} records in {shops} shops",
+    "popular": "In the most shops",
+    "fresh": "New in the shops",
+    "all": "See all",
+    "wants": "Which of your wants are in stock?",
+    "wantsText": "Your Discogs username is enough, no account.",
+    "wantsAction": "Check my wantlist"
+  },
   "homeArtistsTitle": "Popular artists in stock",
   "shopsTitle": "Independent record shops",
   "shopsIntro": "{shops} record shops with an online store, in {countries} countries.",

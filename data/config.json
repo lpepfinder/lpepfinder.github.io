@@ -17,7 +17,7 @@
   "defaultLanguage": "en",
   "repository": "https://github.com/lpepfinder/lpepfinder.github.io",
   "ads": {
-    "description": "Google AdSense, with the consent message set in AdSense (Privacy & messaging) for the EEA, UK and Switzerland. Only on pages with content: artist, shop, country, city and new arrivals pages (the `ads` prop of Base.astro) a search with results, and Me (/me/) once records of the list are in stock; never on the empty home, an empty list, settings, the status page or a 404. `enabled` turns all ads on or off; `lazy` adds the script (src/components/ads.js) on the first interaction or `delayMs` after load, so it never delays the first paint or search; `adsenseClient` is the publisher id, also written to /ads.txt. `slots`: the ids of the ad units made in AdSense (Ads, By ad unit, Display ads: the number in data-ad-slot), `list` in a list of records after `listAfter` rows, then every `listEvery` rows, at most `listMax` times, `end` at the end of a page, `detail` at the end of a record's detail; an empty id shows no unit there. `nearMargin`: how far from the screen a unit asks for its ad.",
+    "description": "Google AdSense, with the consent message set in AdSense (Privacy & messaging) for the EEA, UK and Switzerland. Only on pages with content: artist, shop, country, city and new arrivals pages (the `ads` prop of Base.astro) a search with results, the home page once it has records, and Me (/me/) once records of the list are in stock; never on an empty list, settings, the status page or a 404. `enabled` turns all ads on or off; `lazy` adds the script (src/components/ads.js) on the first interaction or `delayMs` after load, so it never delays the first paint or search; `adsenseClient` is the publisher id, also written to /ads.txt. `slots`: the ids of the ad units made in AdSense (Ads, By ad unit, Display ads: the number in data-ad-slot), `list` in a list of records after `listAfter` rows, then every `listEvery` rows, at most `listMax` times, `end` at the end of a page, `detail` at the end of a record's detail; an empty id shows no unit there. `nearMargin`: how far from the screen a unit asks for its ad.",
     "enabled": true,
     "lazy": true,
     "delayMs": 4000,
@@ -82,12 +82,13 @@
     ]
   },
   "seo": {
-    "description": "Static pages for search engines (scripts/index/site-data.js, src/pages): an artist gets a page with at least `artistMinRecords` records in `artistMinShops` shops, for at most `artistMaxPages` artists and `artistMaxRecordsPerPage` records each, `artistLdOffers` of them in its structured data; a shop page shows its `shopLatestRecords` newest; a city gets a page (/shops/<country>/<city>/, data/cities.json) with at least `cityMinShops` shops.",
+    "description": "Static pages for search engines (scripts/index/site-data.js, src/pages): an artist gets a page with at least `artistMinRecords` records in `artistMinShops` shops, for at most `artistMaxPages` artists and `artistMaxRecordsPerPage` records each, `artistLdOffers` of them in its structured data; a shop page shows its `shopLatestRecords` newest; the home page shows the `homeRecords` records in the most shops (scripts/index/popular.js) and as many new arrivals; a city gets a page (/shops/<country>/<city>/, data/cities.json) with at least `cityMinShops` shops.",
     "artistMinRecords": 3,
     "artistMinShops": 2,
     "artistMaxPages": 3000,
     "artistMaxRecordsPerPage": 60,
     "shopLatestRecords": 24,
+    "homeRecords": 12,
     "cityMinShops": 3,
     "artistLdOffers": 12
   },

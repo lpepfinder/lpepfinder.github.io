@@ -17,6 +17,16 @@
   "navLanguage": "Idioma",
   "languageFilter": "Buscar un idioma",
   "homeCountriesTitle": "Tiendas de discos por país",
+  "home": {
+    "title": "Encuentra un disco en una tienda independiente",
+    "stats": "{records} discos en {shops} tiendas",
+    "popular": "En más tiendas",
+    "fresh": "Novedades en las tiendas",
+    "all": "Ver todo",
+    "wants": "¿Cuáles de los discos que buscas están en stock?",
+    "wantsText": "Basta con tu usuario de Discogs, sin cuenta.",
+    "wantsAction": "Comprobar mi wantlist"
+  },
   "homeArtistsTitle": "Artistas populares en stock",
   "shopsTitle": "Tiendas de discos independientes",
   "shopsIntro": "{shops} tiendas de discos con tienda en línea, en {countries} países.",

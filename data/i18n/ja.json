@@ -17,6 +17,16 @@
   "navLanguage": "言語",
   "languageFilter": "言語を検索",
   "homeCountriesTitle": "国別のレコード店",
+  "home": {
+    "title": "インディペンデントのレコード店でレコードを探す",
+    "stats": "{shops} 店舗の {records} 枚",
+    "popular": "取扱店の多いレコード",
+    "fresh": "新入荷",
+    "all": "すべて見る",
+    "wants": "探しているレコードの在庫は？",
+    "wantsText": "Discogs のユーザー名だけで確認できます。アカウント不要。",
+    "wantsAction": "ウォントリストを確認"
+  },
   "homeArtistsTitle": "在庫の多い人気アーティスト",
   "shopsTitle": "独立系レコード店",
   "shopsIntro": "{countries}か国、オンラインストアのある{shops}のレコード店。",

@@ -71,6 +71,8 @@ export function catalog() {
     statusCounts: shops.reduce((a, s) => ({ ...a, [s.status]: (a[s.status] || 0) + 1 }), {}),
     countries: [...countries.values()].sort((a, b) => b.shops.length - a.shops.length),
     artists: data.artists,
+    // the records in the most shops, for the home page (scripts/index/popular.js)
+    popular: data.popular || [],
     totalRecords: data.totalRecords,
     builtAt: data.builtAt,
     usage: usage(visible),

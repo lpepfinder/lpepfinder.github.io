@@ -17,6 +17,16 @@
   "navLanguage": "Lingua",
   "languageFilter": "Cerca una lingua",
   "homeCountriesTitle": "Negozi di dischi per paese",
+  "home": {
+    "title": "Trova un disco in un negozio indipendente",
+    "stats": "{records} dischi in {shops} negozi",
+    "popular": "In più negozi",
+    "fresh": "Novità nei negozi",
+    "all": "Vedi tutto",
+    "wants": "Quali dei dischi che cerchi sono disponibili?",
+    "wantsText": "Basta il tuo nome utente Discogs, senza account.",
+    "wantsAction": "Controlla la mia wantlist"
+  },
   "homeArtistsTitle": "Artisti popolari disponibili",
   "shopsTitle": "Negozi di dischi indipendenti",
   "shopsIntro": "{shops} negozi di dischi con un negozio online, in {countries} paesi.",

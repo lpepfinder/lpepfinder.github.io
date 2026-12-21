@@ -14,7 +14,7 @@ test.beforeEach(async ({ page }) => {
 });
 const touch = (page) => page.mouse.wheel(0, 50);
 
-for (const path of ['/', '/settings/', '/me/', '/status/', '/404.html']) {
+for (const path of ['/settings/', '/me/', '/status/', '/404.html']) {
   test(`no ads on a page without content: ${path}`, async ({ page }) => {
     await page.goto(path);
     await touch(page);
@@ -120,4 +120,15 @@ test('Me: ads among the records in stock of a list, none on an empty one', async
   await page.locator('vf-watch-filters select[name="sort"]').selectOption('title');
   const place = () => page.locator('vf-watch-hits section[name="rest"] ol').evaluate((ol) => [...ol.children].findIndex((li) => li.querySelector('vf-ad') && !li.hidden));
   await expect.poll(place).toBe(config.ads.listAfter);
+});
+
+test('home: one ad, among its records', async ({ page }) => {
+  await page.goto('/');
+  test.skip(!slots.end || !await page.locator('#home-popular').count(), 'no unit, or an index without popular records');
+  const ad = page.locator('main > vf-ad');
+  await ad.scrollIntoViewIfNeeded();
+  await touch(page);
+  await expect(ad.locator('ins')).toBeAttached();
+  await search(page, 'jazz');
+  await expect(ad).toBeHidden();
 });

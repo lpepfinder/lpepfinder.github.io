@@ -1,0 +1,35 @@
+---
+import { t, tn, price, localPath } from '../lib/i18n.js';
+import { thumb } from '../lib/thumb.js';
+
+/**
+ * A shelf of record covers (<vf-shelf>), each opening the record in the search, with every shop that has it.
+ * Props: lang, id, title, records ([{ query, key?, artist, title, images, price, currency, shops? | shopName? }]), more ({ href, label }).
+ * Prices are drawn again in the viewer's currency (vf-shelf.js).
+ */
+const { lang, id, title, records, more, eager = 0 } = Astro.props;
+const href = (r) => `${localPath(lang, '/')}?${new URLSearchParams({ q: r.query, ...(r.key && { r: r.key }) })}`;
+---
+<section aria-labelledby={id}>
+  <vf-shelf>
+    <header><h2 id={id}>{title}</h2>{more && <a href={more.href}>{more.label}</a>}</header>
+    <ol aria-labelledby={id}>
+      {records.map((r, i) => {
+        const [src, ...others] = r.images.map((x) => thumb(x, { width: 400, safe: true }));
+        const main = price(lang, r.price, r.currency);
+        return (
+          <li><vf-dig-card><a href={href(r)}>
+            <img src={src} data-others={others.length ? JSON.stringify(others) : undefined} alt="" width="400" height="400" decoding="async" referrerpolicy="no-referrer" loading={i < eager ? 'eager' : 'lazy'}>
+            <vf-title>{r.title}</vf-title>
+            <vf-artist>{r.artist}</vf-artist>
+            <vf-price cents={r.price} currency={r.currency} from={r.shops > 1 ? '' : undefined}><data value={r.price}>{r.shops > 1 ? t(lang, 'results.from', { price: main }) : main}</data></vf-price>
+            <vf-shop>{r.shops ? tn(lang, 'results.shops', r.shops) : r.shopName}</vf-shop>
+          </a></vf-dig-card></li>
+        );
+      })}
+    </ol>
+  </vf-shelf>
+</section>
+<script>
+  import './vf-shelf.js';
+</script>

@@ -36,7 +36,7 @@ export const PICK = {
   products: ['include', 'exclude', 'excludeTypes', 'keepTypes', 'leaveOutFormats'],
   search: ['docsPerChunk', 'maxArtists'],
   newArrivals: ['days', 'pageItems', 'shopItems'],
-  seo: ['artistMinRecords', 'artistMinShops', 'artistMaxPages', 'artistMaxRecordsPerPage', 'shopLatestRecords'],
+  seo: ['artistMinRecords', 'artistMinShops', 'artistMaxPages', 'artistMaxRecordsPerPage', 'shopLatestRecords', 'homeRecords'],
 };
 const section = (s) => {
   const { description, ...settings } = config[s];

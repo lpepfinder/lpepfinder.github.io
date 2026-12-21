@@ -1,30 +1,32 @@
-/* Home page (vf-app mode="home"): search first, then the sections in a full-width responsive grid of cards. */
-
-/* wide screens: the header's search becomes the centered hero search */
-@media (min-width: 48rem) {
-  vf-app[mode="home"] header { position: static; grid-template-columns: minmax(0, 1fr); padding-block: var(--space-xl) var(--space-l); border-block-end: 0; }
-  vf-app[mode="home"] header > vf-search { justify-self: center; inline-size: min(100%, var(--hero-w)); }
-  vf-app[mode="home"] header vf-search input { min-block-size: var(--hero-input-h); font-size: var(--size-lg); padding-inline: var(--space-m); }
-  vf-app[mode="home"] header vf-search button { inline-size: var(--hero-input-h); }
-  vf-app[mode="home"] main > hgroup { justify-self: center; text-align: center; }
-  vf-app[mode="home"] main > hgroup > h1 { font-size: var(--size-xl); }
-}
-
-vf-app[mode="home"] main { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--home-col)), 1fr)); gap: var(--space-l); }
-vf-app[mode="home"] main > * { grid-column: 1 / -1; }
-vf-app[mode="home"] main > hgroup p { font-size: var(--size-sm); }
-
-/* section cards: a subtle surface, one radius, a steady rhythm */
-vf-app[mode="home"] main > :is(section, vf-recent) { display: grid; gap: var(--space-sm); align-content: start; min-inline-size: 0; padding: var(--space-m); background: var(--color-surface); border: var(--hairline) solid var(--color-line); border-radius: var(--radius); }
-vf-app[mode="home"] main > :is(section, vf-recent) h2 { margin: 0; font-size: var(--size-lg); }
+/* Home page (vf-app mode="home"): the search field at the top as on every page, then one column of full-width sections: covers first. */
+vf-app[mode="home"] main { gap: var(--space-l); }
+vf-app[mode="home"] main > hgroup :is(h1, p) { margin: 0; }
+vf-app[mode="home"] main > hgroup h1 { font-size: var(--size-xl); line-height: var(--line-height-tight); text-wrap: balance; }
+vf-app[mode="home"] main > hgroup p { margin-block-start: var(--space-xs); color: var(--color-muted); font-size: var(--size-sm); }
+vf-app[mode="home"] main > section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+vf-app[mode="home"] main > :is(section, vf-recent) h2 { margin: 0; font-size: var(--size-lg); line-height: var(--line-height-tight); }
 vf-app[mode="home"] main > section > p { margin: 0; font-size: var(--size-sm); }
-vf-app[mode="home"] main > vf-recent[hidden] { display: none; }
-/* Recent sits with the search: chips without a card, centered on wide screens */
-vf-app[mode="home"] main > vf-recent { padding: 0; background: none; border: 0; }
+vf-app[mode="home"] main > vf-recent[hidden], vf-app[mode="results"] main > vf-ad { display: none; }
+vf-app[mode="home"] main > vf-ad { margin-block: 0; }
+
+/* a shelf: two covers across on a phone (six records), more as the screen grows, always whole rows */
+vf-shelf { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-sm); }
+vf-shelf > header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-m); position: static; padding: 0; border: 0; background: none; }
+vf-shelf > header > a { display: inline-flex; align-items: center; justify-content: end; min-block-size: var(--tap); min-inline-size: var(--tap); font-size: var(--size-sm); white-space: nowrap; }
+vf-shelf > ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--shelf-columns), minmax(0, 1fr)); gap: var(--space-m) var(--space-sm); --shelf-columns: 2; }
+vf-shelf > ol > li { min-inline-size: 0; }
+@media (max-width: 40rem) { vf-shelf > ol > li:nth-child(n+7) { display: none; } }
+@media (min-width: 40rem) { vf-shelf > ol { --shelf-columns: 4; } }
+@media (min-width: 64rem) { vf-shelf > ol { --shelf-columns: 6; gap: var(--space-l) var(--space-m); } }
+@media (min-width: 110rem) { vf-shelf > ol { --shelf-columns: 12; } }
+
+/* an invitation: one question, one line, one button */
+vf-invite { display: grid; gap: var(--space-xs) var(--space-l); padding: var(--space-m); background: var(--color-surface); border: var(--hairline) solid var(--color-line); border-radius: var(--radius); }
+vf-invite > p { margin: 0; color: var(--color-muted); }
+vf-invite > a[role="button"] { display: grid; place-items: center; min-block-size: var(--tap); margin-block-start: var(--space-s); padding-inline: var(--space-l); border-radius: var(--radius-pill); background: var(--color-chip-on); color: var(--color-chip-on-fg); font-weight: var(--weight-semi); text-decoration: none; text-align: center; }
 @media (min-width: 48rem) {
-  vf-app[mode="home"] main > vf-recent { justify-self: center; justify-items: center; max-inline-size: var(--hero-w); }
-  vf-app[mode="home"] main > vf-recent vf-chips > ul { justify-content: center; }
-  vf-app[mode="home"] main > vf-recent > h2 { font-size: var(--size-sm); color: var(--color-muted); font-weight: var(--weight-semi); }
+  vf-invite { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: var(--space-l); }
+  vf-invite > a[role="button"] { grid-area: 1 / 2 / span 2; margin: 0; }
 }
 
 /* recent searches: chips with a small × each, then a quiet "Clear" */
@@ -35,7 +37,6 @@ vf-recent li { display: inline-flex; align-items: center; border: var(--hairline
 vf-recent li > a { border: 0; background: none; padding-inline-end: var(--space-xs); }
 vf-recent li > button { position: relative; inline-size: var(--chip-h); min-block-size: var(--chip-h); padding: 0; display: grid; place-items: center; color: var(--color-muted); border-radius: var(--radius-pill); }
 vf-recent li > button::before { content: ""; position: absolute; inset: calc((var(--chip-h) - var(--tap)) / 2); }
-@media (min-width: 48rem) { vf-app[mode="home"] main > vf-recent:not([hidden]) { justify-content: center; } vf-recent > h2 { text-align: center; } }
 vf-recent li > button vf-icon { --icon-size: var(--space-m); }
 
 /* popular artists: a dense list in columns */

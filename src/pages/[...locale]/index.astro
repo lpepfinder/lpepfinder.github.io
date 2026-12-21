@@ -1,6 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Results from '../../components/Results.astro';
+import Shelf from '../../components/Shelf.astro';
+import Ad from '../../components/Ad.astro';
+import { homeShelves } from '../../lib/home.js';
 import config from '../../../data/config.json';
 import { t, localeParams, localPath, number, date } from '../../lib/i18n.js';
 import { catalog } from '../../lib/catalog.js';
@@ -9,6 +12,8 @@ import { pageTitle } from '../../lib/seo.js';
 export const getStaticPaths = localeParams;
 const { lang } = Astro.props;
 const c = catalog();
+// the search, then records to look at: those in the most shops, what is new, then your own list
+const { popular, fresh } = homeShelves();
 const vars = {
   records: number(lang, c.totalRecords), shops: number(lang, c.visible.length), countries: number(lang, c.countries.length),
   searchable: number(lang, c.visible.filter((s) => s.records).length),
@@ -22,12 +27,10 @@ const ld = [{
   '@context': 'https://schema.org', '@type': 'Organization', name: config.name, url: config.baseUrl, logo: new URL('/favicon.png', Astro.site).href,
 }];
 ---
-<Base lang={lang} path="/" mode="home" title={pageTitle(t(lang, 'homeSeoTitle'))} description={t(lang, 'description', vars)} ld={ld}>
-  <!-- the numbers, not a pitch: what is in the shops today -->
+<Base ads={popular.length > 0} lang={lang} path="/" mode="home" title={pageTitle(t(lang, 'homeSeoTitle'))} description={t(lang, 'description', vars)} ld={ld}>
   <hgroup>
-    <!-- a line may break after a "·", never before it -->
-    <h1>{t(lang, 'stats', vars).replaceAll(' · ', '\u00a0· ')}</h1>
-    <p><time datetime={c.builtAt}>{t(lang, 'updated', { date: date(lang, c.builtAt) })}</time></p>
+    <h1>{t(lang, 'home.title')}</h1>
+    <p>{t(lang, 'home.stats', vars)} · <time datetime={c.builtAt}>{t(lang, 'updated', { date: date(lang, c.builtAt) })}</time></p>
   </hgroup>
   <vf-recent hidden>
     <h2 id="recent-title">{t(lang, 'recent.title')}</h2>
@@ -45,10 +48,20 @@ const ld = [{
       document.querySelector('vf-results').setAttribute('status', 'loading');
     }
   </script>
+  {popular.length > 0 && <Shelf lang={lang} id="home-popular" title={t(lang, 'home.popular')} records={popular} eager={4} />}
+  {popular.length > 0 && <Ad lang={lang} place="end" />}
+  {fresh.length > 0 && <Shelf lang={lang} id="home-fresh" title={t(lang, 'home.fresh')} records={fresh} more={{ href: '/new/', label: t(lang, 'home.all') }} />}
+  <section aria-labelledby="home-wants">
+    <vf-invite>
+      <h2 id="home-wants">{t(lang, 'home.wants')}</h2>
+      <p>{t(lang, 'home.wantsText')}</p>
+      <a href={localPath(lang, '/me/')} role="button">{t(lang, 'home.wantsAction')}</a>
+    </vf-invite>
+  </section>
   {c.artists.length > 0 && (
     <section aria-labelledby="home-artists">
       <h2 id="home-artists">{t(lang, 'homeArtistsTitle')}</h2>
-      <vf-chips><ul>{c.artists.slice(0, 24).map((a) => <li><a href={`/artist/${a.slug}/`}>{a.name}</a></li>)}</ul></vf-chips>
+      <vf-chips><ul>{c.artists.slice(0, 16).map((a) => <li><a href={`/artist/${a.slug}/`}>{a.name}</a></li>)}</ul></vf-chips>
       <p><a href="/artists/">{t(lang, 'homeAllArtists')}</a></p>
     </section>
   )}

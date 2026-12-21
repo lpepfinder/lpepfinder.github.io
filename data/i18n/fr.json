@@ -17,6 +17,16 @@
   "navLanguage": "Langue",
   "languageFilter": "Trouver une langue",
   "homeCountriesTitle": "Disquaires par pays",
+  "home": {
+    "title": "Trouvez un disque chez un disquaire indépendant",
+    "stats": "{records} disques chez {shops} disquaires",
+    "popular": "Chez le plus de disquaires",
+    "fresh": "Nouveautés chez les disquaires",
+    "all": "Tout voir",
+    "wants": "Lesquels de vos disques recherchés sont en stock ?",
+    "wantsText": "Votre nom d'utilisateur Discogs suffit, sans compte.",
+    "wantsAction": "Vérifier ma wantlist"
+  },
   "homeArtistsTitle": "Artistes populaires en stock",
   "shopsTitle": "Disquaires indépendants",
   "shopsIntro": "{shops} disquaires avec une boutique en ligne, dans {countries} pays.",
