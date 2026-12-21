@@ -142,12 +142,8 @@ kbd { display: inline-block; min-inline-size: 1.6em; padding: 0 var(--space-xs);
 /* touch screens have no keyboard shortcuts to show */
 @media (pointer: coarse) { vf-shortcuts { display: none; } }
 
-/* a shop on Bluesky: the butterfly in Bluesky blue; "verified" when the shop's domain is its handle */
+/* Bluesky links of artists */
 vf-icon[name="bluesky"] { color: var(--color-bluesky); }
-vf-shop-card vf-icon[name="bluesky"] { --icon-size: 1em; margin-inline-start: var(--space-xs); vertical-align: -0.1em; }
-vf-bluesky { display: block; color: var(--color-muted); font-size: var(--size-sm); }
-vf-bluesky[verified="true"] { color: var(--color-ok); }
-vf-bluesky[verified="true"]::before { content: "✓ "; }
 article > menu { display: flex; flex-wrap: wrap; gap: var(--space-s); margin: 0; padding: 0; list-style: none; }
 
 /* <vf-shop-owner>: one quiet line for the shop's owner at the end of its page */

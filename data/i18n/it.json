@@ -563,12 +563,9 @@
     "help": "Queste scorciatoie",
     "goTitle": "Vai a"
   },
-  "shopBlueskyVerified": "Verificato: il dominio del negozio, {domain}, è il suo handle Bluesky.",
-  "shopBlueskyLinked": "Collegato dal sito del negozio.",
-  "shopOnBluesky": "Su Bluesky",
   "shopOwnerTitle": "È il tuo negozio?",
-  "shopOwnerBody": "Correggi i dati, fallo verificare con Bluesky o ritiralo.",
-  "shopOwnerBodyListed": "Scopri come rendere il catalogo cercabile, correggi i dati, fallo verificare con Bluesky o ritiralo.",
+  "shopOwnerBody": "Correggi i dati o ritiralo.",
+  "shopOwnerBodyListed": "Scopri come rendere il catalogo cercabile, correggi i dati o ritiralo.",
   "radio": {
     "title": "Da una radio Radio4000",
     "label": "Radio (handle Bluesky)",

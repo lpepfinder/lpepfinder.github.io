@@ -49,9 +49,7 @@ const ld = [{
     </p>
     <menu>
       <li><a href={shop.url} rel="noopener" kind="strong" aria-label={`${t(lang, 'shopVisit')}: ${host}`}><span>{host}</span><vf-icon name="external"></vf-icon></a></li>
-      {bluesky && <li><a href={bluesky} rel="me noopener" kind="secondary"><vf-icon name="bluesky"></vf-icon><span>@{shop.bluesky.handle}</span></a></li>}
     </menu>
-    {bluesky && <vf-bluesky verified={String(!!shop.bluesky.verified)}>{t(lang, shop.bluesky.verified ? 'shopBlueskyVerified' : 'shopBlueskyLinked', { domain: new URL(shop.url).hostname.replace(/^www\./, '') })}</vf-bluesky>}
     {fresh.count > 0 && (
       <section>
         <h2 id="shop-new">{t(lang, 'shopNewTitle', { count: number(lang, fresh.count) })}</h2>

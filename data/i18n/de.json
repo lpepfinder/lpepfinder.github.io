@@ -563,12 +563,9 @@
     "help": "Diese Kürzel",
     "goTitle": "Gehe zu"
   },
-  "shopBlueskyVerified": "Verifiziert: Die eigene Domain des Shops, {domain}, ist sein Bluesky-Handle.",
-  "shopBlueskyLinked": "Von der Website des Shops verlinkt.",
-  "shopOnBluesky": "Auf Bluesky",
   "shopOwnerTitle": "Ist das dein Laden?",
-  "shopOwnerBody": "Korrigiere die Angaben, lass ihn mit Bluesky verifizieren oder melde ihn ab.",
-  "shopOwnerBodyListed": "Sieh, wie sein Katalog durchsuchbar wird, korrigiere die Angaben, lass ihn mit Bluesky verifizieren oder melde ihn ab.",
+  "shopOwnerBody": "Korrigiere die Angaben oder melde ihn ab.",
+  "shopOwnerBodyListed": "Sieh, wie sein Katalog durchsuchbar wird, korrigiere die Angaben oder melde ihn ab.",
   "radio": {
     "title": "Aus einem Radio4000-Radio",
     "label": "Radio (Bluesky-Handle)",
