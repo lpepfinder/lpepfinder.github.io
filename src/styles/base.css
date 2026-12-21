@@ -29,8 +29,8 @@ body > a[href="#main"] { display: inline-flex; align-items: center; min-block-si
 body > a[href="#main"]:focus { translate: none; }
 main:focus { outline: none; }
 
-/* buttons: primary (accent: the search action only), kind="strong" (neutral fill: a sheet's main action), kind="secondary" (surface, outline), kind="text" (a quiet word) */
-button { font: inherit; font-weight: var(--weight-semi); min-block-size: var(--tap); padding: var(--space-s) var(--space-m); border: 0; border-radius: var(--radius); background: var(--color-accent); color: var(--color-on-accent); cursor: pointer; }
+/* buttons, pills as in savoir-faire ui: filled with the accent (a page's or a sheet's main action; kind="strong" on a link too), kind="secondary" (outline), kind="text" (a quiet word) */
+button { font: inherit; font-weight: var(--weight-semi); min-block-size: var(--tap); padding: var(--space-s) var(--space-m); border: 0; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-on-accent); cursor: pointer; }
 button[kind="secondary"] { background: var(--color-surface); color: var(--color-fg); box-shadow: inset 0 0 0 var(--hairline) var(--color-border); }
 @media (hover: hover) and (pointer: fine) { button[kind="secondary"]:hover { background: var(--color-hover); } }
 button[kind="strong"] { background: var(--color-chip-on); color: var(--color-chip-on-fg); }
@@ -43,7 +43,7 @@ button[kind="text"] { background: none; color: var(--color-link); padding-inline
 /* button rows (404) */
 main menu { display: flex; flex-wrap: wrap; gap: var(--space-s); margin: 0; padding: 0; list-style: none; }
 /* a link that acts like a button (Visit the shop): same shapes as kind="strong" and "secondary" */
-a[kind] { display: inline-flex; align-items: center; min-block-size: var(--tap); padding: var(--space-s) var(--space-m); border-radius: var(--radius); font-weight: var(--weight-semi); text-decoration: none; }
+a[kind] { display: inline-flex; align-items: center; min-block-size: var(--tap); padding: var(--space-s) var(--space-m); border-radius: var(--radius-pill); font-weight: var(--weight-semi); text-decoration: none; }
 a[kind="strong"] { background: var(--color-chip-on); color: var(--color-chip-on-fg); }
 a[kind="secondary"] { background: var(--color-surface); color: var(--color-fg); box-shadow: inset 0 0 0 var(--hairline) var(--color-border); }
 @media (forced-colors: active) { button[kind] { border: var(--hairline) solid ButtonText; } }
