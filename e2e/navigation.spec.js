@@ -28,9 +28,9 @@ test('tab bar: client-side navigation without reloads, no raw i18n keys; languag
   await expect(page).toHaveURL(/\/shops\/[a-z]{2}\/$/);
   await expect(page.locator('vf-tabbar a[href="/shops/"]')).toHaveAttribute('aria-current', 'true');
 
-  // Settings opens from the foot of Me, whose tab stays lit
+  // Settings opens from the side menu, under the language, and on phones from the foot of Me, whose tab stays lit
   await page.locator('vf-tabbar a[href="/me/"]').click();
-  await page.locator('vf-me-more a[href="/settings/"]').click();
+  await page.locator('vf-rail-foot a[href="/settings/"], vf-me-more a[href="/settings/"]').filter({ visible: true }).click();
   await expect(page).toHaveURL(/\/settings\/$/);
   await expect(page.locator('vf-tabbar a[href="/me/"]')).toHaveAttribute('aria-current', 'true');
   await page.locator('vf-settings-rows button[value="language"]').click();
@@ -47,7 +47,7 @@ test('tab bar: client-side navigation without reloads, no raw i18n keys; languag
 test('language: the rail globe opens the languages, centred; a language keeps the page and its query', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/me/?view=all');
-  await page.locator('header > button[name="language"]').click();
+  await page.locator('vf-rail-foot button[name="language"]').click();
   const dialog = page.locator('vf-sheet[name="language"] > dialog');
   await expect(dialog).toBeVisible();
   const box = await dialog.boundingBox();

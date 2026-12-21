@@ -7,13 +7,18 @@ import { t, localPath } from '../lib/i18n.js';
 
 /**
  * App header: brand and search. The app's tabs sit at the bottom on phones, in a side rail on wider screens, with
- * the language at the rail's foot (phones: in Settings): it opens the languages sheet (LanguageSheet.astro).
+ * the language (it opens the languages sheet, LanguageSheet.astro) and Settings at the rail's foot. On phones, Settings
+ * is at the foot of Me, and has the language.
  */
 const { lang, current } = Astro.props;
+const settings = localPath(lang, '/settings/');
 ---
 <header>
   <a href={localPath(lang, '/')} rel="home"><Logo /> <span>{config.name}</span></a>
   <SearchForm lang={lang} />
   <TabBar lang={lang} current={current} />
-  <button type="button" name="language" kind="text" title={t(lang, 'navLanguage')} aria-label={`${t(lang, 'navLanguage')}: ${t(lang, 'langName')}`}><vf-icon name="globe"></vf-icon><span>{t(lang, 'langName')}</span></button>
+  <vf-rail-foot>
+    <button type="button" name="language" kind="text" title={t(lang, 'navLanguage')} aria-label={`${t(lang, 'navLanguage')}: ${t(lang, 'langName')}`}><vf-icon name="globe"></vf-icon><span>{t(lang, 'langName')}</span></button>
+    <a href={settings} aria-current={current === settings ? 'page' : undefined} title={t(lang, 'tabSettings')}><vf-icon name="settings"></vf-icon><span>{t(lang, 'tabSettings')}</span></a>
+  </vf-rail-foot>
 </header>
