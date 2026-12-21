@@ -1,0 +1,14 @@
+---
+/**
+ * A shop in the list of /status/. Without a shop it is the empty row <vf-status-shops> fills in the browser: the
+ * parts are the same, so both look alike. Only listed shops have a page to link to.
+ */
+const { shop = {}, text = {} } = Astro.props;
+---
+<li>
+  <strong>{shop.page ? <a href={`/shop/${shop.id}/`}>{text.name}</a> : text.name}</strong>
+  <data value={shop.records || 0}>{text.records}</data>
+  <small>{text.place}</small>
+  <vf-status value={shop.state}>{text.state}</vf-status>
+  <time datetime={text.day}>{text.when}</time>
+</li>

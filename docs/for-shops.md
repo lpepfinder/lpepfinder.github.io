@@ -22,7 +22,7 @@ New shops are also found on Record Store Day lists every month.
 
 ## No online shop yet?
 
-[Start an online shop](https://lpepfinder.com/start/) shows what the listed shops run on (from the daily check; the same numbers, with their themes, are on [/status/](https://lpepfinder.com/status/)) and the ways to sell online: Shopify and WooCommerce catalogs are searchable here the day after; with other software, the shop is listed and its record pages are read more slowly. When the owner's Shopify referral link is set (`startShop.shopifyReferral` in `data/config.json`), the Shopify button uses it and the page says so.
+[Start an online shop](https://lpepfinder.com/start/) shows what the listed shops run on (from the daily check; [/status/](https://lpepfinder.com/status/) counts every checked shop, with the themes, and says why a shop has no records) and the ways to sell online: Shopify and WooCommerce catalogs are searchable here the day after; with other software, the shop is listed and its record pages are read more slowly. When the owner's Shopify referral link is set (`startShop.shopifyReferral` in `data/config.json`), the Shopify button uses it and the page says so.
 
 ## What we read
 

@@ -255,5 +255,12 @@
   "startShop": {
     "description": "The \"Start an online shop\" page (/start/): `shopifyReferral` is the owner's Shopify partner referral link; empty, the page links to Shopify's own site and says nothing about a commission.",
     "shopifyReferral": ""
+  },
+  "status": {
+    "description": "The Data status page (/status/): shops shown at a time in its list (`pageSize`), countries shown before the rest unfolds (`countries`), themes per software (`themes`), weekly snapshots of data/stats in its table (`weeks`).",
+    "pageSize": 25,
+    "countries": 12,
+    "themes": 15,
+    "weeks": 12
   }
 }

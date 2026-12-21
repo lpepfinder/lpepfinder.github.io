@@ -1,0 +1,78 @@
+/* /status/: the main numbers, the list of shops (<vf-status-shops>), the breakdowns with bars. */
+article:has(> vf-status-shops) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-m); }
+article:has(> vf-status-shops) > p { margin: 0; }
+
+vf-status-numbers dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--field-min), 1fr)); gap: var(--space-s); }
+@media (max-width: 40rem) { vf-status-numbers dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+vf-status-numbers div { position: relative; display: flex; flex-direction: column-reverse; justify-content: flex-end; min-block-size: var(--row-h); padding: var(--space-sm) var(--space-m); border: var(--hairline) solid var(--color-line); border-radius: var(--radius); background: var(--color-surface); }
+vf-status-numbers dt { color: var(--color-muted); font-size: var(--size-sm); }
+vf-status-numbers dd { margin: 0; }
+vf-status-numbers data { color: var(--color-fg); font-size: var(--size-xl); font-weight: var(--weight-semi); line-height: var(--line-height-tight); }
+/* the whole card is the link */
+vf-status-numbers a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+
+vf-status-shops { display: block; }
+vf-status-shops section { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-m); }
+vf-status-shops h2 { margin: var(--space-s) 0 0; }
+vf-status-shops form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-s); }
+vf-status-shops label { display: grid; gap: var(--space-xs); color: var(--color-muted); font-size: var(--size-sm); }
+vf-status-shops label > * { min-inline-size: 0; inline-size: 100%; }
+vf-status-shops :is(label:has(input), form > p) { grid-column: 1 / -1; }
+vf-status-shops form > p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-s); min-block-size: var(--tap); margin: 0; font-variant-numeric: tabular-nums; }
+vf-status-shops noscript p { margin: 0; }
+vf-status-shops button[name="more"] { justify-self: start; }
+@media (max-width: 40rem) { vf-status-shops button[name="more"] { justify-self: stretch; } }
+/* without scripts the list can't be filtered: its first rows stay, with a link to every shop */
+@media (scripting: none) { vf-status-shops :is(form, button) { display: none; } }
+
+vf-status-shops ol { list-style: none; margin: 0; padding: 0; border-block-start: var(--hairline) solid var(--color-line); }
+vf-status-shops li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-m); align-items: baseline; align-content: center; min-block-size: var(--row-h); padding-block: var(--space-s); border-block-end: var(--hairline) solid var(--color-line); }
+vf-status-shops li > * { min-inline-size: 0; overflow-wrap: anywhere; }
+vf-status-shops li > :is(small, time, data, vf-status) { color: var(--color-muted); font-size: var(--size-sm); }
+vf-status-shops li > :is(data, time) { text-align: end; }
+vf-status-shops li strong { font-weight: var(--weight-semi); }
+vf-status-shops li a { color: inherit; text-decoration: none; }
+/* the whole row is the link */
+vf-status-shops li a::after { content: ""; position: absolute; inset: 0; }
+vf-status-shops li a:focus-visible { outline: none; }
+vf-status-shops li:has(a:focus-visible) { outline: var(--focus); outline-offset: calc(-1 * var(--focus-offset)); }
+@media (hover: hover) and (pointer: fine) { vf-status-shops li:has(a):hover { background: var(--color-hover); } }
+@media (max-width: 64rem) {
+  /* phones and tablets: a shop with records says so by their number; without, the reason takes the row under its name */
+  vf-status-shops li > vf-status[value="ok"] { display: none; }
+  vf-status-shops li > vf-status:not([value="ok"]) { grid-column: 1 / -1; }
+  vf-status-shops li:has(> vf-status:not([value="ok"])) > small { grid-column: 1 / -1; }
+  vf-status-shops li:has(> vf-status:not([value="ok"])) > time { grid-column: 2; grid-row: 1; }
+  vf-status-shops li:has(> vf-status:not([value="ok"])) > data { display: none; }
+}
+@media (min-width: 40rem) { vf-status-shops form { grid-template-columns: 2fr repeat(4, minmax(0, 1fr)); } vf-status-shops label:has(input) { grid-column: auto; } }
+@media (min-width: 64rem) {
+  vf-status-shops li { grid-template-columns: 3fr 3fr 4fr 2fr 2fr; }
+  vf-status-shops li > small { order: 1; }
+  vf-status-shops li > vf-status { order: 2; }
+  vf-status-shops li > data { order: 3; }
+  vf-status-shops li > time { order: 4; }
+}
+
+/* breakdowns side by side as the screen widens */
+vf-status-breakdowns { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--source-min)), 1fr)); gap: var(--space-l) var(--space-xl); align-items: start; }
+vf-status-breakdowns h2 { margin-block: 0 var(--space-s); }
+vf-status-breakdowns p { margin: 0 0 var(--space-s); color: var(--color-muted); font-size: var(--size-sm); }
+vf-status-breakdowns ul { list-style: none; margin: 0; padding: 0; }
+vf-status-breakdowns li > * { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.5fr) var(--tap); gap: var(--space-sm); align-items: center; min-block-size: var(--tap); padding-block: var(--space-xs); color: inherit; font-size: var(--size-sm); text-decoration: none; }
+vf-status-breakdowns li data { text-align: end; }
+vf-status-breakdowns li a > span { color: var(--color-link); text-decoration: underline; text-underline-offset: var(--underline-offset); }
+@media (hover: hover) and (pointer: fine) { vf-status-breakdowns li > a:hover { background: var(--color-hover); } }
+/* one bar for one measure: the same colour everywhere, the number beside it */
+vf-status-breakdowns meter { inline-size: 100%; block-size: var(--space-m); border: 0; background: none; }
+vf-status-breakdowns meter::-webkit-meter-bar { border: 0; border-radius: 0; background: var(--color-chip); }
+vf-status-breakdowns meter::-webkit-meter-optimum-value { background: var(--color-border); }
+vf-status-breakdowns meter::-moz-meter-bar { background: var(--color-border); }
+vf-status-reasons { display: block; padding-inline-start: var(--space-m); }
+vf-status-breakdowns summary { justify-content: start; color: var(--color-link); cursor: pointer; }
+vf-status-breakdowns summary::before { content: var(--disclosure); margin-inline-end: var(--space-s); }
+vf-status-breakdowns details[open] > summary::before { content: var(--disclosure-open); }
+vf-status-breakdowns :is(th, td):not(:first-child) { text-align: end; }
+vf-status-breakdowns :is(th, td) { padding-inline: var(--space-xs); overflow-wrap: normal; vertical-align: middle; }
+@media (min-width: 24rem) { vf-status-breakdowns td > time { white-space: nowrap; } }
+vf-status-breakdowns td a { display: inline-flex; align-items: center; min-block-size: var(--tap); overflow-wrap: anywhere; }

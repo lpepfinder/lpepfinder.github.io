@@ -77,12 +77,9 @@
   "submitAction": "GitHub で店舗を提案",
   "statusTitle": "データの状態",
   "statusBody": "すべての店舗を毎日チェックしています：サイトに接続できるか、robots.txt で許可されているか、まだレコードを販売しているか、カタログを読み込めるか。",
-  "statusColumns": [
-    "状態",
-    "店舗数"
-  ],
   "status": {
     "ok": "カタログ検索可",
+    "empty": "カタログ読込可、レコードなし",
     "listed": "掲載のみ（カタログ読込不可）",
     "blocked": "robots.txt により除外",
     "not-music": "レコードの販売なし",
@@ -94,14 +91,6 @@
   "footerNote": "価格と在庫は各店舗の情報で、変わることがあります。リンク先は各店舗です。",
   "notFoundTitle": "ページが見つかりません",
   "notFoundBody": "このページは存在しません。上の検索欄でレコードを探すか、ホームからどうぞ。",
-  "statusChangesTitle": "過去30日間の変化",
-  "statusDeadTitle": "接続できない店舗",
-  "statusShopColumns": [
-    "店舗",
-    "状態",
-    "開始日",
-    "最後に確認"
-  ],
   "statusQualityTitle": "データチェック",
   "statusQualityBody": "更新のたびにレコードを確認し、テスト商品やレコード以外の商品を除外、ありえない価格を非表示にします。",
   "statusQualityColumns": [
@@ -429,7 +418,14 @@
     "forbidden": "サイトが訪問者を拒否しています",
     "serverError": "サイトでサーバーエラーが起きています",
     "parked": "ドメインが駐車中か売りに出ています",
-    "unreachable": "サイトにアクセスできません"
+    "unreachable": "サイトにアクセスできません",
+    "noCatalog": "サイトのカタログをまだ読み込めません",
+    "turnedAway": "サイトが当サイトのボットを拒否しています",
+    "robots": "robots.txt で読み込みが禁止されています",
+    "catalogError": "カタログがボットに応答しません",
+    "readFailed": "前回のカタログ読み込みに失敗しました",
+    "waiting": "読み込みの順番待ちです",
+    "noRecords": "カタログに在庫のあるレコードがありません"
   },
   "currency": {
     "label": "表示通貨",
@@ -711,12 +707,7 @@
     "removed": "{name} をこのブラウザから削除しました。"
   },
   "statusUsageTitle": "ショップが使っているもの",
-  "statusUsageBody": "毎日のチェックで分かった、掲載中の{known}店のソフトウェア。ShopifyとWooCommerceのカタログは翌日からここで検索できます。",
-  "statusUsageColumns": [
-    "ソフトウェア",
-    "ショップ",
-    "割合"
-  ],
+  "statusUsageBody": "毎日のチェックで分かった{known}店のソフトウェア。ShopifyとWooCommerceのカタログは翌日からここで検索できます。",
   "statusThemesTitle": "{platform}のテーマ",
   "statusThemeColumns": [
     "テーマ",
@@ -734,5 +725,49 @@
     "referral": "紹介リンクです：登録すると、LP/EP Finderに手数料が入ることがあります（あなたの負担はありません）。",
     "then": "公開したら、ここでショップを追加",
     "fromSubmit": "まだオンラインショップがない？選択肢"
+  },
+  "statusPage": {
+    "nav": "このページの内容",
+    "records": "在庫のあるレコード",
+    "searchable": "検索できる店舗",
+    "listed": "掲載店舗",
+    "countries": "国",
+    "shops": "店舗を見る",
+    "find": "店舗名またはウェブサイト",
+    "country": "国",
+    "platform": "ソフトウェア",
+    "state": "状態",
+    "sort": "並べ替え",
+    "allCountries": "すべての国",
+    "allPlatforms": "すべてのソフトウェア",
+    "allStates": "すべての状態",
+    "sortRecords": "レコードの多い順",
+    "sortRead": "読み込みの古い順",
+    "sortChanged": "最近の変化順",
+    "sortName": "名前順",
+    "reset": "絞り込みを解除",
+    "count": {
+      "other": "{count} 店舗"
+    },
+    "none": "該当する店舗がありません。別の名前で試すか、絞り込みを解除してください。",
+    "more": "さらに店舗を表示",
+    "error": "店舗リストを読み込めませんでした。接続を確認して、もう一度お試しください。",
+    "read": "{date} に読み込み",
+    "since": "{date} から",
+    "noscript": "このリストの検索には JavaScript が必要です。掲載店舗は国別ページにもあります：",
+    "allShops": "国別の店舗",
+    "states": "レコードのない店舗の理由",
+    "byCountry": "国別の店舗",
+    "restCountries": "その他のすべての国",
+    "formats": "今週の新着（フォーマット別）",
+    "weeks": "週ごとの推移",
+    "weeksBody": "毎週の記録を残しています。読み込んだ商品数は、Shopify と WooCommerce のカタログのデータチェック前の数です。",
+    "weeksColumns": [
+      "日付",
+      "接続できる店舗",
+      "接続できない店舗",
+      "読み込んだ商品"
+    ],
+    "json": "店舗リスト（JSON）"
   }
 }

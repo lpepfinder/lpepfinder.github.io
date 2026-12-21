@@ -32,3 +32,10 @@ Fields added later are appended at the end of a row, so older files still read t
 `client.records()` (`src/lib/search/client.js`) turns rows into records with `shop.lastCrawl`, `shop.shipsTo`,
 `firstSeen`, `wasPrice` and `lowPrice90` (`null` when absent; `lowPrice90` is the price itself when the ledger
 knows the offer but has no lower price).
+
+`/status/shops.json` (built with the site, `src/lib/status.js`) is every shop with its state, for the list of /status/:
+`{ builtAt, fields, shops }`, a shop being a row of `fields` (`id, name, country, platform, state, reason, other, records, read, since, page`), `0` when empty.
+
+- `state`: `ok` (its records are searchable), `empty` (its catalog can be read, it gave no records), `listed` (no catalog we can read), or the daily check's `blocked`, `dead`, `moved`, `not-music`, `duplicate`, `unchecked`.
+- `reason`: why it has no records, an id of `statusReason` in `data/i18n/` (check codes are matched in `data/status-reasons.json`); `other`: the shop it duplicates or the site it moved to.
+- `read`: UTC day its catalog was last read; `since`: UTC day its check status last changed; `page`: `1` when it has a `/shop/<id>/` page.

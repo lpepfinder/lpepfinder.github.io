@@ -80,12 +80,9 @@
   "submitAction": "Proponer una tienda en GitHub",
   "statusTitle": "Estado de los datos",
   "statusBody": "Cada tienda se revisa cada día: si la web responde, si robots.txt lo permite, si sigue vendiendo discos y si su catálogo se puede leer.",
-  "statusColumns": [
-    "Estado",
-    "Tiendas"
-  ],
   "status": {
     "ok": "Catálogo buscable",
+    "empty": "Catálogo legible, sin discos encontrados",
     "listed": "En la lista, catálogo no legible",
     "blocked": "Excluida por robots.txt",
     "not-music": "Ya no vende discos",
@@ -97,14 +94,6 @@
   "footerNote": "Precios y stock vienen de cada tienda y pueden cambiar. Los enlaces llevan a las tiendas.",
   "notFoundTitle": "Página no encontrada",
   "notFoundBody": "Esta página no existe. Busca un disco con el campo de arriba o vuelve a la página de inicio.",
-  "statusChangesTitle": "Cambios de los últimos 30 días",
-  "statusDeadTitle": "Tiendas inaccesibles",
-  "statusShopColumns": [
-    "Tienda",
-    "Estado",
-    "Desde",
-    "Última vez activa"
-  ],
   "statusQualityTitle": "Control de datos",
   "statusQualityBody": "Cada actualización revisa los discos: se quitan anuncios de prueba y artículos que no son discos, y se ocultan precios inverosímiles.",
   "statusQualityColumns": [
@@ -456,7 +445,14 @@
     "forbidden": "El sitio rechaza a los visitantes",
     "serverError": "El sitio tiene un error de servidor",
     "parked": "El dominio está aparcado o en venta",
-    "unreachable": "No se puede acceder al sitio"
+    "unreachable": "No se puede acceder al sitio",
+    "noCatalog": "Aún no podemos leer un catálogo en su sitio",
+    "turnedAway": "Su sitio rechaza nuestro bot",
+    "robots": "Su robots.txt nos pide que no lo leamos",
+    "catalogError": "Su catálogo no responde a nuestro bot",
+    "readFailed": "La última lectura de su catálogo falló",
+    "waiting": "A la espera de ser leído",
+    "noRecords": "No hay vinilos en stock en su catálogo"
   },
   "currency": {
     "label": "Precios en",
@@ -749,12 +745,7 @@
     "removed": "{name} eliminado de este navegador."
   },
   "statusUsageTitle": "Qué usan las tiendas",
-  "statusUsageBody": "El software de las {known} tiendas listadas cuyo sitio lo indica, según la comprobación diaria. Los catálogos de Shopify y WooCommerce se pueden buscar aquí al día siguiente.",
-  "statusUsageColumns": [
-    "Software",
-    "Tiendas",
-    "Porcentaje"
-  ],
+  "statusUsageBody": "El software de las {known} tiendas cuyo sitio lo indica, según la comprobación diaria. Los catálogos de Shopify y WooCommerce se pueden buscar aquí al día siguiente.",
   "statusThemesTitle": "Temas de {platform}",
   "statusThemeColumns": [
     "Tema",
@@ -772,5 +763,50 @@
     "referral": "Un enlace de referido: si te registras, LP/EP Finder puede recibir una comisión, sin coste para ti.",
     "then": "Cuando esté online, añade tu tienda aquí",
     "fromSubmit": "¿Aún sin tienda online? Las opciones"
+  },
+  "statusPage": {
+    "nav": "En esta página",
+    "records": "Discos en stock",
+    "searchable": "Tiendas buscables",
+    "listed": "Tiendas en la lista",
+    "countries": "Países",
+    "shops": "Explorar las tiendas",
+    "find": "Nombre o web de la tienda",
+    "country": "País",
+    "platform": "Software",
+    "state": "Estado",
+    "sort": "Ordenar por",
+    "allCountries": "Todos los países",
+    "allPlatforms": "Todo el software",
+    "allStates": "Todos los estados",
+    "sortRecords": "Más discos",
+    "sortRead": "Lectura más antigua",
+    "sortChanged": "Último cambio",
+    "sortName": "Nombre, A–Z",
+    "reset": "Borrar los filtros",
+    "count": {
+      "one": "1 tienda",
+      "other": "{count} tiendas"
+    },
+    "none": "Ninguna tienda coincide. Prueba otro nombre o borra los filtros.",
+    "more": "Mostrar más tiendas",
+    "error": "La lista de tiendas no se ha cargado. Comprueba tu conexión e inténtalo de nuevo.",
+    "read": "Leído el {date}",
+    "since": "Desde el {date}",
+    "noscript": "Buscar en esta lista requiere JavaScript. Cada tienda de la lista está también en la página de su país:",
+    "allShops": "Tiendas por país",
+    "states": "Por qué algunas tiendas no tienen discos",
+    "byCountry": "Tiendas por país",
+    "restCountries": "Todos los demás países",
+    "formats": "Novedades de la semana, por formato",
+    "weeks": "Semana a semana",
+    "weeksBody": "Cada semana se guarda un registro. Los productos leídos son los de los catálogos de Shopify y WooCommerce, antes del control de datos.",
+    "weeksColumns": [
+      "Fecha",
+      "Tiendas en línea",
+      "Tiendas inaccesibles",
+      "Productos leídos"
+    ],
+    "json": "La lista de tiendas en JSON"
   }
 }

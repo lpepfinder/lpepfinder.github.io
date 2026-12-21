@@ -1,0 +1,12 @@
+---
+import { number } from '../lib/i18n.js';
+
+/** A breakdown on /status/: name, bar and number of shops per row, each row a link when it has an `href`. */
+const { lang, rows, max = Math.max(...rows.map((r) => r.count)) } = Astro.props;
+---
+<ul>
+  {rows.map((r) => {
+    const Row = r.href ? 'a' : 'span';
+    return <li><Row href={r.href}><span>{r.name}</span><meter value={r.count} max={max} aria-hidden="true"></meter><data value={r.count}>{number(lang, r.count)}</data></Row></li>;
+  })}
+</ul>

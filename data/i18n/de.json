@@ -80,12 +80,9 @@
   "submitAction": "Laden auf GitHub vorschlagen",
   "statusTitle": "Datenstatus",
   "statusBody": "Jeder Laden wird täglich geprüft: Ist die Seite erreichbar, erlaubt robots.txt den Zugriff, verkauft er noch Platten, ist der Katalog lesbar.",
-  "statusColumns": [
-    "Status",
-    "Läden"
-  ],
   "status": {
     "ok": "Katalog durchsuchbar",
+    "empty": "Katalog lesbar, keine Platten gefunden",
     "listed": "Gelistet, Katalog nicht lesbar",
     "blocked": "Durch robots.txt ausgeschlossen",
     "not-music": "Verkauft keine Platten mehr",
@@ -97,14 +94,6 @@
   "footerNote": "Preise und Bestand stammen von den Läden und können sich ändern. Links führen zu den Läden.",
   "notFoundTitle": "Seite nicht gefunden",
   "notFoundBody": "Diese Seite gibt es nicht. Suche eine Platte mit dem Feld oben oder starte auf der Startseite.",
-  "statusChangesTitle": "Änderungen der letzten 30 Tage",
-  "statusDeadTitle": "Nicht erreichbare Läden",
-  "statusShopColumns": [
-    "Laden",
-    "Status",
-    "Seit",
-    "Zuletzt erreichbar"
-  ],
   "statusQualityTitle": "Datenprüfung",
   "statusQualityBody": "Jeder Build prüft die Platten: Testartikel und Nicht-Tonträger fallen weg, unplausible Preise werden ausgeblendet.",
   "statusQualityColumns": [
@@ -456,7 +445,14 @@
     "forbidden": "Die Seite weist Besucher ab",
     "serverError": "Die Seite hat einen Serverfehler",
     "parked": "Die Domain ist geparkt oder zu verkaufen",
-    "unreachable": "Die Seite ist nicht erreichbar"
+    "unreachable": "Die Seite ist nicht erreichbar",
+    "noCatalog": "Auf seiner Seite können wir noch keinen Katalog lesen",
+    "turnedAway": "Seine Seite weist unseren Bot ab",
+    "robots": "Seine robots.txt bittet uns, ihn nicht zu lesen",
+    "catalogError": "Sein Katalog antwortet unserem Bot nicht",
+    "readFailed": "Das letzte Lesen seines Katalogs ist fehlgeschlagen",
+    "waiting": "Wartet darauf, gelesen zu werden",
+    "noRecords": "Keine Schallplatten auf Lager in seinem Katalog"
   },
   "currency": {
     "label": "Preise in",
@@ -749,12 +745,7 @@
     "removed": "{name} aus diesem Browser entfernt."
   },
   "statusUsageTitle": "Was die Läden nutzen",
-  "statusUsageBody": "Die Software der {known} gelisteten Läden, deren Website sie verrät, aus der täglichen Prüfung. Shopify- und WooCommerce-Kataloge sind hier ab dem nächsten Tag durchsuchbar.",
-  "statusUsageColumns": [
-    "Software",
-    "Läden",
-    "Anteil"
-  ],
+  "statusUsageBody": "Die Software der {known} Läden, deren Website sie verrät, aus der täglichen Prüfung. Shopify- und WooCommerce-Kataloge sind hier ab dem nächsten Tag durchsuchbar.",
   "statusThemesTitle": "{platform}-Themes",
   "statusThemeColumns": [
     "Theme",
@@ -772,5 +763,50 @@
     "referral": "Ein Empfehlungslink: Wenn du dich anmeldest, kann LP/EP Finder eine Provision erhalten, ohne Kosten für dich.",
     "then": "Sobald er online ist, füge deinen Laden hier hinzu",
     "fromSubmit": "Noch kein Onlineshop? Die Möglichkeiten"
+  },
+  "statusPage": {
+    "nav": "Auf dieser Seite",
+    "records": "Platten auf Lager",
+    "searchable": "Durchsuchbare Läden",
+    "listed": "Gelistete Läden",
+    "countries": "Länder",
+    "shops": "Läden durchstöbern",
+    "find": "Name oder Website des Ladens",
+    "country": "Land",
+    "platform": "Software",
+    "state": "Status",
+    "sort": "Sortieren nach",
+    "allCountries": "Alle Länder",
+    "allPlatforms": "Jede Software",
+    "allStates": "Jeder Status",
+    "sortRecords": "Meiste Platten",
+    "sortRead": "Am längsten nicht gelesen",
+    "sortChanged": "Letzte Änderung",
+    "sortName": "Name, A–Z",
+    "reset": "Filter löschen",
+    "count": {
+      "one": "1 Laden",
+      "other": "{count} Läden"
+    },
+    "none": "Kein Laden gefunden. Versuche einen anderen Namen oder lösche die Filter.",
+    "more": "Mehr Läden anzeigen",
+    "error": "Die Liste der Läden wurde nicht geladen. Prüfe deine Verbindung und versuche es erneut.",
+    "read": "Gelesen am {date}",
+    "since": "Seit {date}",
+    "noscript": "Die Suche in dieser Liste braucht JavaScript. Jeder gelistete Laden steht auch auf der Seite seines Landes:",
+    "allShops": "Läden nach Land",
+    "states": "Warum manche Läden keine Platten haben",
+    "byCountry": "Läden nach Land",
+    "restCountries": "Alle anderen Länder",
+    "formats": "Neu diese Woche, nach Format",
+    "weeks": "Woche für Woche",
+    "weeksBody": "Jede Woche wird ein Stand gespeichert. Gelesene Artikel sind die der Shopify- und WooCommerce-Kataloge, vor der Datenprüfung.",
+    "weeksColumns": [
+      "Datum",
+      "Läden online",
+      "Läden nicht erreichbar",
+      "Gelesene Artikel"
+    ],
+    "json": "Die Liste der Läden als JSON"
   }
 }

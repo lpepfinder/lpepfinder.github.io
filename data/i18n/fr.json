@@ -80,12 +80,9 @@
   "submitAction": "Proposer un disquaire sur GitHub",
   "statusTitle": "État des données",
   "statusBody": "Chaque disquaire est vérifié chaque jour : le site répond-il, robots.txt nous autorise-t-il, vend-il encore des disques, peut-on lire son catalogue.",
-  "statusColumns": [
-    "État",
-    "Disquaires"
-  ],
   "status": {
     "ok": "Catalogue consultable",
+    "empty": "Catalogue lisible, aucun disque trouvé",
     "listed": "Référencé, catalogue illisible",
     "blocked": "Exclu par robots.txt",
     "not-music": "Ne vend plus de disques",
@@ -97,14 +94,6 @@
   "footerNote": "Prix et stocks viennent de chaque disquaire et peuvent changer. Les liens mènent aux disquaires.",
   "notFoundTitle": "Page introuvable",
   "notFoundBody": "Cette page n'existe pas. Cherchez un disque avec le champ ci-dessus, ou repartez de l'accueil.",
-  "statusChangesTitle": "Changements des 30 derniers jours",
-  "statusDeadTitle": "Disquaires injoignables",
-  "statusShopColumns": [
-    "Disquaire",
-    "État",
-    "Depuis",
-    "Vu en ligne"
-  ],
   "statusQualityTitle": "Contrôles des données",
   "statusQualityBody": "Chaque mise à jour vérifie les disques : annonces de test et articles hors disques sont écartés, les prix invraisemblables masqués.",
   "statusQualityColumns": [
@@ -456,7 +445,14 @@
     "forbidden": "Le site refuse les visiteurs",
     "serverError": "Le site a une erreur de serveur",
     "parked": "Le domaine est parqué ou à vendre",
-    "unreachable": "Le site est injoignable"
+    "unreachable": "Le site est injoignable",
+    "noCatalog": "Nous ne pouvons pas encore lire de catalogue sur son site",
+    "turnedAway": "Son site refuse notre robot",
+    "robots": "Son robots.txt nous demande de ne pas le lire",
+    "catalogError": "Son catalogue ne répond pas à notre robot",
+    "readFailed": "La dernière lecture de son catalogue a échoué",
+    "waiting": "En attente de lecture",
+    "noRecords": "Aucun vinyle en stock dans son catalogue"
   },
   "currency": {
     "label": "Prix en",
@@ -749,12 +745,7 @@
     "removed": "{name} supprimé de ce navigateur."
   },
   "statusUsageTitle": "Ce qu'utilisent les boutiques",
-  "statusUsageBody": "Le logiciel des {known} boutiques listées dont le site le dit, d'après la vérification quotidienne. Les catalogues Shopify et WooCommerce sont consultables ici dès le lendemain.",
-  "statusUsageColumns": [
-    "Logiciel",
-    "Boutiques",
-    "Part"
-  ],
+  "statusUsageBody": "Le logiciel des {known} boutiques dont le site le dit, d'après la vérification quotidienne. Les catalogues Shopify et WooCommerce sont consultables ici dès le lendemain.",
   "statusThemesTitle": "Thèmes {platform}",
   "statusThemeColumns": [
     "Thème",
@@ -772,5 +763,50 @@
     "referral": "Un lien de parrainage : si vous vous inscrivez, LP/EP Finder peut toucher une commission, sans frais pour vous.",
     "then": "Une fois en ligne, ajoutez votre boutique ici",
     "fromSubmit": "Pas encore de boutique en ligne ? Les solutions"
+  },
+  "statusPage": {
+    "nav": "Sur cette page",
+    "records": "Disques en stock",
+    "searchable": "Disquaires consultables",
+    "listed": "Disquaires référencés",
+    "countries": "Pays",
+    "shops": "Parcourir les disquaires",
+    "find": "Nom ou site du disquaire",
+    "country": "Pays",
+    "platform": "Logiciel",
+    "state": "État",
+    "sort": "Trier par",
+    "allCountries": "Tous les pays",
+    "allPlatforms": "Tous les logiciels",
+    "allStates": "Tous les états",
+    "sortRecords": "Le plus de disques",
+    "sortRead": "Lecture la plus ancienne",
+    "sortChanged": "Dernier changement",
+    "sortName": "Nom, A–Z",
+    "reset": "Effacer les filtres",
+    "count": {
+      "one": "1 disquaire",
+      "other": "{count} disquaires"
+    },
+    "none": "Aucun disquaire trouvé. Essayez un autre nom ou effacez les filtres.",
+    "more": "Afficher plus de disquaires",
+    "error": "La liste des disquaires n’a pas pu être chargée. Vérifiez votre connexion et réessayez.",
+    "read": "Lu le {date}",
+    "since": "Depuis le {date}",
+    "noscript": "Chercher dans cette liste demande JavaScript. Chaque disquaire référencé est aussi sur la page de son pays :",
+    "allShops": "Disquaires par pays",
+    "states": "Pourquoi certains disquaires n’ont pas de disques",
+    "byCountry": "Disquaires par pays",
+    "restCountries": "Tous les autres pays",
+    "formats": "Nouveautés de la semaine, par format",
+    "weeks": "Semaine après semaine",
+    "weeksBody": "Un relevé est conservé chaque semaine. Les articles lus sont ceux des catalogues Shopify et WooCommerce, avant les contrôles des données.",
+    "weeksColumns": [
+      "Date",
+      "Disquaires en ligne",
+      "Disquaires injoignables",
+      "Articles lus"
+    ],
+    "json": "La liste des disquaires en JSON"
   }
 }

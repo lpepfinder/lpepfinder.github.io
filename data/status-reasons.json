@@ -1,6 +1,10 @@
 {
-  "description": "Plain-language reasons for unreachable shops on /status/: the first rule whose pattern matches the check's error code wins; the text is i18n statusReason.<id>. The raw code stays in a tooltip.",
+  "description": "Plain-language reasons why a shop has no records, on /status/: the first rule whose pattern matches the check's error code wins; the text is i18n statusReason.<id>.",
   "rules": [
+    { "id": "noCatalog", "pattern": "^no_catalog_api$" },
+    { "id": "turnedAway", "pattern": "^bot_protection_" },
+    { "id": "robots", "pattern": "^robots_txt$" },
+    { "id": "catalogError", "pattern": "^(store_api|products_json)_" },
     { "id": "dns", "pattern": "^(ENOTFOUND|EAI_AGAIN)$" },
     { "id": "certificate", "pattern": "CERT|UNABLE_TO_|SELF_SIGNED" },
     { "id": "tls", "pattern": "SSL|TLS" },

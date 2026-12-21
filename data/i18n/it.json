@@ -80,12 +80,9 @@
   "submitAction": "Proponi un negozio su GitHub",
   "statusTitle": "Stato dei dati",
   "statusBody": "Ogni negozio viene controllato ogni giorno: il sito risponde, robots.txt lo consente, vende ancora dischi, il catalogo è leggibile.",
-  "statusColumns": [
-    "Stato",
-    "Negozi"
-  ],
   "status": {
     "ok": "Catalogo consultabile",
+    "empty": "Catalogo leggibile, nessun disco trovato",
     "listed": "In elenco, catalogo non leggibile",
     "blocked": "Escluso da robots.txt",
     "not-music": "Non vende più dischi",
@@ -97,14 +94,6 @@
   "footerNote": "Prezzi e disponibilità provengono dai negozi e possono cambiare. I link portano ai negozi.",
   "notFoundTitle": "Pagina non trovata",
   "notFoundBody": "Questa pagina non esiste. Cerca un disco con il campo qui sopra, o riparti dalla home.",
-  "statusChangesTitle": "Modifiche degli ultimi 30 giorni",
-  "statusDeadTitle": "Negozi irraggiungibili",
-  "statusShopColumns": [
-    "Negozio",
-    "Stato",
-    "Da",
-    "Ultima volta attivo"
-  ],
   "statusQualityTitle": "Controllo dei dati",
   "statusQualityBody": "Ogni aggiornamento controlla i dischi: annunci di prova e articoli che non sono dischi vengono esclusi, i prezzi inverosimili nascosti.",
   "statusQualityColumns": [
@@ -456,7 +445,14 @@
     "forbidden": "Il sito respinge i visitatori",
     "serverError": "Il sito ha un errore del server",
     "parked": "Il dominio è parcheggiato o in vendita",
-    "unreachable": "Il sito non è raggiungibile"
+    "unreachable": "Il sito non è raggiungibile",
+    "noCatalog": "Non riusciamo ancora a leggere un catalogo sul suo sito",
+    "turnedAway": "Il suo sito respinge il nostro bot",
+    "robots": "Il suo robots.txt ci chiede di non leggerlo",
+    "catalogError": "Il suo catalogo non risponde al nostro bot",
+    "readFailed": "L’ultima lettura del suo catalogo non è riuscita",
+    "waiting": "In attesa di essere letto",
+    "noRecords": "Nessun vinile disponibile nel suo catalogo"
   },
   "currency": {
     "label": "Prezzi in",
@@ -749,12 +745,7 @@
     "removed": "{name} rimosso da questo browser."
   },
   "statusUsageTitle": "Cosa usano i negozi",
-  "statusUsageBody": "Il software dei {known} negozi elencati il cui sito lo indica, dal controllo quotidiano. I cataloghi Shopify e WooCommerce sono cercabili qui dal giorno dopo.",
-  "statusUsageColumns": [
-    "Software",
-    "Negozi",
-    "Quota"
-  ],
+  "statusUsageBody": "Il software dei {known} negozi il cui sito lo indica, dal controllo quotidiano. I cataloghi Shopify e WooCommerce sono cercabili qui dal giorno dopo.",
   "statusThemesTitle": "Temi {platform}",
   "statusThemeColumns": [
     "Tema",
@@ -772,5 +763,50 @@
     "referral": "Un link di affiliazione: se ti iscrivi, LP/EP Finder può ricevere una commissione, senza costi per te.",
     "then": "Una volta online, aggiungi qui il tuo negozio",
     "fromSubmit": "Ancora senza negozio online? Le opzioni"
+  },
+  "statusPage": {
+    "nav": "In questa pagina",
+    "records": "Dischi disponibili",
+    "searchable": "Negozi consultabili",
+    "listed": "Negozi in elenco",
+    "countries": "Paesi",
+    "shops": "Sfoglia i negozi",
+    "find": "Nome o sito del negozio",
+    "country": "Paese",
+    "platform": "Software",
+    "state": "Stato",
+    "sort": "Ordina per",
+    "allCountries": "Tutti i paesi",
+    "allPlatforms": "Tutti i software",
+    "allStates": "Tutti gli stati",
+    "sortRecords": "Più dischi",
+    "sortRead": "Lettura meno recente",
+    "sortChanged": "Ultima modifica",
+    "sortName": "Nome, A–Z",
+    "reset": "Cancella i filtri",
+    "count": {
+      "one": "1 negozio",
+      "other": "{count} negozi"
+    },
+    "none": "Nessun negozio trovato. Prova un altro nome o cancella i filtri.",
+    "more": "Mostra altri negozi",
+    "error": "L’elenco dei negozi non è stato caricato. Controlla la connessione e riprova.",
+    "read": "Letto il {date}",
+    "since": "Dal {date}",
+    "noscript": "Cercare in questo elenco richiede JavaScript. Ogni negozio in elenco è anche nella pagina del suo paese:",
+    "allShops": "Negozi per paese",
+    "states": "Perché alcuni negozi non hanno dischi",
+    "byCountry": "Negozi per paese",
+    "restCountries": "Tutti gli altri paesi",
+    "formats": "Novità della settimana, per formato",
+    "weeks": "Settimana per settimana",
+    "weeksBody": "Ogni settimana viene salvata una rilevazione. I prodotti letti sono quelli dei cataloghi Shopify e WooCommerce, prima del controllo dei dati.",
+    "weeksColumns": [
+      "Data",
+      "Negozi online",
+      "Negozi irraggiungibili",
+      "Prodotti letti"
+    ],
+    "json": "L’elenco dei negozi in JSON"
   }
 }

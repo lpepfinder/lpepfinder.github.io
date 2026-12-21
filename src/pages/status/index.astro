@@ -1,0 +1,201 @@
+---
+import path from 'node:path';
+import Base from '../../layouts/Base.astro';
+import StatusBars from '../../components/StatusBars.astro';
+import StatusShop from '../../components/StatusShop.astro';
+import config from '../../../data/config.json';
+import software from '../../../data/platforms.json';
+import { t, tn, defaultLanguage as lang, number, date, day, price, countryName } from '../../lib/i18n.js';
+import { readJson } from '../../../scripts/lib/json.js';
+import { GENERATED } from '../../../scripts/lib/paths.js';
+import { catalog } from '../../lib/catalog.js';
+import { newArrivals } from '../../lib/new-arrivals.js';
+import { byName } from '../../lib/sort.js';
+import { STATES, countBy, statusShops, statusWeeks } from '../../lib/status.js';
+import { rowText, sortShops } from '../../lib/status-shops.js';
+
+/**
+ * Data status: the main numbers; every shop to find, filter and sort (<vf-status-shops>: the first rows are in the
+ * page, the rest in /status/shops.json); then the breakdowns, each row a link to the shops it counts; the weekly
+ * snapshots; the data checks. A breakdown's link is a filter in the address, or the page that lists its shops.
+ */
+const c = catalog();
+const page = (key, vars) => t(lang, `statusPage.${key}`, vars);
+const shops = statusShops();
+const named = (p) => software.platforms[p]?.name || p;
+const view = (filter, value) => `/status/?${filter}=${encodeURIComponent(value)}#shops`;
+
+// states, each with its reasons when it has several
+const states = STATES.map((state) => {
+  const list = shops.filter((s) => s.state === state);
+  const reasons = countBy(list, 'reason').map(([r, count]) => ({ value: `${state}.${r}`, name: t(lang, `statusReason.${r}`), count }));
+  return { value: state, name: t(lang, `status.${state}`), count: list.length, reasons: reasons.length > 1 ? reasons : [] };
+}).filter((s) => s.count);
+const without = states.filter((s) => s.value !== 'ok');
+
+const numbers = [
+  { key: 'records', count: c.totalRecords },
+  { key: 'searchable', count: shops.filter((s) => s.state === 'ok').length, href: view('state', 'ok') },
+  { key: 'listed', count: c.visible.length, href: '/shops/' },
+  { key: 'countries', count: c.countries.length, href: '/shops/#shops-countries' },
+];
+
+const label = byName(lang, (x) => x.name);
+const countries = countBy(shops, 'country').map(([code, count]) => ({ value: code, name: countryName(lang, code), count })).sort(label);
+const platforms = countBy(shops, 'platform').map(([p, count]) => ({ value: p, name: named(p), count })).sort(label);
+const say = { t: (k, v) => t(lang, k, v), tn: (k, n) => tn(lang, k, n), day: (d) => day(lang, d), country: (cc) => countryName(lang, cc), platform: named };
+const first = sortShops(shops, '', lang).slice(0, config.status.pageSize);
+
+const countryBars = c.countries.map((x) => ({ name: countryName(lang, x.code), count: x.shops.length, href: `/shops/${x.code.toLowerCase()}/` }));
+// every shop whose software the check could tell, as the filter counts them
+const platformBars = countBy(shops, 'platform').map(([p, count]) => ({ name: named(p), count, href: view('platform', p) }));
+const known = platformBars.reduce((n, r) => n + r.count, 0);
+const themes = Object.entries(c.usage.themes).filter(([, list]) => list.length);
+const arrivals = newArrivals();
+const formatBars = arrivals.formatIds.map((f) => ({ name: t(lang, `formats.${f}`), count: arrivals.format(f, 0).count, href: `/new/format/${f}/` })).sort((a, b) => b.count - a.count);
+const weeks = statusWeeks();
+// data-quality report of the index build (scripts/quality): records left out or shown without a price, per reason
+const quality = readJson(path.join(GENERATED, 'quality-report.json'), null);
+const checks = quality ? Object.entries(quality.counts).filter(([, n]) => n > 0) : [];
+
+const sections = [
+  { id: 'shops', name: page('shops') },
+  { id: 'states', name: page('states') },
+  { id: 'countries', name: page('byCountry') },
+  { id: 'usage', name: t(lang, 'statusUsageTitle'), hidden: !platformBars.length },
+  { id: 'formats', name: page('formats'), hidden: !formatBars.length },
+  { id: 'weeks', name: page('weeks'), hidden: !weeks.length },
+  { id: 'quality', name: t(lang, 'statusQualityTitle'), hidden: !quality },
+].filter((s) => !s.hidden);
+const shown = new Map(sections.map((s) => [s.id, s.name]));
+---
+<Base lang={lang} title={`${t(lang, 'statusTitle')} · ${config.name}`} description={t(lang, 'statusBody')} strings={['statusPage', 'status', 'statusReason', 'shopRecordsShort']} data="/status/shops.json" noindex>
+  <article>
+    <h1>{t(lang, 'statusTitle')}</h1>
+    <p>{t(lang, 'statusBody')} <time datetime={c.builtAt}>{t(lang, 'updated', { date: date(lang, c.builtAt) })}</time></p>
+    <vf-status-numbers>
+      <dl>
+        {numbers.map((n) => (
+          <div>
+            <dt>{n.href ? <a href={n.href}>{page(n.key)}</a> : page(n.key)}</dt>
+            <dd><data value={n.count}>{number(lang, n.count)}</data></dd>
+          </div>
+        ))}
+      </dl>
+    </vf-status-numbers>
+    <nav aria-label={page('nav')}><vf-chips><ul>{sections.map((s) => <li><a href={`#${s.id}`}>{s.name}</a></li>)}</ul></vf-chips></nav>
+
+    <vf-status-shops src="/status/shops.json" page-size={config.status.pageSize}>
+      <section aria-labelledby="shops">
+        <h2 id="shops" tabindex="-1">{page('shops')}</h2>
+        <noscript><p>{page('noscript')} <a href="/shops/">{page('allShops')}</a></p></noscript>
+        <form role="search" aria-labelledby="shops" autocomplete="off">
+          <label><span>{page('find')}</span><input type="search" name="q" enterkeyhint="search" spellcheck="false" /></label>
+          <label><span>{page('country')}</span>
+            <select name="country"><option value="">{page('allCountries')}</option>{countries.map((x) => <option value={x.value}>{x.name}</option>)}</select>
+          </label>
+          <label><span>{page('platform')}</span>
+            <select name="platform"><option value="">{page('allPlatforms')}</option>{platforms.map((x) => <option value={x.value}>{x.name}</option>)}</select>
+          </label>
+          <label><span>{page('state')}</span>
+            <select name="state">
+              <option value="">{page('allStates')}</option>
+              {states.map((s) => (s.reasons.length
+                ? <optgroup label={s.name}><option value={s.value}>{s.name}</option>{s.reasons.map((r) => <option value={r.value}>{r.name}</option>)}</optgroup>
+                : <option value={s.value}>{s.name}</option>))}
+            </select>
+          </label>
+          <label><span>{page('sort')}</span>
+            <select name="sort"><option value="">{page('sortRecords')}</option><option value="read">{page('sortRead')}</option><option value="changed">{page('sortChanged')}</option><option value="name">{page('sortName')}</option></select>
+          </label>
+          <p><output>{tn(lang, 'statusPage.count', shops.length)}</output> <button type="reset" kind="text" hidden>{page('reset')}</button></p>
+        </form>
+        <ol>{first.map((s) => <StatusShop shop={s} text={rowText(s, say)} />)}</ol>
+        <template><StatusShop /></template>
+        <button type="button" name="more" kind="secondary" hidden={shops.length <= first.length}>{page('more')}</button>
+      </section>
+    </vf-status-shops>
+
+    <vf-status-breakdowns>
+      <section aria-labelledby="states">
+        <h2 id="states">{shown.get('states')}</h2>
+        {without.map((s) => (
+          <>
+            <StatusBars lang={lang} max={shops.length} rows={[{ ...s, href: view('state', s.value) }]} />
+            {s.reasons.length > 0 && <vf-status-reasons><StatusBars lang={lang} max={shops.length} rows={s.reasons.map((r) => ({ ...r, href: view('state', r.value) }))} /></vf-status-reasons>}
+          </>
+        ))}
+      </section>
+      <section aria-labelledby="countries">
+        <h2 id="countries">{shown.get('countries')}</h2>
+        <StatusBars lang={lang} rows={countryBars.slice(0, config.status.countries)} />
+        {countryBars.length > config.status.countries && (
+          <details>
+            <summary>{page('restCountries')}</summary>
+            <StatusBars lang={lang} max={countryBars[0].count} rows={countryBars.slice(config.status.countries)} />
+          </details>
+        )}
+      </section>
+      {shown.has('usage') && (
+        <section aria-labelledby="usage">
+          <h2 id="usage">{shown.get('usage')}</h2>
+          <p>{t(lang, 'statusUsageBody', { known: number(lang, known) })}</p>
+          <StatusBars lang={lang} rows={platformBars} />
+          {themes.map(([p, list]) => (
+            <details>
+              <summary>{t(lang, 'statusThemesTitle', { platform: named(p) })}</summary>
+              <StatusBars lang={lang} rows={list.slice(0, config.status.themes).map(([name, count]) => ({ name, count }))} />
+            </details>
+          ))}
+        </section>
+      )}
+      {shown.has('formats') && (
+        <section aria-labelledby="formats">
+          <h2 id="formats">{shown.get('formats')}</h2>
+          <StatusBars lang={lang} rows={formatBars} />
+        </section>
+      )}
+      {shown.has('weeks') && (
+        <section aria-labelledby="weeks">
+          <h2 id="weeks">{shown.get('weeks')}</h2>
+          <p>{page('weeksBody')}</p>
+          <figure>
+            <table aria-labelledby="weeks">
+              <thead><tr>{page('weeksColumns').map((col) => <th scope="col">{col}</th>)}</tr></thead>
+              <tbody>{weeks.map((w) => <tr><td><time datetime={w.date}>{day(lang, w.date)}</time></td>{[(w.statuses.ok || 0) + (w.statuses.listed || 0), w.statuses.dead || 0, w.crawledRecords].map((n) => <td>{n != null && <data value={n}>{number(lang, n)}</data>}</td>)}</tr>)}</tbody>
+            </table>
+          </figure>
+        </section>
+      )}
+      {quality && (
+        <section aria-labelledby="quality">
+          <h2 id="quality">{shown.get('quality')}</h2>
+          <p>{t(lang, 'statusQualityBody')}</p>
+          {checks.length > 0 && (
+            <figure>
+              <table aria-labelledby="quality">
+                <thead><tr>{t(lang, 'statusQualityColumns').map((col) => <th scope="col">{col}</th>)}</tr></thead>
+                <tbody>{checks.map(([check, n]) => <tr><td>{t(lang, `quality.${check}`)}</td><td><data value={n}>{number(lang, n)}</data></td></tr>)}</tbody>
+              </table>
+            </figure>
+          )}
+          {quality.suspectShops.length > 0 && (
+            <>
+              <h3 id="suspects">{t(lang, 'statusQualityShops')}</h3>
+              <figure>
+                <table aria-labelledby="suspects">
+                  <thead><tr>{t(lang, 'statusQualityShopColumns').map((col) => <th scope="col">{col}</th>)}</tr></thead>
+                  <tbody>{quality.suspectShops.map((s) => <tr><td><a href={view('q', s.shop)}>{s.shop}</a></td><td>{s.currency}</td><td><data value={s.medianEur}>{price(lang, Math.round(s.medianEur * 100), 'EUR')}</data></td></tr>)}</tbody>
+                </table>
+              </figure>
+            </>
+          )}
+        </section>
+      )}
+    </vf-status-breakdowns>
+    <p><a href="/status/shops.json">{page('json')}</a></p>
+  </article>
+</Base>
+<script>
+  import '../../components/vf-status-shops.js';
+</script>

@@ -80,12 +80,9 @@
   "submitAction": "Suggest a shop on GitHub",
   "statusTitle": "Data status",
   "statusBody": "Every shop is checked daily: is the site up, does robots.txt allow us, does it still sell records, can we read its catalog.",
-  "statusColumns": [
-    "Status",
-    "Shops"
-  ],
   "status": {
     "ok": "Searchable catalog",
+    "empty": "Catalog readable, no records found",
     "listed": "Listed, catalog not readable",
     "blocked": "Excluded by robots.txt",
     "not-music": "No longer sells records",
@@ -97,14 +94,6 @@
   "footerNote": "Prices and stock come from each shop and can change. Links go to the shops.",
   "notFoundTitle": "Page not found",
   "notFoundBody": "This page doesn't exist. Search for a record with the box above, or start from the home page.",
-  "statusChangesTitle": "Changes in the last 30 days",
-  "statusDeadTitle": "Unreachable shops",
-  "statusShopColumns": [
-    "Shop",
-    "Status",
-    "Since",
-    "Last seen alive"
-  ],
   "statusQualityTitle": "Data checks",
   "statusQualityBody": "Each build checks the records: test listings and non-records are left out, implausible prices are hidden.",
   "statusQualityColumns": [
@@ -456,7 +445,14 @@
     "forbidden": "The site turns visitors away",
     "serverError": "The site has a server error",
     "parked": "The domain is parked or for sale",
-    "unreachable": "The site cannot be reached"
+    "unreachable": "The site cannot be reached",
+    "noCatalog": "We can't read a catalog on its site yet",
+    "turnedAway": "Its site turns our bot away",
+    "robots": "Its robots.txt asks us not to read it",
+    "catalogError": "Its catalog doesn't answer our bot",
+    "readFailed": "The last reading of its catalog failed",
+    "waiting": "Waiting for its turn to be read",
+    "noRecords": "No vinyl records in stock in its catalog"
   },
   "currency": {
     "label": "Prices in",
@@ -749,12 +745,7 @@
     "removed": "{name} removed from this browser."
   },
   "statusUsageTitle": "What the shops use",
-  "statusUsageBody": "The software of the {known} listed shops whose site says it, from the daily check. Shopify and WooCommerce catalogs are searchable here the day after.",
-  "statusUsageColumns": [
-    "Software",
-    "Shops",
-    "Share"
-  ],
+  "statusUsageBody": "The software of the {known} shops whose site says it, from the daily check. Shopify and WooCommerce catalogs are searchable here the day after.",
   "statusThemesTitle": "{platform} themes",
   "statusThemeColumns": [
     "Theme",
@@ -772,5 +763,50 @@
     "referral": "A referral link: if you sign up, LP/EP Finder may earn a commission, at no cost to you.",
     "then": "Once it's online, add your shop here",
     "fromSubmit": "No online shop yet? The options"
+  },
+  "statusPage": {
+    "nav": "On this page",
+    "records": "Records in stock",
+    "searchable": "Searchable shops",
+    "listed": "Listed shops",
+    "countries": "Countries",
+    "shops": "Browse the shops",
+    "find": "Shop name or website",
+    "country": "Country",
+    "platform": "Software",
+    "state": "Status",
+    "sort": "Sort by",
+    "allCountries": "All countries",
+    "allPlatforms": "All software",
+    "allStates": "All statuses",
+    "sortRecords": "Most records",
+    "sortRead": "Read longest ago",
+    "sortChanged": "Latest change",
+    "sortName": "Name, A–Z",
+    "reset": "Clear the filters",
+    "count": {
+      "one": "1 shop",
+      "other": "{count} shops"
+    },
+    "none": "No shop matches. Try another name, or clear the filters.",
+    "more": "Show more shops",
+    "error": "The list of shops didn't load. Check your connection and try again.",
+    "read": "Read {date}",
+    "since": "Since {date}",
+    "noscript": "Searching this list needs JavaScript. Every listed shop is also on its country's page:",
+    "allShops": "Shops by country",
+    "states": "Why some shops have no records",
+    "byCountry": "Shops by country",
+    "restCountries": "All the other countries",
+    "formats": "New this week, by format",
+    "weeks": "Week by week",
+    "weeksBody": "A snapshot is kept every week. Products read are those of the Shopify and WooCommerce catalogs, before the data checks.",
+    "weeksColumns": [
+      "Date",
+      "Shops online",
+      "Shops unreachable",
+      "Products read"
+    ],
+    "json": "The list of shops as JSON"
   }
 }
