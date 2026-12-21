@@ -79,3 +79,13 @@ test('an artist search shows different albums, one row each', async ({ page }) =
   const known = ['ok computer', 'in rainbows', 'kid a', 'bends', 'pablo honey', 'hail to the thief', 'amnesiac', 'moon shaped pool', 'king of limbs'];
   expect(known.filter((album) => titles.some((x) => x.includes(album))).length, titles.join(' | ')).toBeGreaterThanOrEqual(4);
 });
+
+test('a row says how many shops have the record, not cut off by its formats', async ({ page }) => {
+  await page.goto('/');
+  await search(page, 'radiohead');
+  const cut = await page.locator('vf-results ol vf-release vf-meta').evaluateAll((all) => all.slice(0, 8).filter((m) => {
+    const first = m.querySelector('span');
+    return first.getBoundingClientRect().left < m.getBoundingClientRect().left - 1 || first.scrollWidth > first.clientWidth;
+  }).length);
+  expect(cut).toBe(0);
+});

@@ -3,13 +3,14 @@ import { splitTitle } from '../lib/search/title.js';
 import { el, attrs } from './dom.js';
 import { cover } from './cover.js';
 import { price } from './price.js';
+import { MAX_FORMATS } from '../lib/search/group.js';
 import { origin, watch, selectKey } from './release-parts.js';
 import { region } from './viewer.js';
 import { hrefFor } from './selection.js';
 import { ownedKeys } from '../lib/watch/owned.js';
 
 /**
- * Glance facts: "6 shops" (or the shop of a single copy), "4 in stock" or "Sold out", the formats,
+ * Glance facts: "6 shops" (or the shop of a single copy), "Sold out" when no copy is left, the formats (MAX_FORMATS at most),
  * and the viewer's flag when a copy is in stock in their country. Phones show the first one and the flag.
  */
 function meta(v, owned) {
@@ -17,8 +18,8 @@ function meta(v, owned) {
   return el('vf-meta', {},
     owned ? attrs(el('vf-badge', { textContent: t('results.owned') }), { kind: 'owned' }) : null,
     el('span', { textContent: single ? v.offers[0].shop.name : tn('results.shops', v.shops) }),
-    el('span', { textContent: v.inStock ? tn('results.inStockCount', v.inStock) : t('soldOut') }),
-    v.formats.length ? el('span', { textContent: v.formats.map((f) => t(`formats.${f}`)).join(' / ') }) : null,
+    v.inStock ? null : el('span', { textContent: t('soldOut') }),
+    v.formats.length && v.formats.length <= MAX_FORMATS ? el('span', { textContent: v.formats.map((f) => t(`formats.${f}`)).join(' / ') }) : null,
     v.local ? origin(region) : null);
 }
 

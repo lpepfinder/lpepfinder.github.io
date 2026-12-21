@@ -3,6 +3,7 @@ import { t, tn, price } from '../lib/i18n.js';
 import { splitTitle } from '../lib/search/title.js';
 import { thumb } from '../lib/thumb.js';
 import { releaseGroups, clientRecord } from '../lib/release-groups.js';
+import { MAX_FORMATS } from '../lib/search/group.js';
 import Sheet from './Sheet.astro';
 import Ad from './Ad.astro';
 import config from '../../data/config.json';
@@ -41,8 +42,8 @@ const formats = (g) => g.formats.map((f) => t(lang, `formats.${f}`)).join(' / ')
                 <vf-name>{artist && <vf-artist>{artist}</vf-artist>}{artist && <span> – </span>}<vf-title>{title}</vf-title></vf-name>
                 <vf-meta>
                   <span>{g.offers.length === 1 ? g.cheapest.shop.name : tn(lang, 'results.shops', g.shops)}</span>
-                  <span>{tn(lang, 'results.inStockCount', g.inStock)}</span>
-                  {g.formats.length > 0 && <span>{formats(g)}</span>}
+                  {!g.inStock && <span>{t(lang, 'soldOut')}</span>}
+                  {g.formats.length > 0 && g.formats.length <= MAX_FORMATS && <span>{formats(g)}</span>}
                 </vf-meta>
                 <vf-price><data value={g.cheapest.price ?? ''}>{g.offers.length > 1 ? t(lang, 'results.from', { price: main }) : main}</data></vf-price>
               </a>

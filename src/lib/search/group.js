@@ -8,6 +8,9 @@ import { detectFormat } from './format.js';
  * in, which is the rank order (diversified by shop) of the client.
  */
 
+/** Formats a row names at most: with more, they would push out how many shops have the record (its detail has each copy's). */
+export const MAX_FORMATS = 2;
+
 /**
  * Add loaded records to `groups` (Map key → { key, watchKey, keys, offers }); returns the new groups and the ones that grew.
  * by: the key that makes a group, the release key, or albumKey (edition.js) where rows are shown to people.
