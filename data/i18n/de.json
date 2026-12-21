@@ -593,26 +593,12 @@
     "matching": "Suche nach Platten… {done} / {total} Tracks",
     "checking": "Discogs-Links werden geprüft…",
     "found": {
-      "one": "1 Platte auf Lager für diese {tracks} Tracks. Hake an, was du beobachten willst.",
-      "other": "{count} Platten auf Lager für diese {tracks} Tracks. Hake an, was du beobachten willst."
+      "one": "1 Platte auf Lager für diese {tracks} Tracks, jetzt in deiner Liste.",
+      "other": "{count} Platten auf Lager für diese {tracks} Tracks, jetzt in deiner Liste."
     },
     "none": "Keine Platte auf Lager für diese {tracks} Tracks gefunden.",
     "empty": "Dieses Radio hat noch keine Tracks.",
-    "error": "Das Radio von {handle} konnte nicht gelesen werden. Prüfe das Handle.",
-    "exact": "Discogs-Link von „{track}“",
-    "guess": "Enthält „{track}“? Vor dem Hinzufügen prüfen.",
-    "allExact": {
-      "one": "Der genaue Treffer",
-      "other": "Alle {count} genauen Treffer"
-    },
-    "allGuesses": {
-      "one": "Die Vermutung nach dem Songtitel",
-      "other": "Alle {count} Vermutungen nach den Songtiteln"
-    },
-    "add": {
-      "one": "1 zur Liste hinzufügen",
-      "other": "{count} zur Liste hinzufügen"
-    }
+    "error": "Das Radio von {handle} konnte nicht gelesen werden. Prüfe das Handle."
   },
   "sources": {
     "wants": "Discogs-Wunschliste · {user}",
@@ -665,12 +651,7 @@
     "syncing": "Wird synchronisiert …",
     "syncingCount": "Wird synchronisiert … bisher {count} Platten",
     "reading": "Radio wird gelesen …",
-    "toReview": {
-      "one": "1 Platte zu prüfen",
-      "other": "{count} Platten zu prüfen"
-    },
-    "show": "Anzeigen",
-    "review": "Prüfen"
+    "show": "Anzeigen"
   },
   "profile": {
     "type": {

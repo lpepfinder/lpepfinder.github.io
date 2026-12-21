@@ -1,4 +1,4 @@
-import { sources, checkDiscogs, freshness, checkRadio, radioFreshness, disconnect, restore, activity, EVENT, STEP } from '../lib/watch/sources.js';
+import { sources, checkDiscogs, freshness, checkRadio, radioFreshness, radioUnfinished, disconnect, restore, activity, EVENT, STEP } from '../lib/watch/sources.js';
 import { forget } from '../lib/watch/source.js';
 import { load, update } from '../lib/watch/store.js';
 import { toast } from './vf-toast.js';
@@ -17,7 +17,7 @@ const SOURCE = { wants: 'discogs', radio: 'radio' };
  * A card says how many records are watched and in stock; picking it (a radio input, name="source") shows only its
  * records in every view, the page listening to "change". A connected list's card has a ⋯ menu: Sync now, Disconnect
  * (its records stay) and Remove its records, each undone from the toast. While its import runs, sheet open or
- * closed, the card shows its progress and Show; a radio's matches waiting in the sheet show as "n to review".
+ * closed, the card shows its progress and Show; a radio's search for records left halfway goes on with the page.
  * A list's card also says whether it is up to date
  * (Discogs counts checked at most daily, the radio's newest track: sources.js), with Resync when it changed or is
  * old, or Find records when the radio has tracks not read yet. The collection marks records Owned: a card without
@@ -72,6 +72,11 @@ export class VfWatchSources extends HTMLElement {
       checkDiscogs({ signal }).catch(() => {}),
       checkRadio({ signal }).catch(() => {}),
     ]);
+    // a radio's records were being looked for when the page was left: go on, its card shows how far it is
+    const handle = radioUnfinished();
+    if (!handle || activity().radio) return;
+    await customElements.whenDefined('vf-radio-import');
+    if (this.isConnected) this.closest('vf-watch-page').querySelector('vf-radio-import').read(handle);
   }
 
   render() {
@@ -112,7 +117,7 @@ export class VfWatchSources extends HTMLElement {
 
   /**
    * A connected list: its records and whether it's up to date, with its action when it isn't, and its ⋯ menu.
-   * While it's being read, its progress instead, with Show (the sheet); a radio's matches to review, with Review.
+   * While it's being read, its progress instead, with Show (the sheet).
    */
   listCard(kind, f, s, counts, source) {
     const radio = kind === 'radio';
@@ -121,22 +126,21 @@ export class VfWatchSources extends HTMLElement {
     const busy = activity()[kind];
     const note = busy ? [] : radio ? this.radioNote(f) : this.discogsNote(f, kind);
     const button = (name, glyph, text) => attrs(el('button', { type: 'button', name, value: kind }, icon(glyph), text), { kind: 'secondary' });
-    const action = busy ? button('show', busy.status === 'review' ? 'search' : 'expand', t(busy.status === 'review' ? 'sources.review' : 'sources.show'))
+    const action = busy ? button('show', 'expand', t('sources.show'))
       : f.state === 'current' ? null
       : button('resync', f.state === 'new' ? 'search' : 'refresh', t(f.state === 'new' ? 'radio.find' : 'sources.resync'));
     const detail = counts ? this.counts(counts) : null;
-    const card = attrs(this.card(kind, f.state, label, detail, counts && f.state !== 'new' ? source : null, note, action), { state: f.state, busy: busy?.status || null });
+    const card = attrs(this.card(kind, f.state, label, detail, counts && (f.state !== 'new' || counts.n) ? source : null, note, action), { state: f.state, busy: busy?.status || null });
     if (busy) card.querySelector(':scope > :is(label, div)').after(this.busyNote(kind, busy));
     else card.append(this.menu(kind, label));
     return card;
   }
 
-  /** "Syncing… 1,200 records so far" over a bar, or "12 records to review". */
+  /** "Syncing… 1,200 records so far" over a bar. */
   busyNote(kind, busy) {
-    if (busy.status === 'review') return el('small', { textContent: tn('sources.toReview', busy.n) });
     const bar = el('progress', { max: busy.total || 1, value: busy.done });
     if (!busy.total) bar.removeAttribute('value');
-    const text = kind === 'radio' ? t('sources.reading') : busy.n ? t('sources.syncingCount', { count: formatNumber(busy.n) }) : t('sources.syncing');
+    const text = kind === 'radio' && !busy.n ? t('sources.reading') : busy.n ? t('sources.syncingCount', { count: formatNumber(busy.n) }) : t('sources.syncing');
     return el('vf-progress', {}, el('label', { textContent: text }), bar);
   }
 
@@ -212,7 +216,7 @@ export class VfWatchSources extends HTMLElement {
 
   radioNote(f) {
     if (f.state === 'new') return [t('sources.radioNew')];
-    return [f.state === 'changed' ? t('sources.radioAdded') : t('sources.current'), f.n == null ? null : tn('sources.tracks', f.n), t('sources.read', { ago: formatAgo(f.at) })];
+    return [f.state === 'changed' ? t('sources.radioAdded') : f.state === 'current' ? t(sources().radio.added?.length === 0 ? 'me.none' : 'sources.current') : null, f.n == null ? null : tn('sources.tracks', f.n), t('sources.read', { ago: formatAgo(f.at) })];
   }
 
   /**
@@ -248,7 +252,7 @@ export class VfWatchSources extends HTMLElement {
     return this.card(kind, 'none', this.noneLabel(kind), null, null, [t(`sources.${kind}Hint`)], action);
   }
 
-  /** The radio's reading in the sheet, with its matches to review. */
+  /** The radio's reading in the sheet. */
   readRadio() {
     const page = this.closest('vf-watch-page') || document;
     const sheet = page.querySelector('vf-sheet[name="radio"]');

@@ -593,26 +593,12 @@
     "matching": "Looking for records… {done} / {total} tracks",
     "checking": "Checking Discogs links…",
     "found": {
-      "one": "1 record in stock for these {tracks} tracks. Tick the ones to watch.",
-      "other": "{count} records in stock for these {tracks} tracks. Tick the ones to watch."
+      "one": "1 record in stock for these {tracks} tracks, now in your list.",
+      "other": "{count} records in stock for these {tracks} tracks, now in your list."
     },
     "none": "No record in stock found for these {tracks} tracks.",
     "empty": "This radio has no tracks yet.",
-    "error": "The radio of {handle} couldn't be read. Check the handle.",
-    "exact": "Discogs link of “{track}”",
-    "guess": "Has “{track}”? Check before adding.",
-    "allExact": {
-      "one": "The exact match",
-      "other": "All {count} exact matches"
-    },
-    "allGuesses": {
-      "one": "The guess, from the song title",
-      "other": "All {count} guesses, from the song titles"
-    },
-    "add": {
-      "one": "Add 1 to my watchlist",
-      "other": "Add {count} to my watchlist"
-    }
+    "error": "The radio of {handle} couldn't be read. Check the handle."
   },
   "sources": {
     "wants": "Discogs wantlist · {user}",
@@ -665,12 +651,7 @@
     "syncing": "Syncing…",
     "syncingCount": "Syncing… {count} records so far",
     "reading": "Reading the radio…",
-    "toReview": {
-      "one": "1 record to review",
-      "other": "{count} records to review"
-    },
-    "show": "Show",
-    "review": "Review"
+    "show": "Show"
   },
   "profile": {
     "type": {

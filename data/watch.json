@@ -1,5 +1,5 @@
 {
-  "description": "Browser watchlist. Editable: limits and the format rules that decide what counts as vinyl. discogsCheckHours: how often the watch page asks Discogs whether an imported list changed (one light request per list); discogsStaleDays: after this, an unchanged list is still offered a resync. radio: a Radio4000 radio's tracks are kept in the browser (maxTracks at most) and read again only from the newest, in full every fullEveryDays; maxCandidates records per track to review.",
+  "description": "Browser watchlist. Editable: limits and the format rules that decide what counts as vinyl. discogsCheckHours: how often the watch page asks Discogs whether an imported list changed (one light request per list); discogsStaleDays: after this, an unchanged list is still offered a resync. radio: a Radio4000 radio's tracks are kept in the browser (maxTracks at most) and read again only from the newest, in full every fullEveryDays; maxCandidates records per track at most, added to the list every addEvery tracks; after staleDays, looking again is offered (other records are in stock).",
   "installHintAfter": 3,
   "toastSeconds": 12,
   "nowConcurrency": 8,
@@ -18,6 +18,8 @@
   "radio": {
     "maxTracks": 5000,
     "fullEveryDays": 30,
-    "maxCandidates": 3
+    "maxCandidates": 3,
+    "addEvery": 25,
+    "staleDays": 7
   }
 }

@@ -593,26 +593,12 @@
     "matching": "Recherche de disques… {done} / {total} morceaux",
     "checking": "Vérification des liens Discogs…",
     "found": {
-      "one": "1 disque en stock pour ces {tracks} morceaux. Cochez ceux à suivre.",
-      "other": "{count} disques en stock pour ces {tracks} morceaux. Cochez ceux à suivre."
+      "one": "1 disque en stock pour ces {tracks} morceaux, ajouté à votre liste.",
+      "other": "{count} disques en stock pour ces {tracks} morceaux, ajoutés à votre liste."
     },
     "none": "Aucun disque en stock trouvé pour ces {tracks} morceaux.",
     "empty": "Cette radio n’a pas encore de morceaux.",
-    "error": "La radio de {handle} n’a pas pu être lue. Vérifiez l’identifiant.",
-    "exact": "Lien Discogs de « {track} »",
-    "guess": "Contient « {track} » ? À vérifier avant d’ajouter.",
-    "allExact": {
-      "one": "La correspondance exacte",
-      "other": "Les {count} correspondances exactes"
-    },
-    "allGuesses": {
-      "one": "La supposition, d’après le titre",
-      "other": "Les {count} suppositions, d’après les titres"
-    },
-    "add": {
-      "one": "Ajouter 1 à ma liste",
-      "other": "Ajouter {count} à ma liste"
-    }
+    "error": "La radio de {handle} n’a pas pu être lue. Vérifiez l’identifiant."
   },
   "sources": {
     "wants": "Liste d’envies Discogs · {user}",
@@ -665,12 +651,7 @@
     "syncing": "Synchronisation…",
     "syncingCount": "Synchronisation… {count} disques pour l’instant",
     "reading": "Lecture de la radio…",
-    "toReview": {
-      "one": "1 disque à vérifier",
-      "other": "{count} disques à vérifier"
-    },
-    "show": "Afficher",
-    "review": "Vérifier"
+    "show": "Afficher"
   },
   "profile": {
     "type": {

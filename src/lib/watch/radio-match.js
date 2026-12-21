@@ -1,7 +1,7 @@
 /**
  * Records in stock for a radio's tracks (radio.js). A track with a Discogs link is an exact want (looked up
  * on Discogs); otherwise its "Artist – Song" is searched in the index and a record counts when its title
- * holds the artist's and the song's words: the single or the album with that song, a guess to confirm.
+ * holds the artist's and the song's words: the single or the album with that song.
  */
 import { SearchClient } from '../search/client.js';
 import { addToGroups } from '../search/group.js';
@@ -29,16 +29,17 @@ const LOOK_AT = 300;
 /**
  * Candidates for each track, in the radio's order: { track, ref } for a Discogs link,
  * { track, song, groups: [{ key, title, offers }] } for a song found on records in stock.
- * onProgress(done, total) after each track.
+ * onFound(candidate) as each is found, onProgress(done, total) after each track.
  */
-export async function matchRadio(tracks, { maxCandidates = 3, onProgress } = {}) {
+export async function matchRadio(tracks, { maxCandidates = 3, onProgress, onFound } = {}) {
   client ??= new SearchClient();
   const out = [];
+  const found = (candidate) => { out.push(candidate); onFound?.(candidate); };
   let done = 0;
   for (const track of tracks) {
     const ref = discogsRef(track.discogsUrl);
     const song = !ref && songOf(track.title);
-    if (ref) out.push({ track, ref });
+    if (ref) found({ track, ref });
     else if (song) {
       const q = `${song.artist} ${song.song}`;
       const ids = await client.match(q).catch(() => []);
@@ -46,11 +47,11 @@ export async function matchRadio(tracks, { maxCandidates = 3, onProgress } = {})
         const order = await client.rank(ids, q);
         const groups = new Map();
         addToGroups(groups, await client.records(order.slice(0, LOOK_AT)));
-        const found = [...groups.values()]
+        const records = [...groups.values()]
           .filter((g) => g.watchKey && g.offers.some((o) => o.available) && holds(g.offers[0].title, song))
           .slice(0, maxCandidates)
           .map((g) => ({ key: g.watchKey, title: g.offers[0].title, offers: g.offers.filter((o) => o.available) }));
-        if (found.length) out.push({ track, song, groups: found });
+        if (records.length) found({ track, song, groups: records });
       }
     }
     onProgress?.(++done, tracks.length);

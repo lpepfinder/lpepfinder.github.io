@@ -35,7 +35,7 @@ vf-watch-shop[local="true"] h3 { color: var(--color-fg); }
 vf-watch-shop-detail { display: grid; gap: var(--space-sm); align-content: start; padding-block: var(--space-m); }
 vf-watch-shop-detail h2 { margin: 0; font-size: var(--size-xl); }
 vf-watch-shop-detail hgroup p { margin: var(--space-xs) 0 0; }
-vf-watch-shop-detail > p > a { display: inline-flex; align-items: center; min-block-size: var(--tap); padding-inline: var(--space-m); border-radius: var(--radius); background: var(--color-chip-on); color: var(--color-chip-on-fg); font-weight: var(--weight-semi); text-decoration: none; }
+vf-watch-shop-detail > p > a { display: inline-flex; align-items: center; min-block-size: var(--tap); padding-inline: var(--space-m); border-radius: var(--radius-pill); background: var(--color-chip-on); color: var(--color-chip-on-fg); font-weight: var(--weight-semi); text-decoration: none; }
 vf-watch-shop-detail ul { list-style: none; margin: 0; padding: 0; }
 vf-watch-shop-detail li { display: flex; justify-content: space-between; gap: var(--space-sm); align-items: center; min-block-size: var(--tap); border-block-start: var(--hairline) solid var(--color-line); }
 vf-watch-shop-detail li a { overflow-wrap: anywhere; padding-block: var(--space-s); }
@@ -278,7 +278,7 @@ vf-watch-controls menu { display: flex; flex-wrap: wrap; gap: var(--space-s); ma
 vf-watch-page > :is(nav, vf-watch-filters) vf-icon { --icon-size: 1rem; flex: none; }
 vf-watch-page > nav a { gap: var(--space-xs); }
 
-/* <vf-radio-import>: records for a Radio4000 radio's tracks, reviewed before they're added */
+/* <vf-radio-import>: records for a Radio4000 radio's tracks */
 :is(vf-watch-start, vf-sheet-body) > h3 { margin: var(--space-m) 0 0; font-size: var(--size-base); }
 vf-radio-import { display: grid; gap: var(--space-s); min-inline-size: 0; }
 vf-radio-import p { margin: 0; color: var(--color-muted); font-size: var(--size-sm); }
@@ -289,18 +289,6 @@ vf-radio-import output:empty { display: none; }
 vf-radio-import[status="error"] output { color: var(--color-danger); }
 vf-radio-import[status="loading"] button[type="submit"] { opacity: var(--busy-opacity); pointer-events: none; }
 /* the review scrolls with the sheet (one scroll bar): its group headings stick to the top, Add to the bottom */
-vf-radio-import ol { list-style: none; margin: 0; padding: 0; display: grid; }
-vf-radio-import ol:empty { display: none; }
-vf-radio-import ol ol { display: block; }
-vf-radio-import ol > li > label { display: flex; gap: var(--space-s); align-items: center; min-block-size: var(--tap); padding-block: var(--space-s); border-block-end: var(--hairline) solid var(--color-line); background: var(--sheet-bg, var(--color-surface)); font-weight: var(--weight-bold); cursor: pointer; position: sticky; inset-block-start: 0; z-index: 1; }
-vf-radio-import ol > li > label input { inline-size: var(--space-m); block-size: var(--space-m); accent-color: var(--color-accent); flex: none; }
-vf-radio-match { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-sm); align-items: center; padding-block: var(--space-s); border-block-end: var(--hairline) solid var(--color-line); }
-vf-radio-match label { display: flex; gap: var(--space-s); align-items: start; font-weight: var(--weight-semi); cursor: pointer; }
-vf-radio-match input { margin-block-start: 0.2em; inline-size: var(--space-m); block-size: var(--space-m); accent-color: var(--color-accent); flex: none; }
-vf-radio-match > p { grid-column: 1 / -1; padding-inline-start: var(--space-l); }
-vf-radio-match[exact="true"] > p { color: var(--color-ok); }
-vf-radio-import > button[name="add"][hidden] { display: none; }
-vf-radio-import > button[name="add"] { position: sticky; inset-block-end: 0; z-index: 1; justify-self: stretch; box-shadow: 0 var(--space-m) 0 var(--space-s) var(--sheet-bg, var(--color-surface)); }
 
 /* <vf-legacy-profiles>: once, the profiles a browser kept before they were removed (legacy.js), each with its actions */
 vf-legacy-profiles { display: grid; gap: var(--space-s); padding: var(--space-m); border: var(--hairline) solid var(--color-watching); border-radius: var(--radius); background: var(--color-surface); }

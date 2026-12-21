@@ -3,7 +3,8 @@
  *   discogs   { user, wants: { n, at }, collection: { n, at }, remote: { wants, collection }, checkedAt }
  *             n: records read at the last import; remote: the counts Discogs shows now (checked at most
  *             every config.discogsCheckHours, only for lists imported before, one light request each)
- *   radio     { handle, n, at, newest, remote, checkedAt }: the Radio4000 radio read last (radio.js); n tracks read at `at`, `newest` the newest track then, `remote` the
+ *   radio     { handle, n, at, newest, remote, checkedAt, matchedAt, added }: the Radio4000 radio read last (radio.js); n tracks read at `at`,
+ *             `matchedAt` when their records had all been looked for, `added` the keys of those added to the list, `newest` the newest track then, `remote` the
  *             newest track now (checked at most every config.discogsCheckHours, one light request)
  * Kept in localStorage ("vf.sources"); every access is guarded.
  */
@@ -71,7 +72,7 @@ export const restore = (saved) => change((s) => { for (const k of Object.keys(s)
 
 /**
  * What an import is doing now, per list, for the overview cards while its sheet is closed (in memory only):
- *   { wants|collection|radio: { status: "loading"|"review", done, total, n } }
+ *   { wants|collection|radio: { status: "loading", done, total, n } }
  * A new status re-renders the cards (EVENT); a step only moves their progress bar (STEP, detail: kind).
  */
 export const STEP = 'vf-sources-step';
@@ -79,7 +80,7 @@ const busy = {};
 export const activity = () => busy;
 export function report(kind, status, done = 0, total = 0, n = 0) {
   const was = busy[kind]?.status;
-  if (status === 'loading' || status === 'review') busy[kind] = { status, done, total, n };
+  if (status === 'loading') busy[kind] = { status, done, total, n };
   else delete busy[kind];
   dispatchEvent(was === busy[kind]?.status ? new CustomEvent(STEP, { detail: kind }) : new Event(EVENT));
 }
@@ -119,11 +120,37 @@ export function freshness(kind, s = sources()) {
   return { state: 'current', diff: 0, at: list.at, n: list.n, remote };
 }
 
-/** A radio's tracks were read and matched: `n` tracks, `newest` the uri of the newest. */
+/** A radio's tracks were read: `n` tracks, `newest` the uri of the newest. Its records are still to be found (radioMatched). */
 export const radioRead = (handle, n, newest) => change((s) => {
   const now = new Date().toISOString();
-  s.radio = { handle, n, at: now, newest, remote: newest, checkedAt: now };
+  const added = (s.radio?.handle === handle && s.radio.added) || [];
+  s.radio = { handle, n, at: now, newest, remote: newest, checkedAt: now, added };
 });
+
+/** The records in stock for the radio's tracks were looked for, to the end. */
+export const radioMatched = (handle) => change((s) => { if (s.radio?.handle === handle) s.radio.matchedAt = new Date().toISOString(); });
+
+/** Records found for the radio, without those added before and removed by hand since; what is left is remembered as added. */
+export function radioAdded(records) {
+  const { items } = load();
+  let out = [];
+  change((s) => {
+    if (!s.radio) return;
+    const before = new Set(s.radio.added);
+    out = records.filter((r) => !before.has(r.key) || items[r.key]);
+    s.radio.added = [...new Set([...before, ...out.map((r) => r.key)])];
+  });
+  return out;
+}
+
+/**
+ * When a radio's records had all been looked for, or null. One read before 2026-12-21 doesn't say: its records were chosen
+ * by hand, so with some in the list it was finished.
+ */
+const matchedAt = (r) => r.matchedAt || (!r.added && Object.values(load().items).some((it) => it.p) ? r.at : null);
+
+/** The handle of a radio whose search for records was left before its end (the page closed), or null. */
+export function radioUnfinished(s = sources()) { return s.radio?.at && !matchedAt(s.radio) ? s.radio.handle : null; }
 
 /** Whether the radio read before has tracks that reading didn't see. At most every config.discogsCheckHours unless forced. */
 export async function checkRadio({ force = false, signal } = {}) {
@@ -140,10 +167,14 @@ export async function checkRadio({ force = false, signal } = {}) {
   });
 }
 
-/** "new" (tracks never read), "changed" (tracks added since), "current", or null (no radio, or no tracks). */
+/**
+ * "new" (its records never looked for to the end), "changed" (tracks added since), "old" (looked for more than
+ * config.radio.staleDays ago: the shops have other records now), "current", or null (no radio, or no tracks).
+ */
 export function radioFreshness(s = sources()) {
   const r = s.radio;
   if (!r || (!r.at && !r.remote)) return null;
-  const state = !r.at ? 'new' : r.remote && r.remote !== r.newest ? 'changed' : 'current';
+  const stale = Date.now() - Date.parse(matchedAt(r)) > config.radio.staleDays * DAY;
+  const state = !r.at || !matchedAt(r) ? 'new' : r.remote && r.remote !== r.newest ? 'changed' : stale ? 'old' : 'current';
   return { state, handle: r.handle, n: r.n ?? null, at: r.at || null };
 }

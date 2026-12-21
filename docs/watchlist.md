@@ -16,11 +16,11 @@ The watchlist is on the **Me** tab (`/me/`). It answers one question: which of t
 
 ## From a Radio4000 radio
 
-A [Radio4000](https://4000.radio) radio lives on Bluesky (atproto): type its handle under "From a Radio4000 radio" and its tracks are matched to records in stock. The tracks are kept in your browser: the first time the whole radio is read (up to 5,000 tracks), then only the tracks added since, and in full again once a month. A track with a Discogs link is matched exactly and ticked; for the others, records whose title holds the artist and the song are a guess, not ticked. You choose what to add.
+A [Radio4000](https://4000.radio) radio lives on Bluesky (atproto): type its handle under "From a Radio4000 radio" and its tracks are matched to records in stock. The tracks are kept in your browser: the first time the whole radio is read (up to 5,000 tracks), then only the tracks added since, and in full again once a month. The records in stock go into your list as they're found: about 20 seconds for 1,500 tracks, and it goes on by itself if you leave the page before the end. A track with a Discogs link gives that exact record; the others give the records whose title holds the artist and the song (the single, or the album named after it). Remove one that doesn't fit: it won't come back.
 
 A record added from the radio remembers the tracks it was found for (their atproto address, `at://…/radio.4000.track/…`): its detail on the Me page shows them under "On your radio", each with **Listen**, which opens the track where it is hosted (YouTube, SoundCloud…). A YouTube track also has **Play**: the video plays right there, from youtube-nocookie.com. Nothing is loaded from YouTube until you tap Play; after that, YouTube sees that you watched it, as on its own site.
 
-Once read, the radio's card tells you when it has tracks you haven't matched yet (**Find records**), or new tracks since the last time (**Resync**): the page asks the radio for its newest track once a day, one light request.
+Once read, the radio's card tells you when it has tracks you haven't matched yet (**Find records**), or new tracks since the last time (**Resync**, also offered after a week, since the shops have other records by then): the page asks the radio for its newest track once a day, one light request.
 
 You can also watch any record from the search: the ☆ Watch button in its detail.
 

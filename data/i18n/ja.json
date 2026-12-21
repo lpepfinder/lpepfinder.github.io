@@ -562,24 +562,11 @@
     "matching": "レコードを検索中… {done} / {total} トラック",
     "checking": "Discogsリンクを確認中…",
     "found": {
-      "other": "{tracks}トラックに対して在庫のあるレコード{count}件。ウォッチするものにチェックしてください。"
+      "other": "{tracks}トラックに対して在庫のあるレコード{count}件をリストに追加しました。"
     },
     "none": "{tracks}トラックに在庫のあるレコードは見つかりませんでした。",
     "empty": "このラジオにはまだトラックがありません。",
-    "error": "{handle}のラジオを読み込めませんでした。ハンドルを確認してください。",
-    "exact": "「{track}」のDiscogsリンク",
-    "guess": "「{track}」を収録？追加する前に確認してください。",
-    "allExact": {
-      "one": "完全一致",
-      "other": "完全一致 {count} 件すべて"
-    },
-    "allGuesses": {
-      "one": "曲名からの推測",
-      "other": "曲名からの推測 {count} 件すべて"
-    },
-    "add": {
-      "other": "{count}件をリストに追加"
-    }
+    "error": "{handle}のラジオを読み込めませんでした。ハンドルを確認してください。"
   },
   "sources": {
     "wants": "Discogs ウォントリスト · {user}",
@@ -628,12 +615,7 @@
     "syncing": "同期中…",
     "syncingCount": "同期中… これまでに {count} 枚",
     "reading": "ラジオを読み込み中…",
-    "toReview": {
-      "one": "確認待ち 1 枚",
-      "other": "確認待ち {count} 枚"
-    },
-    "show": "表示",
-    "review": "確認"
+    "show": "表示"
   },
   "profile": {
     "type": {
