@@ -8,9 +8,12 @@ vf-results > output { color: var(--color-muted); font-size: var(--size-sm); }
 /* <vf-record-list>: the same cards, rendered at build time (new arrivals) */
 :is(vf-results, vf-record-list, vf-release-list) ol { list-style: none; margin: 0; padding: 0; display: grid; }
 vf-split > section > button { justify-self: center; }
-/* no layout shift while loading: a fixed-height skeleton, and room for a full page of results */
+/* no layout shift while loading: a fixed-height skeleton, room for a full page of results, and the list itself (its bar
+   and rows) not on screen until it is drawn in its place */
 vf-results:is([status="loading"], [status="done"]) { min-block-size: 100dvh; align-content: start; }
-vf-results[status="loading"] vf-split > section > ol { min-block-size: calc(var(--row-h) * 10); background: repeating-linear-gradient(to bottom, var(--color-skeleton) 0 calc(var(--row-h) - var(--space-s)), transparent 0 var(--row-h)); border-radius: var(--radius); }
+vf-results[status="loading"] vf-split > section::before { content: ""; visibility: visible; block-size: calc(var(--row-h) * 10); background: repeating-linear-gradient(to bottom, var(--color-skeleton) 0 calc(var(--row-h) - var(--space-s)), transparent 0 var(--row-h)); border-radius: var(--radius); }
+vf-results[status="loading"] > vf-split, vf-results[status="loading"] vf-split > section { visibility: hidden; }
+vf-results[status="loading"] > vf-split > vf-sheet { visibility: visible; }
 vf-results h2:empty { display: none; }
 
 vf-result { position: relative; display: grid; grid-template-columns: var(--thumb) minmax(0, 1fr) auto; grid-template-areas: "img head price" "img meta watch"; gap: var(--space-xs) var(--space-sm); align-items: start; min-block-size: var(--card-h); padding-block: var(--space-sm); border-block-end: var(--hairline) solid var(--color-line); }

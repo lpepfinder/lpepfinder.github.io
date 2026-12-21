@@ -139,3 +139,42 @@ test('record page: one ad, after the shops that have the record', async ({ page 
   await touch(page);
   await expect(ad.locator('ins')).toBeAttached();
 });
+
+/** Every layout shift not caused by a tap, added up as the browser scores it (web.dev/cls: over 0.1 is noticeable). */
+const watchShifts = (page) => page.addInitScript(() => {
+  window.__shift = 0;
+  new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.__shift += e.value; }).observe({ type: 'layout-shift', buffered: true });
+});
+const shift = (page) => page.evaluate(() => window.__shift);
+
+test('a search opened from a link draws its list in one go: nothing moves', async ({ page }) => {
+  await watchShifts(page);
+  // the links to an artist's page above the list come late
+  await page.route('**/search/artists.json', async (route) => { await new Promise((r) => setTimeout(r, 700)); await route.continue(); });
+  await page.goto('/?q=radiohead');
+  await expect(page.locator('vf-search')).toHaveAttribute('status', 'done', { timeout: 30_000 });
+  await page.waitForTimeout(300);
+  expect(await shift(page)).toBeLessThan(0.05);
+});
+
+for (const answer of ['filled', 'unfilled', 'blocked']) {
+  test(`an ad ${answer} while on screen moves nothing; without an ad its room goes once off screen`, async ({ page }) => {
+    test.skip(!slots.end, 'no end unit yet');
+    await page.route(GOOGLE, (route) => (answer === 'blocked' ? route.abort() : route.fulfill({ contentType: 'text/javascript', body: `setInterval(() => { for (const ins of document.querySelectorAll('ins:not([data-ad-status])')) ins.dataset.adStatus = '${answer}'; }, 100);` })));
+    await watchShifts(page);
+    await page.goto('/shops/gb/london/');
+    const ad = page.locator('vf-ad').last();
+    await ad.evaluate((a) => a.scrollIntoView({ block: 'center' }));
+    const height = await ad.evaluate((a) => a.offsetHeight);
+    if (answer === 'blocked') await expect(ad).toHaveAttribute('status', 'empty', { timeout: 10_000 });
+    else await expect(ad.locator('ins')).toHaveAttribute('data-ad-status', answer, { timeout: 10_000 });
+    await page.waitForTimeout(200);
+    expect(await ad.evaluate((a) => a.offsetHeight)).toBe(height);
+    expect(await shift(page)).toBeLessThan(0.01);
+    await page.evaluate(() => scrollTo(0, 0));
+    if (answer === 'filled') return;
+    await page.evaluate(() => { document.querySelector('main').style.paddingBlockStart = '200vh'; });
+    await expect(ad).toHaveAttribute('status', 'gone');
+    await expect(ad).toBeHidden();
+  });
+}

@@ -2,6 +2,7 @@ import { SearchClient } from '../lib/search/client.js';
 import { t, countryName } from './i18n.js';
 import { addRecent } from './recent.js';
 import './vf-results.js';
+import { rates } from './viewer.js';
 import { listen, unlisten } from './dom.js';
 import config from '../../data/config.json' with { type: 'json' };
 
@@ -77,15 +78,18 @@ export class VfSearch extends HTMLElement {
     if (!q) { this.results.idle(); return; }
     document.title = t('searchTitle', { query: q });
     this.results.loading();
+    // shops and countries named like the query: links to their pages, above the records (or the empty state)
+    const places = this.client.places(q, (cc) => [countryName(cc), english.of(cc)]).catch(() => []);
     try {
       const ids = await this.client.rank(await this.client.match(q), q, this.per);
+      // everything the first rows need, then all of it is drawn at once: nothing arrives above a list being read
+      const [links] = await Promise.all([places, rates(), this.client.records(ids.slice(0, this.per))]);
       if (!current()) return;
       this.ids = ids;
       this.shown = 0;
       this.results.checked = this.client.meta?.builtAt;
       this.results.start(q, this.ids.length);
-      // shops and countries named like the query: links to their pages, above the records (or the empty state)
-      this.client.places(q, (cc) => [countryName(cc), english.of(cc)]).then((p) => { if (current()) this.results.places(p); }, () => {});
+      this.results.places(links);
       if (this.ids.length) {
         await this.more(false);
         await this.results.restore(() => this.more(false), () => this.shown < this.ids.length);
@@ -126,6 +130,7 @@ export class VfSearch extends HTMLElement {
       first ??= row;
       if (this.results.groups.size - before >= this.releasesPer) break;
     }
+    if (run === this.runs) this.results.pageDone();
     if (focus) first?.focus();
   }
 }

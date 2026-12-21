@@ -94,10 +94,12 @@ export class VfResults extends HTMLElement {
     this.shown = shown;
     const { added, grown } = addToGroups(this.groups, records, { by: albumKey });
     const first = this.render(false, new Set([...added, ...grown]));
-    this.moreButton.hidden = shown >= this.total;
     this.live.textContent = t('showingOf', { shown: formatNumber(shown), total: formatNumber(this.total) });
     return first;
   }
+
+  /** The page's records are all in: "Show more", at the end of the list, when there are others. */
+  pageDone() { this.moreButton.hidden = this.shown >= this.total; }
 
   options() {
     const f = this.filters.value;
