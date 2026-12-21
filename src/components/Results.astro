@@ -3,6 +3,8 @@ import { t, localPath, number } from '../lib/i18n.js';
 import { catalog } from '../lib/catalog.js';
 import FiltersSheet from './FiltersSheet.astro';
 import Sheet from './Sheet.astro';
+import Ad from './Ad.astro';
+import config from '../../data/config.json';
 
 /**
  * Results region filled by <vf-search>, a <vf-split>: the filters (a sheet, the left rail from 90rem),
@@ -11,6 +13,8 @@ import Sheet from './Sheet.astro';
  */
 const { lang } = Astro.props;
 const listed = catalog().visible.filter((s) => !s.records).length;
+// an ad unit among the rows: vf-results keeps it in its place, and hidden while the list is short
+const ad = config.ads.enabled && config.ads.slots.list;
 const shops = localPath(lang, '/shops/');
 ---
 <vf-results status="idle" aria-busy="false" covers="on">
@@ -27,7 +31,7 @@ const shops = localPath(lang, '/shops/');
     <p></p>
     <button type="button" name="filters" kind="secondary"><vf-icon name="filter"></vf-icon><span>{t(lang, 'results.filters')}</span></button>
   </vf-results-bar>
-  <ol aria-labelledby="results-title"></ol>
+  <ol aria-labelledby="results-title">{ad && <li hidden><Ad lang={lang} place="list" /></li>}</ol>
   <vf-note reason="filtered" hidden><p>{t(lang, 'results.noneFiltered')}</p></vf-note>
   <button type="button" name="more" kind="secondary" hidden><vf-icon name="chevron-down"></vf-icon><span>{t(lang, 'loadMore')}</span></button>
   </section>

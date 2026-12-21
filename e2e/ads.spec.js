@@ -1,0 +1,60 @@
+import config from '../data/config.json' with { type: 'json' };
+import { test, expect, search } from './fixtures.js';
+
+/** Google's script is mocked: it counts its loads and the units it is asked to fill. */
+const GOOGLE = /pagead2\.googlesyndication\.com/;
+const slots = config.ads.slots;
+test.skip(!config.ads.enabled, 'ads are off');
+
+test.beforeEach(async ({ page }) => {
+  page.adLoads = 0;
+  await page.route(GOOGLE, (route) => { page.adLoads++; return route.fulfill({ contentType: 'text/javascript', body: '' }); });
+});
+const touch = (page) => page.mouse.wheel(0, 50);
+
+for (const path of ['/', '/settings/', '/me/', '/status/', '/404.html']) {
+  test(`no ads on a page without content: ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await touch(page);
+    await page.waitForTimeout(config.ads.delayMs + 500);
+    expect(page.adLoads).toBe(0);
+  });
+}
+
+test('a search with results starts the ads, once', async ({ page }) => {
+  await page.goto('/');
+  await search(page, 'jazz');
+  await touch(page);
+  await expect.poll(() => page.adLoads).toBe(1);
+  await search(page, 'blue');
+  await touch(page);
+  expect(page.adLoads).toBe(1);
+});
+
+test('the ad row keeps its place, and its ad, through searches', async ({ page }) => {
+  test.skip(!slots.list, 'no list unit yet');
+  await page.goto('/');
+  await search(page, 'jazz');
+  const place = () => page.locator('vf-results ol').evaluate((ol) => [...ol.children].findIndex((li) => li.querySelector('vf-ad')));
+  expect(await place()).toBe(config.ads.listAfter);
+  await page.locator('vf-results vf-ad').scrollIntoViewIfNeeded();
+  await expect(page.locator('vf-results vf-ad ins')).toHaveCount(1);
+  await page.locator('vf-results ins').evaluate((ins) => { window.__ins = ins; });
+  await search(page, 'blue');
+  expect(await place()).toBe(config.ads.listAfter);
+  expect(await page.locator('vf-results ins').evaluate((ins) => ins === window.__ins)).toBe(true);
+});
+
+test('each page reached by client-side navigation asks for its own ad', async ({ page }) => {
+  test.skip(!slots.end, 'no end unit yet');
+  await page.goto('/shops/gb/london/');
+  await page.locator('vf-ad').last().scrollIntoViewIfNeeded();
+  await expect(page.locator('vf-ad ins')).toHaveCount(1);
+  await page.locator('main nav a[href="/shops/gb/"]').first().click();
+  await expect(page).toHaveURL(/\/shops\/gb\/$/);
+  await expect(page.locator('vf-ad ins')).toHaveCount(0);
+  await page.locator('vf-ad').last().scrollIntoViewIfNeeded();
+  await expect(page.locator('vf-ad ins')).toHaveCount(1);
+  expect(page.adLoads).toBe(1);
+  expect(await page.evaluate(() => window.adsbygoogle.length)).toBe(2);
+});

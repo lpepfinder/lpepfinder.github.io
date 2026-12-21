@@ -28,6 +28,7 @@
   --tap: 2.75rem;
   --thumb: 3.5rem;
   --card-h: 5.5rem;
+  --ad-h: 17.5rem;        /* an ad unit: 280px, the tallest common banner */
   --header-h: 3.75rem;
   --jumpbar-h: 3.5rem;    /* the sticky bar of cities or letters under the header on phones */
   --width: 72rem;

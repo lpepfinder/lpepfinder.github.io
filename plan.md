@@ -79,7 +79,7 @@ Decided 2026-11-13: stay on GitHub Pages until it is exhausted, then move the in
 
 ## Income beyond AdSense
 
-AdSense auto ads came back on 2026-11-17 (removed 2026-11-08; the owner wants the site to earn something, see AGENTS.md). Other income, in order of effort:
+AdSense came back on 2026-11-17 (removed 2026-11-08; fixed units on content pages since 2026-12-21, `config.ads`; the owner wants the site to earn something, see AGENTS.md). Other income, in order of effort:
 
 1. Donations: a page and a footer link to Liberapay or Open Collective; free, and tells us whether the daily users care.
 2. A sponsor slot, sold directly to a record shop or a label: a static image and a link, kept as CMS content (see the CMS item), no script.

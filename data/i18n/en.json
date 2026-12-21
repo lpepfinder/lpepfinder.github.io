@@ -5,6 +5,7 @@
   "searchLabel": "Search records",
   "searchPlaceholder": "Artist, album, label…",
   "searchButton": "Search",
+  "adLabel": "Advertisement",
   "loadMore": "Show more records",
   "stats": "{records} records in stock · {shops} shops · {countries} countries",
   "updated": "Updated {date}",

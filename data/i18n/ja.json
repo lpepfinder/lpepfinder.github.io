@@ -5,6 +5,7 @@
   "searchLabel": "レコードを検索",
   "searchPlaceholder": "アーティスト、アルバム、レーベル…",
   "searchButton": "検索",
+  "adLabel": "広告",
   "loadMore": "さらに表示",
   "stats": "在庫 {records} 枚 · {shops} 店舗 · {countries} か国",
   "updated": "{date} 更新",

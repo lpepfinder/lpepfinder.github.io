@@ -11,7 +11,7 @@ Follows https://hwww.gitlab.io/savoir/agents.md (local: ~/src/hwww/savoir). Exce
 - bun-by-default: npm, because CI and the lockfile use it; nothing gained by switching.
 - testing-stack: `node:test` for the scripts, Playwright for the site, because the scripts are plain Node modules; Vitest would add a dependency, not coverage.
 - progressive-enhancement: search results need JavaScript, because the index is static files read in the browser (no server). Artist, shop and country pages are the paths that work without it.
-- income-without-tracking: Google AdSense auto ads (`config.ads`, loaded lazily, Google's consent message in the EEA, UK and Switzerland), because the owner wants the site to earn something (decided 2026-11-17, after removing it on 2026-11-08).
+- income-without-tracking: Google AdSense (`config.ads`: only on pages with content, a few labelled units, loaded lazily, Google's consent message in the EEA, UK and Switzerland), because the owner wants the site to earn something (decided 2026-11-17, after removing it on 2026-11-08).
 - zero-running-cost: free today. Moving the index to Cloudflare R2 may cost a few euros a month; the owner accepted that ("I can pay") for a cleaner architecture.
 
 ## Commands

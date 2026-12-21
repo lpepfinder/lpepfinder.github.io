@@ -1,4 +1,5 @@
 ---
+import Ad from '../../components/Ad.astro';
 import Base from '../../layouts/Base.astro';
 import ReleaseList from '../../components/ReleaseList.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -51,11 +52,12 @@ const ld = [{
   },
 }, breadcrumbLd(crumbs, Astro.site)];
 ---
-<Base lang={lang} title={pageTitle(title)} description={t(lang, cheapest ? 'artistDescription' : 'artistDescriptionNoPrice', vars)} ld={ld} data={`/artist/${artist.slug}.json`}>
+<Base ads lang={lang} title={pageTitle(title)} description={t(lang, cheapest ? 'artistDescription' : 'artistDescriptionNoPrice', vars)} ld={ld} data={`/artist/${artist.slug}.json`}>
   <Breadcrumbs lang={lang} items={crumbs} />
   <h1 id="artist-title">{t(lang, 'artistTitle', vars)}</h1>
   <ArtistProfile lang={lang} profile={profile} />
   <p>{t(lang, 'artistIntro', vars)}</p>
   <p><a href={`/?q=${encodeURIComponent(artist.name)}`} kind="secondary"><vf-icon name="search"></vf-icon>{t(lang, 'artistSearchAll', vars)}</a></p>
   <ReleaseList lang={lang} records={artist.records} shopsById={c.shopsById} labelledby="artist-title" checked={c.builtAt} src={`/artist/${artist.slug}.json`} />
+  <Ad lang={lang} place="end" />
 </Base>

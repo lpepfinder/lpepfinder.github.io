@@ -1,0 +1,5 @@
+/* <vf-ad>: an ad unit, labelled, its height reserved so nothing moves when the ad arrives; no room when there is none. */
+vf-ad { display: grid; gap: var(--space-xs); margin-block: var(--space-l); padding-block: var(--space-s); border-block: var(--hairline) solid var(--color-line); min-block-size: var(--ad-h); align-content: start; }
+vf-ad > small { color: var(--color-muted); font-size: var(--size-xs); }
+vf-ad > ins { display: block; inline-size: 100%; block-size: var(--ad-h); overflow: hidden; text-decoration: none; }
+vf-ad[status="blocked"], vf-ad:has(> ins[data-ad-status="unfilled"]), li[hidden]:has(> vf-ad) { display: none; }

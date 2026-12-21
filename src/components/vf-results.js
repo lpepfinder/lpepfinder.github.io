@@ -6,6 +6,8 @@ import './vf-filters.js';
 import './vf-release.js';
 import { ReleaseDetail } from './release-detail.js';
 import { selectKey } from './release-parts.js';
+import { startAds } from './ads.js';
+import config from '../../data/config.json' with { type: 'json' };
 
 /**
  * <vf-results> renders search results, grouped by release, into its server-rendered markup.
@@ -25,6 +27,7 @@ export class VfResults extends HTMLElement {
     this.note = this.querySelector('vf-note[reason="filtered"]');
     this.live = this.querySelector('output');
     this.list = this.querySelector('ol');
+    this.adRow = this.list.querySelector(':scope > li:has(> vf-ad)');
     this.moreButton = this.querySelector('button[name="more"]');
     this.empty = this.querySelector('vf-empty[reason="no-match"] h2');
     this.groups = new Map();
@@ -52,13 +55,13 @@ export class VfResults extends HTMLElement {
   }
 
   idle() {
-    this.list.replaceChildren();
+    this.clearRows();
     this.live.textContent = '';
     this.status = 'idle';
   }
 
   loading() {
-    this.list.replaceChildren();
+    this.clearRows();
     this.moreButton.hidden = true;
     this.live.textContent = t('searching');
     this.status = 'loading';
@@ -69,7 +72,7 @@ export class VfResults extends HTMLElement {
     this.total = total;
     this.shown = 0;
     this.groups = new Map();
-    this.list.replaceChildren();
+    this.clearRows();
     this.details.reset();
     this.querySelector('vf-suggest').hidden = true;
     this.places([]);
@@ -84,6 +87,7 @@ export class VfResults extends HTMLElement {
 
   /** Add one page of records: new releases are appended, known ones grow in place. Returns the first new row. */
   async append(records, shown) {
+    startAds(); // there are results: the page has content to put ads next to
     this.rates = await rates();
     this.shown = shown;
     const { added, grown } = addToGroups(this.groups, records);
@@ -125,12 +129,29 @@ export class VfResults extends HTMLElement {
       v.group.row.view = { group: v.group, view: v, rates: this.rates, covers: filters.covers, index };
       (v.group.row.isConnected ? touched : fresh).push(v.group.row);
     });
-    if (full) this.list.replaceChildren(...ordered.map((v) => el('li', {}, v.group.row)));
-    else this.list.append(...fresh.map((row) => el('li', {}, row)));
+    if (full) this.clearRows();
+    this.addRows(full ? ordered.map((v) => v.group.row) : fresh);
     this.filters.counts(byFormat);
     this.count(views);
     this.details.draw();
     return full ? null : (fresh[0] || touched[0])?.querySelector(':scope > a');
+  }
+
+  /** Empty the list but for the ad row: moved or added again, its ad would reload. */
+  clearRows() {
+    for (const li of [...this.list.children]) if (li !== this.adRow) li.remove();
+    if (this.adRow) this.adRow.hidden = true;
+  }
+
+  /** Append rows, around the ad row: it stays after config.ads.listAfter rows, and shows when more follow. */
+  addRows(rows) {
+    const items = rows.map((row) => el('li', {}, row));
+    if (!this.adRow) { this.list.append(...items); return; }
+    const after = config.ads.listAfter;
+    const above = [...this.list.children].indexOf(this.adRow);
+    this.adRow.before(...items.splice(0, Math.max(after - above, 0)));
+    this.list.append(...items);
+    this.adRow.hidden = this.list.lastElementChild === this.adRow;
   }
 
   /** "312 records · 1,204 copies at 87 shops", and how many were found in all while more can be loaded. */

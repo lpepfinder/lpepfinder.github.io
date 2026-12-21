@@ -5,6 +5,7 @@
   "searchLabel": "Chercher des disques",
   "searchPlaceholder": "Artiste, album, label…",
   "searchButton": "Chercher",
+  "adLabel": "Publicité",
   "loadMore": "Voir plus de disques",
   "stats": "{records} disques en stock · {shops} disquaires · {countries} pays",
   "updated": "Mis à jour le {date}",

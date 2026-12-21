@@ -1,4 +1,5 @@
 ---
+import Ad from './Ad.astro';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import RecordList from './RecordList.astro';
@@ -25,7 +26,7 @@ const formats = FORMAT_IDS.filter((f) => n.formatIds.includes(f));
 const crates = ['mine', 'new', 'restock', 'drop'];
 const crateIcons = { mine: 'star', new: 'sparkle', restock: 'refresh', drop: 'trend-down' };
 ---
-<Base lang={lang} title={pageTitle(t(lang, `${scope.key}SeoTitle`, vars))} description={t(lang, `${scope.key}Description`, vars)} ld={ld} noindex={!scope.count} strings={['dig']} data="/dig.json">
+<Base ads={scope.count > 0} lang={lang} title={pageTitle(t(lang, `${scope.key}SeoTitle`, vars))} description={t(lang, `${scope.key}Description`, vars)} ld={ld} noindex={!scope.count} strings={['dig']} data="/dig.json">
   {scope.key !== 'new' && <Breadcrumbs lang={lang} items={crumbs} />}
   <hgroup>
     <h1 id="new-title">{scope.key === 'new' ? t(lang, 'dig.title') : t(lang, `${scope.key}Title`, vars)}</h1>
@@ -71,6 +72,7 @@ const crateIcons = { mine: 'star', new: 'sparkle', restock: 'refresh', drop: 'tr
       ))}</ul></vf-chips>
     </section>
   )}
+  {scope.count > 0 && <Ad lang={lang} place="end" />}
 </Base>
 <script>
   import './vf-dig.js';

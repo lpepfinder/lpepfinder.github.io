@@ -1,4 +1,5 @@
 ---
+import Ad from '../../../../components/Ad.astro';
 import Base from '../../../../layouts/Base.astro';
 import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
 import ShopList from '../../../../components/ShopList.astro';
@@ -37,7 +38,7 @@ const ld = [{
   },
 }, breadcrumbLd(crumbs, Astro.site)];
 ---
-<Base lang={lang} path={`/shops/${cc}/${city.slug}/`} title={pageTitle(tn(lang, 'citySeoTitle', city.shops.length, vars))} description={tn(lang, 'cityDescription', city.shops.length, vars)} ld={ld}>
+<Base ads lang={lang} path={`/shops/${cc}/${city.slug}/`} title={pageTitle(tn(lang, 'citySeoTitle', city.shops.length, vars))} description={tn(lang, 'cityDescription', city.shops.length, vars)} ld={ld}>
   <Breadcrumbs lang={lang} items={crumbs} />
   <h1>{t(lang, 'cityTitle', vars)}</h1>
   <p>{tn(lang, 'cityDescription', city.shops.length, vars)}</p>
@@ -48,4 +49,5 @@ const ld = [{
       <vf-chips><ul>{others.map((c) => <li><a href={localPath(lang, `/shops/${cc}/${c.slug}/`)}>{cityName(lang, country.code, c.name)} ({number(lang, c.shops.length)})</a></li>)}</ul></vf-chips>
     </section>
   )}
+  <Ad lang={lang} place="end" />
 </Base>

@@ -1,4 +1,5 @@
 ---
+import Ad from '../../components/Ad.astro';
 import Base from '../../layouts/Base.astro';
 import RecordList from '../../components/RecordList.astro';
 import config from '../../../data/config.json';
@@ -37,7 +38,7 @@ const ld = [{
   address: shop.country ? { '@type': 'PostalAddress', addressCountry: shop.country, addressLocality: shop.city || undefined } : undefined,
 }, breadcrumbLd(crumbs, Astro.site)];
 ---
-<Base lang={lang} title={pageTitle(t(lang, `${key}Title`, vars))} description={t(lang, `${key}Description`, vars)} ld={ld} noindex={!shop.records}>
+<Base ads={shop.records > 0} lang={lang} title={pageTitle(t(lang, `${key}Title`, vars))} description={t(lang, `${key}Description`, vars)} ld={ld} noindex={!shop.records}>
   <Breadcrumbs lang={lang} items={crumbs} />
   <article>
     <h1>{shop.name}</h1>
@@ -59,6 +60,7 @@ const ld = [{
     )}
     {shop.latest.length > 0 && <h2 id="shop-latest">{t(lang, 'shopLatest')}</h2>}
     {shop.latest.length > 0 && <RecordList lang={lang} records={shop.latest} labelledby="shop-latest" showShop={false} layout="covers" />}
+    {shop.records > 0 && <Ad lang={lang} place="end" />}
     <vf-shop-owner>
       <a href="/docs/for-shops/"><vf-icon name="store"></vf-icon><span><strong>{t(lang, 'shopOwnerTitle')}</strong> {t(lang, shop.records ? 'shopOwnerBody' : 'shopOwnerBodyListed')}</span></a>
     </vf-shop-owner>

@@ -5,6 +5,7 @@
   "searchLabel": "Platten suchen",
   "searchPlaceholder": "Künstler, Album, Label…",
   "searchButton": "Suchen",
+  "adLabel": "Anzeige",
   "loadMore": "Mehr Platten anzeigen",
   "stats": "{records} Platten auf Lager · {shops} Läden · {countries} Länder",
   "updated": "Aktualisiert am {date}",

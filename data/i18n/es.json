@@ -5,6 +5,7 @@
   "searchLabel": "Buscar discos",
   "searchPlaceholder": "Artista, álbum, sello…",
   "searchButton": "Buscar",
+  "adLabel": "Publicidad",
   "loadMore": "Ver más discos",
   "stats": "{records} discos en stock · {shops} tiendas · {countries} países",
   "updated": "Actualizado el {date}",

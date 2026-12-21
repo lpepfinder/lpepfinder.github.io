@@ -2,15 +2,18 @@
  * <vf-app mode="home|results|page" scroll="top|up|down">: the page frame. `scroll` follows the
  * reading direction (8 px threshold, one passive rAF-throttled listener) so CSS can tuck the compact
  * search header away while reading down a list and bring it back on the way up.
+ * `ads`: a page that may carry ads (ads.js).
  * Tapping the Search tab while on the search page scrolls to the top and focuses the search box.
  */
 import { listen, unlisten } from './dom.js';
+import { startAds } from './ads.js';
 const THRESHOLD = 8;
 
 export class VfApp extends HTMLElement {
   disconnectedCallback() { unlisten(this); }
 
   connectedCallback() {
+    if (this.hasAttribute('ads')) startAds();
     let last = scrollY;
     let queued = false;
     const update = () => {

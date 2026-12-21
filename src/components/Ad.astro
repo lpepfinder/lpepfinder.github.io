@@ -1,0 +1,13 @@
+---
+import config from '../../data/config.json';
+import { t } from '../lib/i18n.js';
+
+/** One labelled ad unit (vf-ad.js). Props: lang, place (a key of config.ads.slots). Nothing while the place has no slot id. */
+const { lang, place } = Astro.props;
+const { enabled, slots } = config.ads;
+const slot = enabled && slots[place];
+---
+{slot && <vf-ad slot-id={slot}><small>{t(lang, 'adLabel')}</small></vf-ad>}
+<script>
+  import './vf-ad.js';
+</script>
