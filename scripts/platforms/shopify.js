@@ -1,4 +1,4 @@
-import { getJson } from '../lib/http.js';
+import { get as getPage, getJson } from '../lib/http.js';
 import { sleep } from '../lib/pool.js';
 import { decodeEntities, displayTitle } from '../lib/text.js';
 import { keepProduct, musicRatio } from './filter.js';
@@ -13,14 +13,16 @@ const PAGE_SIZE = 250;
 const market = (country) => (/^[A-Z]{2}$/.test(country || '') ? { headers: { cookie: `localization=${country}` } } : {});
 
 /**
- * The currency the shop actually serves us, from /cart.js with the same cookie as the catalog: some shops
- * ignore the localization cookie and answer a US runner in USD ("53.00" for a ¥5,300 LP). Records are labelled
- * with it, so a price is never shown in the wrong currency. Null when the cart doesn't say.
+ * The currency the shop actually serves us, from its home page (every Shopify theme gets `Shopify.currency = {"active": …}`)
+ * with the same cookie as the catalog: some shops ignore the localization cookie and answer a US runner in USD ("53.00"
+ * for a ¥5,300 LP). Records are labelled with it, so a price is never shown in the wrong currency. Null when the page
+ * doesn't say. Not /cart.js, which most shops' robots.txt disallows; the check already asked whether "/" is allowed.
  */
-export async function servedCurrency(origin, country, get = getJson) {
-  const res = await get(`${origin}/cart.js`, market(country));
-  const code = res.ok ? res.data?.currency : null;
-  return /^[A-Z]{3}$/.test(code || '') ? code : null;
+export async function servedCurrency(origin, country, get = getPage) {
+  const res = await get(`${origin}/`, { accept: 'text/html', ...market(country) });
+  if (!res.ok) return null;
+  const html = await res.text().catch(() => '');
+  return /Shopify\.currency\s*=\s*\{[^}]*"active"\s*:\s*"([A-Z]{3})"/.exec(html)?.[1] || null;
 }
 const text = (p) => [p.title, p.product_type, p.vendor, ...(Array.isArray(p.tags) ? p.tags : [p.tags])].join(' ');
 
