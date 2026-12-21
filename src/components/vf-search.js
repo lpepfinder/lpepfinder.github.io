@@ -119,7 +119,9 @@ export class VfSearch extends HTMLElement {
     for (let i = 0; i < MAX_SLICES && this.shown < this.ids.length && run === this.runs; i++) {
       const slice = this.ids.slice(this.shown, this.shown + this.per);
       this.shown += slice.length;
-      first ??= await this.results.append(await this.client.records(slice), this.shown);
+      // append every slice: `first ??= await append()` would skip it once there is a first row
+      const row = await this.results.append(await this.client.records(slice), this.shown);
+      first ??= row;
       if (this.results.groups.size - before >= this.releasesPer) break;
     }
     if (focus) first?.focus();

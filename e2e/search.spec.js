@@ -55,3 +55,16 @@ test('an artist named in the search links to the artist page', async ({ page }) 
   await search(page, 'pink floyd');
   await expect(page.locator('vf-places a[href="/artist/pink-floyd/"]')).toBeVisible();
 });
+
+test('a page of results holds a page of releases, and Show more adds another: no batch of copies is skipped', async ({ page }) => {
+  await page.goto('/');
+  await search(page, 'jazz');
+  const settled = () => expect(page.locator('vf-search')).toHaveAttribute('status', 'done');
+  await settled();
+  const per = Number(await page.locator('vf-search').getAttribute('releases-per-page')) || 24;
+  const rows = page.locator('vf-results ol vf-release');
+  expect(await rows.count()).toBeGreaterThanOrEqual(per);
+  const before = await rows.count();
+  await page.locator('vf-results button[name="more"]').click();
+  await expect.poll(() => rows.count()).toBeGreaterThanOrEqual(before + per);
+});
