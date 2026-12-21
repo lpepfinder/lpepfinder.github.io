@@ -582,8 +582,9 @@
   "shopOwnerBodyListed": "See how to make its catalog searchable, correct its details or opt out.",
   "radio": {
     "title": "From a Radio4000 radio",
-    "label": "Radio (Bluesky handle)",
-    "placeholder": "someone.bsky.social",
+    "label": "Radio4000 channel",
+    "placeholder": "slug or @handle",
+    "hint": "Read from radio4000.com (a channel’s slug) or 4000.radio (a @handle).",
     "find": "Find records",
     "reading": "Reading the radio of {handle}…",
     "matching": "Looking for records… {done} / {total} tracks",
@@ -594,12 +595,12 @@
     },
     "none": "No record in stock found for these {tracks} tracks.",
     "empty": "This radio has no tracks yet.",
-    "error": "The radio of {handle} couldn't be read. Check the handle."
+    "error": "No radio named “{handle}” could be read. Check its slug or @handle."
   },
   "sources": {
     "wants": "Discogs wantlist · {user}",
     "collection": "Discogs collection · {user}",
-    "radio": "Radio4000 · @{handle}",
+    "radio": "Radio4000 · {handle}",
     "radioNew": "tracks on your radio, not matched yet",
     "radioAdded": "new tracks on the radio",
     "tracks": {

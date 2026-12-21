@@ -582,8 +582,9 @@
   "shopOwnerBodyListed": "Scopri come rendere il catalogo cercabile, correggi i dati o ritiralo.",
   "radio": {
     "title": "Da una radio Radio4000",
-    "label": "Radio (handle Bluesky)",
-    "placeholder": "qualcuno.bsky.social",
+    "label": "Radio di Radio4000",
+    "placeholder": "slug o @handle",
+    "hint": "Letta da radio4000.com (lo slug della radio) o da 4000.radio (un @handle).",
     "find": "Trova dischi",
     "reading": "Lettura della radio di {handle}…",
     "matching": "Ricerca dei dischi… {done} / {total} tracce",
@@ -594,12 +595,12 @@
     },
     "none": "Nessun disco disponibile per queste {tracks} tracce.",
     "empty": "Questa radio non ha ancora tracce.",
-    "error": "Impossibile leggere la radio di {handle}. Controlla l’handle."
+    "error": "Impossibile leggere una radio «{handle}». Controlla lo slug o l’@handle."
   },
   "sources": {
     "wants": "Wantlist Discogs · {user}",
     "collection": "Collezione Discogs · {user}",
-    "radio": "Radio4000 · @{handle}",
+    "radio": "Radio4000 · {handle}",
     "radioNew": "brani della tua radio, non ancora cercati",
     "radioAdded": "nuovi brani nella radio",
     "tracks": {

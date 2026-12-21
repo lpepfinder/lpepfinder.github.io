@@ -551,8 +551,9 @@
   "shopOwnerBodyListed": "カタログを検索可能にする方法、情報の修正、掲載の取り下げについて。",
   "radio": {
     "title": "Radio4000のラジオから",
-    "label": "ラジオ（Blueskyハンドル）",
-    "placeholder": "someone.bsky.social",
+    "label": "Radio4000 のラジオ",
+    "placeholder": "スラッグまたは @ハンドル",
+    "hint": "radio4000.com（ラジオのスラッグ）または 4000.radio（@ハンドル）から読み込みます。",
     "find": "レコードを探す",
     "reading": "{handle}のラジオを読み込み中…",
     "matching": "レコードを検索中… {done} / {total} トラック",
@@ -562,12 +563,12 @@
     },
     "none": "{tracks}トラックに在庫のあるレコードは見つかりませんでした。",
     "empty": "このラジオにはまだトラックがありません。",
-    "error": "{handle}のラジオを読み込めませんでした。ハンドルを確認してください。"
+    "error": "ラジオ「{handle}」を読み込めませんでした。スラッグまたは @ハンドルを確認してください。"
   },
   "sources": {
     "wants": "Discogs ウォントリスト · {user}",
     "collection": "Discogs コレクション · {user}",
-    "radio": "Radio4000 · @{handle}",
+    "radio": "Radio4000 · {handle}",
     "radioNew": "まだ照合していないラジオの曲があります",
     "radioAdded": "ラジオに新しい曲",
     "tracks": {

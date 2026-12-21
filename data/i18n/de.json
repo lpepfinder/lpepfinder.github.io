@@ -582,8 +582,9 @@
   "shopOwnerBodyListed": "Sieh, wie sein Katalog durchsuchbar wird, korrigiere die Angaben oder melde ihn ab.",
   "radio": {
     "title": "Aus einem Radio4000-Radio",
-    "label": "Radio (Bluesky-Handle)",
-    "placeholder": "jemand.bsky.social",
+    "label": "Radio4000-Radio",
+    "placeholder": "Slug oder @Handle",
+    "hint": "Gelesen von radio4000.com (der Slug des Radios) oder 4000.radio (ein @Handle).",
     "find": "Platten finden",
     "reading": "Radio von {handle} wird gelesen…",
     "matching": "Suche nach Platten… {done} / {total} Tracks",
@@ -594,12 +595,12 @@
     },
     "none": "Keine Platte auf Lager für diese {tracks} Tracks gefunden.",
     "empty": "Dieses Radio hat noch keine Tracks.",
-    "error": "Das Radio von {handle} konnte nicht gelesen werden. Prüfe das Handle."
+    "error": "Kein Radio „{handle}“ konnte gelesen werden. Prüfe Slug oder @Handle."
   },
   "sources": {
     "wants": "Discogs-Wunschliste · {user}",
     "collection": "Discogs-Sammlung · {user}",
-    "radio": "Radio4000 · @{handle}",
+    "radio": "Radio4000 · {handle}",
     "radioNew": "Tracks deines Radios, noch nicht gesucht",
     "radioAdded": "neue Tracks im Radio",
     "tracks": {

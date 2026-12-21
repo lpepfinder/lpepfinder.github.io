@@ -582,8 +582,9 @@
   "shopOwnerBodyListed": "Mira cómo hacer que su catálogo se pueda buscar, corrige sus datos o retírala.",
   "radio": {
     "title": "Desde una radio Radio4000",
-    "label": "Radio (usuario de Bluesky)",
-    "placeholder": "alguien.bsky.social",
+    "label": "Radio de Radio4000",
+    "placeholder": "slug o @usuario",
+    "hint": "Se lee de radio4000.com (el slug de la radio) o de 4000.radio (un @usuario).",
     "find": "Buscar discos",
     "reading": "Leyendo la radio de {handle}…",
     "matching": "Buscando discos… {done} / {total} pistas",
@@ -594,12 +595,12 @@
     },
     "none": "Ningún disco en stock para estas {tracks} pistas.",
     "empty": "Esta radio aún no tiene pistas.",
-    "error": "No se pudo leer la radio de {handle}. Revisa el usuario."
+    "error": "No se pudo leer ninguna radio «{handle}». Revisa su slug o su @usuario."
   },
   "sources": {
     "wants": "Lista de deseos de Discogs · {user}",
     "collection": "Colección de Discogs · {user}",
-    "radio": "Radio4000 · @{handle}",
+    "radio": "Radio4000 · {handle}",
     "radioNew": "pistas de tu radio, aún sin buscar",
     "radioAdded": "pistas nuevas en la radio",
     "tracks": {

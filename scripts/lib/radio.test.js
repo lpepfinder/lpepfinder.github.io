@@ -1,10 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { handleOf, discogsRef, songOf } from '../../src/lib/watch/radio.js';
+import { handleOf, radioName, discogsRef, songOf } from '../../src/lib/watch/radio.js';
 
 test('radio: handles, Discogs links and song titles', () => {
   assert.equal(handleOf('@Hwww.org'), 'hwww.org');
   assert.equal(handleOf('https://bsky.app/profile/0sk.ar'), '0sk.ar');
+  assert.equal(handleOf('https://4000.radio/@hwww.org/tracks'), 'hwww.org');
+  for (const x of ['oskar', '@oskar', 'radio4000.com/oskar', 'https://radio4000.com/oskar/', 'https://radio4000.com/oskar/tracks?x=1', ' Oskar ']) assert.equal(handleOf(x), 'oskar', x);
+  assert.equal(radioName('oskar'), 'oskar');
+  assert.equal(radioName('hwww.org'), '@hwww.org');
   assert.deepEqual(discogsRef('https://www.discogs.com/release/123-Moodymann-Black-Mahogani'), { kind: 'release', id: 123 });
   assert.deepEqual(discogsRef('https://www.discogs.com/fr/master/456'), { kind: 'master', id: 456 });
   assert.equal(discogsRef('https://youtube.com/watch?v=x'), null);

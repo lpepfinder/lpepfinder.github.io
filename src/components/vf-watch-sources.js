@@ -1,4 +1,5 @@
 import { sources, checkDiscogs, freshness, checkRadio, radioFreshness, radioUnfinished, disconnect, restore, activity, EVENT, STEP } from '../lib/watch/sources.js';
+import { radioName } from '../lib/watch/radio.js';
 import { forget } from '../lib/watch/source.js';
 import { load, update } from '../lib/watch/store.js';
 import { toast } from './vf-toast.js';
@@ -122,7 +123,7 @@ export class VfWatchSources extends HTMLElement {
   listCard(kind, f, s, counts, source) {
     const radio = kind === 'radio';
     const known = radio ? f.handle : s.discogs?.user;
-    const label = !known ? this.noneLabel(kind) : radio ? t('sources.radio', { handle: f.handle }) : t(`sources.${kind}`, { user: s.discogs.user });
+    const label = !known ? this.noneLabel(kind) : radio ? t('sources.radio', { handle: radioName(f.handle) }) : t(`sources.${kind}`, { user: s.discogs.user });
     const busy = activity()[kind];
     const note = busy ? [] : radio ? this.radioNote(f) : this.discogsNote(f, kind);
     const button = (name, glyph, text) => attrs(el('button', { type: 'button', name, value: kind }, icon(glyph), text), { kind: 'secondary' });
@@ -166,7 +167,7 @@ export class VfWatchSources extends HTMLElement {
   /** The name a list goes by in messages: "Discogs wantlist · digger", "Radio4000 · @dj". */
   nameOf(kind) {
     const s = sources();
-    return kind === 'radio' ? t('sources.radio', { handle: s.radio?.handle }) : t(`sources.${kind}`, { user: s.discogs?.user });
+    return kind === 'radio' ? t('sources.radio', { handle: radioName(s.radio?.handle || '') }) : t(`sources.${kind}`, { user: s.discogs?.user });
   }
 
   /** Stop following a list; its records stay. Undo from the toast. */

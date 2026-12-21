@@ -13,6 +13,12 @@ const calls = [];
 globalThis.fetch = async (url) => {
   calls.push(url);
   const u = new URL(url);
+  if (u.pathname.includes('/rest/v1/')) {
+    const q = (k) => u.searchParams.get(k)?.replace(/^eq\./, '');
+    if (u.pathname.endsWith('/channels')) return { ok: true, json: async () => (q('slug') === 'oskar' ? [{ slug: 'oskar' }] : []) };
+    const all = radio.map((r) => ({ id: r.rkey, title: r.title, url: r.url, discogs_url: null })).filter((r) => !q('id') || r.id === q('id'));
+    return { ok: true, json: async () => all.slice(Number(q('offset') || 0)).slice(0, Number(q('limit') || 1000)) };
+  }
   if (u.pathname.endsWith('getRecord')) {
     const r = radio.find((x) => x.rkey === u.searchParams.get('rkey'));
     return r ? { ok: true, json: async () => ({ value: { title: r.title, url: r.url } }) } : { ok: false, status: 404 };
@@ -75,4 +81,24 @@ test('a record found again for another track keeps both tracks', () => {
   add([{ key: 'abcdefabcdef', title: 'A – B', fields: { p: ['at://x/radio.4000.track/1'] } }]);
   add([{ key: 'abcdefabcdef', title: 'A – B', fields: { p: ['at://x/radio.4000.track/2', 'at://x/radio.4000.track/1'] } }]);
   assert.deepEqual(load().items.abcdefabcdef.p, ['at://x/radio.4000.track/1', 'at://x/radio.4000.track/2']);
+});
+
+test('a channel of radio4000.com, by its slug: read in pages, then only for the tracks added; its tracks have a web address', async () => {
+  const { resolve, newestTrack } = await import('../../src/lib/watch/radio.js');
+  store.clear();
+  radio = Array.from({ length: 1200 }, (_, i) => track(1200 - i));
+  const channel = await resolve('oskar');
+  await assert.rejects(resolve('nobody'));
+  calls.length = 0;
+  let r = await syncTracks('oskar', channel);
+  assert.equal(r.tracks.length, 1200);
+  assert.equal(calls.length, 2);
+  assert.equal(r.tracks[0].uri, 'https://radio4000.com/oskar/tracks/t1200');
+  radio = [track(1201), ...radio];
+  r = await syncTracks('oskar', channel);
+  assert.equal(r.added, 1);
+  assert.equal(await newestTrack(channel), 'https://radio4000.com/oskar/tracks/t1201');
+  assert.equal(trackOf('https://radio4000.com/oskar/tracks/t0001').title, 'Artist 1 - Song 1');
+  store.clear();
+  assert.equal((await findTrack('https://radio4000.com/oskar/tracks/t0003')).title, 'Artist 3 - Song 3');
 });

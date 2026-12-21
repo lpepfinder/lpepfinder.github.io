@@ -4,8 +4,9 @@
  * ones read from the newest until a track already kept. Every config.radio.fullEveryDays, or for another radio,
  * it is read in full again (tracks deleted on the radio go too).
  *   { handle, did, at: ISO time of the last full reading, tracks: [[rkey, title, url, discogsUrl?], …] newest first }
- * A track's atproto address is at://<did>/radio.4000.track/<rkey>: watched records keep it (store.js `p`) to
- * link back to the track they were found for.
+ * A track's address is at://<did>/radio.4000.track/<rkey>, or https://radio4000.com/<slug>/tracks/<id> for a channel
+ * of radio4000.com (`did` is then the channel's address): watched records keep it (store.js `p`) to link back to
+ * the track they were found for.
  */
 import { listTracks, getTrack, COLLECTION } from './radio.js';
 import config from '../../../data/watch.json' with { type: 'json' };
@@ -23,7 +24,7 @@ function keep(radio) {
   }
 }
 
-const uriOf = (did, rkey) => `at://${did}/${COLLECTION}/${rkey}`;
+const uriOf = (did, rkey) => (did.startsWith('https:') ? `${did}/tracks/${rkey}` : `at://${did}/${COLLECTION}/${rkey}`);
 const asTrack = (did, [rkey, title, url, discogsUrl]) => ({ uri: uriOf(did, rkey), title, url, discogsUrl: discogsUrl || '' });
 
 /**
@@ -43,12 +44,12 @@ export async function syncTracks(handle, { did, pds }, { full = false, now = Dat
   return { tracks: tracks.map((t) => asTrack(did, t)), added: rows.filter((r) => !had.has(r[0])).length };
 }
 
-/** A kept track by its at:// uri, or null (a radio not read in this browser). */
+/** A kept track by its address, or null (a radio not read in this browser). */
 export function trackOf(uri) {
   const radio = kept();
-  const m = /^at:\/\/([^/]+)\/[^/]+\/([^/]+)$/.exec(uri || '');
-  if (!radio || !m || m[1] !== radio.did) return null;
-  const row = radio.tracks.find((t) => t[0] === m[2]);
+  const rkey = String(uri || '').split('/').pop();
+  if (!radio || !rkey || uriOf(radio.did, rkey) !== uri) return null;
+  const row = radio.tracks.find((t) => t[0] === rkey);
   return row ? asTrack(radio.did, row) : null;
 }
 

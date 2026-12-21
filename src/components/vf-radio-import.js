@@ -3,7 +3,7 @@ import { syncTracks } from '../lib/watch/radio-tracks.js';
 import { matchRadio } from '../lib/watch/radio-match.js';
 import { fetchRelease } from '../lib/watch/discogs.js';
 import { wantRecords } from '../lib/watch/wants.js';
-import { add } from '../lib/watch/store.js';
+import { add, load } from '../lib/watch/store.js';
 import config from '../../data/watch.json' with { type: 'json' };
 import { t, tn, formatNumber } from './i18n.js';
 import { afterWatch } from './vf-toast.js';
@@ -18,7 +18,7 @@ const page = () => document.querySelector('vf-watch-page');
 
 /**
  * <vf-radio-import status="idle|loading|done|error">: a radio's tracks (radio.js) matched to records in stock (radio-match.js).
- * Each record goes into the watchlist as it is found, with the at:// address of the track it was found for (store.js `p`: its
+ * Each record goes into the watchlist as it is found, with the address of the track it was found for (store.js `p`: its
  * detail says so, with Listen); one removed by hand isn't added again. The tracks are kept in the browser (radio-tracks.js): a
  * radio read before is read again only for its new tracks. The reading is kept in sources.js: a search left before its end
  * starts again with the page (vf-watch-sources.js).
@@ -60,10 +60,12 @@ export class VfRadioImport extends HTMLElement {
       if (!tracks.length) throw new Error('empty');
       radioRead(handle, tracks.length, tracks[0].uri);
       const linked = [];
+      const known = new Set(Object.values(load().items).flatMap((it) => it.p || []));
       await matchRadio(tracks, {
         maxCandidates: config.radio.maxCandidates,
         onFound: (m) => {
-          if (m.ref) linked.push(m);
+          // asked before, in a search left halfway: its record is in the list already
+          if (m.ref) { if (!known.has(m.track.uri)) linked.push(m); }
           else this.keep(m.groups.map((g) => ({ key: g.key, title: g.title, fields: { p: [m.track.uri] } })));
         },
         onProgress: (done, total) => {
@@ -72,7 +74,9 @@ export class VfRadioImport extends HTMLElement {
         },
       });
       this.flush();
-      // tracks with a Discogs link: the exact record, asked one at a time at the pace Discogs allows
+      // tracks with a Discogs link: the exact record, asked one at a time at the pace Discogs allows; it can take
+      // minutes, so what the songs gave is shown before
+      if (linked.length && this.found) page()?.refresh();
       for (const [i, m] of linked.entries()) {
         this.step(i, linked.length, t('radio.checking'));
         const want = await fetchRelease(m.ref);
