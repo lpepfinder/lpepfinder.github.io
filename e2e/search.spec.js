@@ -73,6 +73,9 @@ test('an artist search shows different albums, one row each', async ({ page }) =
   await page.goto('/');
   await search(page, 'radiohead');
   await expect(page.locator('vf-search')).toHaveAttribute('status', 'done');
-  const titles = (await page.locator('vf-results ol vf-release vf-title').allInnerTexts()).slice(0, 8).join('\n').toLowerCase();
-  for (const album of ['ok computer', 'in rainbows', 'kid a']) expect(titles.split(album).length, album).toBe(2);
+  const titles = (await page.locator('vf-results ol vf-release vf-title').allInnerTexts()).slice(0, 8).map((x) => x.toLowerCase().trim());
+  expect(new Set(titles).size, titles.join(' | ')).toBe(titles.length);
+  // the best stocked albums change from day to day: most of the known ones are there
+  const known = ['ok computer', 'in rainbows', 'kid a', 'bends', 'pablo honey', 'hail to the thief', 'amnesiac', 'moon shaped pool', 'king of limbs'];
+  expect(known.filter((album) => titles.some((x) => x.includes(album))).length, titles.join(' | ')).toBeGreaterThanOrEqual(4);
 });

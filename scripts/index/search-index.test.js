@@ -36,6 +36,9 @@ test('the browser client searches the gzip index the builder writes', async () =
     assert.deepEqual(ids, [0]);
     assert.deepEqual(await client.match('approa'), [0]);
     for (const q of ['C/FE', 'c/fe approa', 'cfe']) assert.deepEqual(await client.match(q), [0], q);
+    const other = (title) => title.startsWith('Other');
+    assert.deepEqual(await client.find([0, 1], other), [1]);
+    assert.deepEqual(await client.find([0], other), []);
     const [record] = await client.records(ids);
     assert.equal(record.url, 'https://oye-records.com/releases/cfe');
     assert.equal((await client.suggest('gaz giamt')).spelling, 'gaz giant');

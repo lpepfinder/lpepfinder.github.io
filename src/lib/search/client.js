@@ -80,6 +80,28 @@ export class SearchClient {
     return [...order.filter((id) => !isOut(id)), ...order.filter(isOut)];
   }
 
+  /**
+   * The matched ids whose title is wanted(title), whatever their rank: a watched record among the copies of better known
+   * ones. The densest chunks are read first, then the rest in steps, up to `max` more; once found, one more step gets
+   * the neighbours.
+   */
+  async find(ids, wanted, { step = 160, max = 1120 } = {}) {
+    await this.ready;
+    const window = pickWindow(ids, this.meta.docsPerChunk);
+    const read = async (list) => {
+      const rows = await this.rows(list);
+      return list.filter((id, i) => rows[i] && wanted(rows[i][1]));
+    };
+    const found = await read(window);
+    const seen = new Set(window);
+    const rest = ids.filter((id) => !seen.has(id)).slice(0, max);
+    for (let from = 0, extra = 1; from < rest.length && extra > 0; from += step) {
+      if (found.length) extra--;
+      found.push(...await read(rest.slice(from, from + step)));
+    }
+    return found;
+  }
+
   /** Shops and countries whose name matches the query (places.js); countryNames(code) -> [names]. */
   async places(query, countryNames) {
     const [places, artists] = await Promise.all([this.json('places.json'), this.json('artists.json')]);

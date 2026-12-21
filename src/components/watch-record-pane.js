@@ -1,5 +1,7 @@
 import { SearchClient } from '../lib/search/client.js';
-import { addToGroups, groupView } from '../lib/search/group.js';
+import { groupView } from '../lib/search/group.js';
+import { releaseKey } from '../lib/search/release-key.js';
+import { detectFormat } from '../lib/search/format.js';
 import { load, update, remove } from '../lib/watch/store.js';
 import { currency } from './viewer.js';
 import { convert } from '../lib/currency.js';
@@ -16,10 +18,6 @@ import './vf-sheet.js';
 import './vf-detail.js';
 
 const PARAM = 'record';
-/** Records of the search index read per step of a lookup, and at most in all: a common title can rank its copies
- *  far down among millions of records, so the lookup reads on until it finds them. */
-const LOOKUP = 160;
-const LOOKUP_MAX = 1120;
 const modified = (e) => e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
 let client = null;
 
@@ -32,19 +30,12 @@ export async function lookup(key, it) {
   client ??= new SearchClient();
   const keys = new Set([key, ...(it.x || [])]);
   const queries = [it.t, it.c].filter(Boolean);
-  const groups = new Map();
-  const found = () => [...groups.values()].some((g) => keys.has(g.watchKey));
+  const wanted = (title) => keys.has(releaseKey(title));
+  const offers = [];
   for (const q of queries) {
-    const ids = await client.match(q);
-    if (!ids.length) continue;
-    const order = await client.rank(ids, q);
-    // read on while the record isn't found; once found, its copies are neighbours: one more step gets the rest
-    for (let from = 0, extra = 1; from < Math.min(order.length, LOOKUP_MAX) && extra >= 0; from += LOOKUP) {
-      addToGroups(groups, await client.records(order.slice(from, from + LOOKUP)));
-      if (found()) extra--;
-    }
+    const ids = await client.find(await client.match(q), wanted);
+    offers.push(...(await client.records(ids)).map((r) => ({ ...r, ...detectFormat(r.title) })));
   }
-  const offers = [...groups.values()].filter((g) => keys.has(g.watchKey)).flatMap((g) => g.offers);
   const seen = new Set();
   const unique = offers.filter((o) => !seen.has(o.url) && seen.add(o.url));
   return unique.length ? { key, watchKey: key, offers: unique } : null;

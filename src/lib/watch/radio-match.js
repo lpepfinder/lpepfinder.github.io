@@ -23,6 +23,9 @@ export function holds(title, { artist, song }) {
   return who.includes(` ${normalize(artist)} `) && words(song).every((w) => t.includes(` ${w} `));
 }
 
+/** Copies looked at per song: the search puts all the copies of one album together. */
+const LOOK_AT = 300;
+
 /**
  * Candidates for each track, in the radio's order: { track, ref } for a Discogs link,
  * { track, song, groups: [{ key, title, offers }] } for a song found on records in stock.
@@ -42,7 +45,7 @@ export async function matchRadio(tracks, { maxCandidates = 3, onProgress } = {})
       if (ids.length) {
         const order = await client.rank(ids, q);
         const groups = new Map();
-        addToGroups(groups, await client.records(order.slice(0, 60)));
+        addToGroups(groups, await client.records(order.slice(0, LOOK_AT)));
         const found = [...groups.values()]
           .filter((g) => g.watchKey && g.offers.some((o) => o.available) && holds(g.offers[0].title, song))
           .slice(0, maxCandidates)
