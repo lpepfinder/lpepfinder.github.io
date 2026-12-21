@@ -17,14 +17,15 @@
   "defaultLanguage": "en",
   "repository": "https://github.com/lpepfinder/lpepfinder.github.io",
   "ads": {
-    "description": "Google AdSense, with the consent message set in AdSense (Privacy & messaging) for the EEA, UK and Switzerland. Only on pages with content: artist, shop, country, city and new arrivals pages (the `ads` prop of Base.astro) and a search with results; never on the empty home, settings, the watchlist, the status page or a 404. `enabled` turns all ads on or off; `lazy` adds the script (src/components/ads.js) on the first interaction or `delayMs` after load, so it never delays the first paint or search; `adsenseClient` is the publisher id, also written to /ads.txt. `slots`: the ids of the ad units made in AdSense (Ads, By ad unit, Display ads: the number in data-ad-slot), `list` in a list of records after `listAfter` rows, then every `listEvery` rows, at most `listMax` times, `end` at the end of a page; an empty id shows no unit there. `nearMargin`: how far from the screen a unit asks for its ad.",
+    "description": "Google AdSense, with the consent message set in AdSense (Privacy & messaging) for the EEA, UK and Switzerland. Only on pages with content: artist, shop, country, city and new arrivals pages (the `ads` prop of Base.astro) a search with results, and Me (/me/) once records of the list are in stock; never on the empty home, an empty list, settings, the status page or a 404. `enabled` turns all ads on or off; `lazy` adds the script (src/components/ads.js) on the first interaction or `delayMs` after load, so it never delays the first paint or search; `adsenseClient` is the publisher id, also written to /ads.txt. `slots`: the ids of the ad units made in AdSense (Ads, By ad unit, Display ads: the number in data-ad-slot), `list` in a list of records after `listAfter` rows, then every `listEvery` rows, at most `listMax` times, `end` at the end of a page, `detail` at the end of a record's detail; an empty id shows no unit there. `nearMargin`: how far from the screen a unit asks for its ad.",
     "enabled": true,
     "lazy": true,
     "delayMs": 4000,
     "adsenseClient": "ca-pub-7578240828852744",
     "slots": {
       "list": "4242248208",
-      "end": "4242248208"
+      "end": "4242248208",
+      "detail": "4242248208"
     },
     "listAfter": 8,
     "listEvery": 24,

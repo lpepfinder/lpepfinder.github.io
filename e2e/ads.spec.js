@@ -1,5 +1,7 @@
 import config from '../data/config.json' with { type: 'json' };
 import { test, expect, search } from './fixtures.js';
+import { wantsFromSite, discogsPage } from './wants.js';
+import en from '../data/i18n/en.json' with { type: 'json' };
 
 /** Google's script is mocked: it counts its loads and the units it is asked to fill. */
 const GOOGLE = /pagead2\.googlesyndication\.com/;
@@ -81,4 +83,41 @@ test('each page reached by client-side navigation asks for its own ad', async ({
   await expect(page.locator('vf-ad ins')).toHaveCount(1);
   expect(page.adLoads).toBe(1);
   expect(await page.evaluate(() => window.adsbygoogle.length)).toBe(2);
+});
+
+test('a record\'s detail has an ad after its shops, only once a record is shown', async ({ page }) => {
+  test.skip(!slots.detail, 'no detail unit yet');
+  await page.goto('/?q=radiohead');
+  await page.locator('vf-results ol vf-release > a').first().click();
+  const detail = page.locator('vf-detail[status="ready"]');
+  await detail.waitFor();
+  const ad = page.locator('vf-detail-pane > vf-ad');
+  await ad.scrollIntoViewIfNeeded();
+  await expect(ad.locator('ins')).toBeAttached();
+  // apart from the links that leave for a shop
+  const gap = await page.evaluate(() => {
+    const box = (s) => document.querySelector(s).getBoundingClientRect();
+    return box('vf-detail-pane > vf-ad').top - Math.max(...[...document.querySelectorAll('vf-detail vf-offer')].map((o) => o.getBoundingClientRect().bottom));
+  });
+  expect(gap).toBeGreaterThan(24);
+});
+
+test('Me: ads among the records in stock of a list, none on an empty one', async ({ page }) => {
+  test.skip(!slots.list, 'no list unit yet');
+  const count = config.ads.listAfter + 4;
+  await page.route('https://api.discogs.com/**', (route) => route.fulfill({ json: discogsPage(wantsFromSite(count)) }));
+  await page.goto('/me/');
+  await expect(page.locator('vf-ad:visible')).toHaveCount(0);
+  await page.locator('vf-source[kind="wants"] button[name="connect"]').click();
+  const start = page.locator('vf-sheet[name="discogs"] vf-watch-import');
+  await start.locator('input[name="user"]').fill('e2e-ads');
+  await start.locator('button[type="submit"]').click();
+  await expect(start).toHaveAttribute('status', 'done');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('vf-watch-page')).toHaveAttribute('status', 'done');
+  const ships = page.locator('vf-watch-filters input[name="ships"]');
+  if (await ships.isChecked()) await page.locator('vf-watch-filters label', { hasText: en.watchPage.filterShips }).click();
+  await page.locator('vf-watch-filters select[name="sort"]').selectOption('title');
+  const place = () => page.locator('vf-watch-hits section[name="rest"] ol').evaluate((ol) => [...ol.children].findIndex((li) => li.querySelector('vf-ad') && !li.hidden));
+  await expect.poll(place).toBe(config.ads.listAfter);
 });

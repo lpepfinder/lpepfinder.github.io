@@ -36,7 +36,7 @@ const shops = localPath(lang, '/shops/');
   <button type="button" name="more" kind="secondary" hidden><vf-icon name="chevron-down"></vf-icon><span>{t(lang, 'loadMore')}</span></button>
   </section>
   <Sheet lang={lang} name="release" mode="adaptive" dock="(min-width: 64rem)" labelledby="detail-title" back={t(lang, 'detail.back')} expandable>
-    <vf-detail status="empty"></vf-detail>
+    <vf-detail-pane><vf-detail status="empty"></vf-detail><Ad lang={lang} place="detail" /></vf-detail-pane>
   </Sheet>
   </vf-split>
   <vf-results-actions><button type="button" name="filters" kind="strong"><vf-icon name="filter"></vf-icon><span>{t(lang, 'results.filters')}</span></button></vf-results-actions>

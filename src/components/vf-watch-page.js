@@ -10,6 +10,8 @@ import { changesByDay, hitRow, shopRow } from './watch-views.js';
 import { WatchShopPane } from './watch-shop-pane.js';
 import { WatchRecordPane } from './watch-record-pane.js';
 import { t, tn, formatNumber } from './i18n.js';
+import { AdList } from './ad-list.js';
+import { startAds } from './ads.js';
 import { rates, currency, region, comparable, CURRENCY_EVENT } from './viewer.js';
 import { convert } from '../lib/currency.js';
 import { readFilters, saveFilters } from './watch-filters.js';
@@ -260,11 +262,15 @@ export class VfWatchPage extends HTMLElement {
     if (!more) newSection.querySelector('ol').replaceChildren(...fresh.map(row));
     newSection.hidden = !fresh.length;
     restSection.querySelector('h3').hidden = !fresh.length;
-    const from = more ? ol.children.length : 0;
+    this.rest ??= new AdList(ol);
+    if (!more) this.rest.clear();
+    const from = this.rest.count;
     const rows = rest.slice(from, Math.max(from, this.limit - fresh.length)).map((h, i) => row(h, fresh.length + from + i));
-    if (more) ol.append(...rows); else ol.replaceChildren(...rows);
+    this.rest.add(rows);
+    // records in stock: the page has content to put ads next to
+    if (this.hits.length) startAds();
     box.setAttribute('count', this.hits.length);
-    const shown = fresh.length + ol.children.length;
+    const shown = fresh.length + this.rest.count;
     const left = this.hits.length - shown;
     const button = box.querySelector('vf-watch-hits > button[name="more"]');
     button.hidden = left <= 0;

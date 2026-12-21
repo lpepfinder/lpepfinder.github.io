@@ -8,7 +8,7 @@ import './vf-release.js';
 import { ReleaseDetail } from './release-detail.js';
 import { selectKey } from './release-parts.js';
 import { startAds } from './ads.js';
-import { adsBefore } from '../lib/ad-rows.js';
+import { AdList } from './ad-list.js';
 
 /**
  * <vf-results> renders search results, grouped by release, into its server-rendered markup.
@@ -28,10 +28,7 @@ export class VfResults extends HTMLElement {
     this.note = this.querySelector('vf-note[reason="filtered"]');
     this.live = this.querySelector('output');
     this.list = this.querySelector('ol');
-    // the page has one ad row, hidden and still empty: the model of the others
-    this.adRows = [...this.list.querySelectorAll(':scope > li:has(> vf-ad)')];
-    this.adTemplate = this.adRows[0]?.cloneNode(true);
-    this.rowCount = 0;
+    this.rows = new AdList(this.list);
     this.moreButton = this.querySelector('button[name="more"]');
     this.empty = this.querySelector('vf-empty[reason="no-match"] h2');
     this.groups = new Map();
@@ -59,13 +56,13 @@ export class VfResults extends HTMLElement {
   }
 
   idle() {
-    this.clearRows();
+    this.rows.clear();
     this.live.textContent = '';
     this.status = 'idle';
   }
 
   loading() {
-    this.clearRows();
+    this.rows.clear();
     this.moreButton.hidden = true;
     this.live.textContent = t('searching');
     this.status = 'loading';
@@ -76,7 +73,7 @@ export class VfResults extends HTMLElement {
     this.total = total;
     this.shown = 0;
     this.groups = new Map();
-    this.clearRows();
+    this.rows.clear();
     this.details.reset();
     this.querySelector('vf-suggest').hidden = true;
     this.places([]);
@@ -133,34 +130,12 @@ export class VfResults extends HTMLElement {
       v.group.row.view = { group: v.group, view: v, rates: this.rates, covers: filters.covers, index };
       (v.group.row.isConnected ? touched : fresh).push(v.group.row);
     });
-    if (full) this.clearRows();
-    this.addRows(full ? ordered.map((v) => v.group.row) : fresh);
+    if (full) this.rows.clear();
+    this.rows.add(full ? ordered.map((v) => v.group.row) : fresh);
     this.filters.counts(byFormat);
     this.count(views);
     this.details.draw();
     return full ? null : (fresh[0] || touched[0])?.querySelector(':scope > a');
-  }
-
-  /** Empty the list but for the ad rows: moved or added again, their ads would reload. */
-  clearRows() {
-    for (const li of [...this.list.children]) if (!this.adRows.includes(li)) li.remove();
-    for (const li of this.adRows) li.hidden = true;
-    this.rowCount = 0;
-  }
-
-  /** Append rows around the ad rows (ad-rows.js): each stays in its place, and shows once a row follows it. */
-  addRows(rows) {
-    for (const row of rows) {
-      const ads = this.adTemplate ? adsBefore(this.rowCount) : 0;
-      while (this.adRows.length < ads) {
-        const li = this.adTemplate.cloneNode(true);
-        this.list.append(li);
-        this.adRows.push(li);
-      }
-      if (ads) this.adRows[ads - 1].hidden = false;
-      this.list.insertBefore(el('li', {}, row), this.adRows[ads] || null);
-      this.rowCount++;
-    }
   }
 
   /** "312 records · 1,204 copies at 87 shops", and how many were found in all while more can be loaded. */

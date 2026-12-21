@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import WatchImport from '../../components/WatchImport.astro';
 import RadioImport from '../../components/RadioImport.astro';
 import Sheet from '../../components/Sheet.astro';
+import Ad from '../../components/Ad.astro';
+import settings from '../../../data/config.json';
 import { t, localeParams, localPath } from '../../lib/i18n.js';
 import { pageTitle } from '../../lib/seo.js';
 
@@ -17,6 +19,8 @@ export const getStaticPaths = localeParams;
 const { lang } = Astro.props;
 const views = [['available', 'viewAvailable', 'bag'], ['now', 'viewShops', 'store'], ['changes', 'viewChanges', 'pulse'], ['all', 'viewAll', 'star']];
 const sorts = ['new', 'price', 'price-desc', 'rare', 'rating', 'title'];
+// ads only among records in stock (vf-watch-page.js), never on an empty list
+const ads = settings.ads.enabled && settings.ads.slots.list;
 ---
 <Base lang={lang} path="/me/" title={pageTitle(t(lang, 'tabMe'))} description={t(lang, 'watchPage.description')} noindex strings={['watchPage', 'radio', 'sources', 'legacy']}>
   <vf-watch-shared hidden>
@@ -82,7 +86,7 @@ const sorts = ['new', 'price', 'price-desc', 'rare', 'rating', 'title'];
           </section>
           <section name="rest">
             <h3 hidden>{t(lang, 'watchPage.restSection')}</h3>
-            <ol></ol>
+            <ol>{ads && <li hidden><Ad lang={lang} place="list" /></li>}</ol>
           </section>
           <vf-watch-showing></vf-watch-showing>
           <button type="button" name="more" kind="secondary" hidden></button>
@@ -115,6 +119,7 @@ const sorts = ['new', 'price', 'price-desc', 'rare', 'rating', 'title'];
               <li><button type="button" name="remove" kind="text">{t(lang, 'watchPage.remove')}</button></li>
             </menu>
           </vf-watch-controls>
+          <Ad lang={lang} place="detail" />
           </vf-watch-record>
         </Sheet>
       </vf-split>

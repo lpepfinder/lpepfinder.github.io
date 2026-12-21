@@ -3,3 +3,7 @@ vf-ad { display: grid; gap: var(--space-xs); margin-block: var(--space-l); paddi
 vf-ad > small { color: var(--color-muted); font-size: var(--size-xs); }
 vf-ad > ins { display: block; inline-size: 100%; block-size: var(--ad-h); overflow: hidden; text-decoration: none; }
 vf-ad[status="blocked"], vf-ad:has(> ins[data-ad-status="unfilled"]), li[hidden]:has(> vf-ad) { display: none; }
+/* in the record's detail: after the shops and the rest, far from the links that leave; only with a record shown */
+vf-detail-pane { display: block; }
+:is(vf-detail-pane, vf-watch-record) > vf-ad { margin-block: var(--space-xl); }
+vf-detail:not([status="ready"]) ~ vf-ad { display: none; }
