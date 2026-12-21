@@ -8,7 +8,7 @@ import './vf-release.js';
 import { ReleaseDetail } from './release-detail.js';
 import { selectKey } from './release-parts.js';
 import { startAds } from './ads.js';
-import config from '../../data/config.json' with { type: 'json' };
+import { adsBefore } from '../lib/ad-rows.js';
 
 /**
  * <vf-results> renders search results, grouped by release, into its server-rendered markup.
@@ -28,7 +28,10 @@ export class VfResults extends HTMLElement {
     this.note = this.querySelector('vf-note[reason="filtered"]');
     this.live = this.querySelector('output');
     this.list = this.querySelector('ol');
-    this.adRow = this.list.querySelector(':scope > li:has(> vf-ad)');
+    // the page has one ad row, hidden and still empty: the model of the others
+    this.adRows = [...this.list.querySelectorAll(':scope > li:has(> vf-ad)')];
+    this.adTemplate = this.adRows[0]?.cloneNode(true);
+    this.rowCount = 0;
     this.moreButton = this.querySelector('button[name="more"]');
     this.empty = this.querySelector('vf-empty[reason="no-match"] h2');
     this.groups = new Map();
@@ -138,21 +141,26 @@ export class VfResults extends HTMLElement {
     return full ? null : (fresh[0] || touched[0])?.querySelector(':scope > a');
   }
 
-  /** Empty the list but for the ad row: moved or added again, its ad would reload. */
+  /** Empty the list but for the ad rows: moved or added again, their ads would reload. */
   clearRows() {
-    for (const li of [...this.list.children]) if (li !== this.adRow) li.remove();
-    if (this.adRow) this.adRow.hidden = true;
+    for (const li of [...this.list.children]) if (!this.adRows.includes(li)) li.remove();
+    for (const li of this.adRows) li.hidden = true;
+    this.rowCount = 0;
   }
 
-  /** Append rows, around the ad row: it stays after config.ads.listAfter rows, and shows when more follow. */
+  /** Append rows around the ad rows (ad-rows.js): each stays in its place, and shows once a row follows it. */
   addRows(rows) {
-    const items = rows.map((row) => el('li', {}, row));
-    if (!this.adRow) { this.list.append(...items); return; }
-    const after = config.ads.listAfter;
-    const above = [...this.list.children].indexOf(this.adRow);
-    this.adRow.before(...items.splice(0, Math.max(after - above, 0)));
-    this.list.append(...items);
-    this.adRow.hidden = this.list.lastElementChild === this.adRow;
+    for (const row of rows) {
+      const ads = this.adTemplate ? adsBefore(this.rowCount) : 0;
+      while (this.adRows.length < ads) {
+        const li = this.adTemplate.cloneNode(true);
+        this.list.append(li);
+        this.adRows.push(li);
+      }
+      if (ads) this.adRows[ads - 1].hidden = false;
+      this.list.insertBefore(el('li', {}, row), this.adRows[ads] || null);
+      this.rowCount++;
+    }
   }
 
   /** "312 records · 1,204 copies at 87 shops", and how many were found in all while more can be loaded. */

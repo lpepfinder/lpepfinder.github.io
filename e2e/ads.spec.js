@@ -37,12 +37,36 @@ test('the ad row keeps its place, and its ad, through searches', async ({ page }
   await search(page, 'jazz');
   const place = () => page.locator('vf-results ol').evaluate((ol) => [...ol.children].findIndex((li) => li.querySelector('vf-ad')));
   expect(await place()).toBe(config.ads.listAfter);
-  await page.locator('vf-results vf-ad').scrollIntoViewIfNeeded();
-  await expect(page.locator('vf-results vf-ad ins')).toHaveCount(1);
-  await page.locator('vf-results ins').evaluate((ins) => { window.__ins = ins; });
+  await page.locator('vf-results vf-ad').first().scrollIntoViewIfNeeded();
+  await expect(page.locator('vf-results li:first-child ~ li vf-ad ins').first()).toBeAttached();
+  await page.locator('vf-results ins').first().evaluate((ins) => { window.__ins = ins; });
   await search(page, 'blue');
   expect(await place()).toBe(config.ads.listAfter);
-  expect(await page.locator('vf-results ins').evaluate((ins) => ins === window.__ins)).toBe(true);
+  expect(await page.locator('vf-results ins').first().evaluate((ins) => ins === window.__ins)).toBe(true);
+});
+
+test('more ads as more records load, at a regular distance; a new search starts over', async ({ page }) => {
+  test.skip(!slots.list, 'no list unit yet');
+  await page.goto('/');
+  await search(page, 'jazz');
+  await expect(page.locator('vf-search')).toHaveAttribute('status', 'done');
+  const { listAfter, listEvery, listMax } = config.ads;
+  const state = () => page.locator('vf-results ol').evaluate((ol) => {
+    let rows = 0;
+    const at = [];
+    for (const li of ol.children) if (li.querySelector('vf-ad')) { if (!li.hidden) at.push(rows); } else rows++;
+    return { rows, at };
+  });
+  const expected = (rows) => Array.from({ length: listMax }, (_, k) => listAfter + k * listEvery).filter((n) => n < rows);
+  const first = await state();
+  expect(first.at).toEqual(expected(first.rows));
+  await page.locator('vf-results button[name="more"]').click();
+  await expect.poll(async () => (await state()).rows).toBeGreaterThan(first.rows);
+  await expect.poll(async () => { const s = await state(); return s.at.length === expected(s.rows).length; }).toBe(true);
+  const second = await state();
+  expect(second.at).toEqual(expected(second.rows));
+  await search(page, 'kraftwerk autobahn');
+  await expect.poll(async () => { const s = await state(); return JSON.stringify(s.at) === JSON.stringify(expected(s.rows)); }).toBe(true);
 });
 
 test('each page reached by client-side navigation asks for its own ad', async ({ page }) => {

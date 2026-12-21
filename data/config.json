@@ -17,7 +17,7 @@
   "defaultLanguage": "en",
   "repository": "https://github.com/lpepfinder/lpepfinder.github.io",
   "ads": {
-    "description": "Google AdSense, with the consent message set in AdSense (Privacy & messaging) for the EEA, UK and Switzerland. Only on pages with content: artist, shop, country, city and new arrivals pages (the `ads` prop of Base.astro) and a search with results; never on the empty home, settings, the watchlist, the status page or a 404. `enabled` turns all ads on or off; `lazy` adds the script (src/components/ads.js) on the first interaction or `delayMs` after load, so it never delays the first paint or search; `adsenseClient` is the publisher id, also written to /ads.txt. `slots`: the ids of the ad units made in AdSense (Ads, By ad unit, Display ads: the number in data-ad-slot), `list` in a list of records after `listAfter` rows, `end` at the end of a page; an empty id shows no unit there. `nearMargin`: how far from the screen a unit asks for its ad.",
+    "description": "Google AdSense, with the consent message set in AdSense (Privacy & messaging) for the EEA, UK and Switzerland. Only on pages with content: artist, shop, country, city and new arrivals pages (the `ads` prop of Base.astro) and a search with results; never on the empty home, settings, the watchlist, the status page or a 404. `enabled` turns all ads on or off; `lazy` adds the script (src/components/ads.js) on the first interaction or `delayMs` after load, so it never delays the first paint or search; `adsenseClient` is the publisher id, also written to /ads.txt. `slots`: the ids of the ad units made in AdSense (Ads, By ad unit, Display ads: the number in data-ad-slot), `list` in a list of records after `listAfter` rows, then every `listEvery` rows, at most `listMax` times, `end` at the end of a page; an empty id shows no unit there. `nearMargin`: how far from the screen a unit asks for its ad.",
     "enabled": true,
     "lazy": true,
     "delayMs": 4000,
@@ -27,6 +27,8 @@
       "end": "4242248208"
     },
     "listAfter": 8,
+    "listEvery": 24,
+    "listMax": 5,
     "nearMargin": "300px"
   },
   "analytics": {

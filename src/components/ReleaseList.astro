@@ -6,6 +6,7 @@ import { releaseGroups, clientRecord } from '../lib/release-groups.js';
 import Sheet from './Sheet.astro';
 import Ad from './Ad.astro';
 import config from '../../data/config.json';
+import { adAt } from '../lib/ad-rows.js';
 
 /**
  * Records of a static page grouped by release, as the search shows them: compact <vf-release> rows
@@ -18,9 +19,8 @@ import config from '../../data/config.json';
 const { lang, records, shopsById, labelledby, checked, src: json } = Astro.props;
 const all = records.map((r) => clientRecord(r, shopsById));
 const groups = releaseGroups(all);
-const { enabled, slots, listAfter } = config.ads;
-// an ad unit among the rows, only when more rows follow it
-const adAt = enabled && slots.list && groups.length > listAfter ? listAfter : -1;
+// ad units among the rows, each only when more rows follow it
+const ads = config.ads.enabled && config.ads.slots.list;
 const formats = (g) => g.formats.map((f) => t(lang, `formats.${f}`)).join(' / ');
 ---
 <vf-release-list covers="on" checked={checked} src={json}>
@@ -32,7 +32,7 @@ const formats = (g) => g.formats.map((f) => t(lang, `formats.${f}`)).join(' / ')
           const src = thumb(g.offers.find((o) => o.image)?.image, { safe: true });
           const main = price(lang, g.cheapest.price, g.cheapest.currency);
           return (<>
-            {i === adAt && <li><Ad lang={lang} place="list" /></li>}
+            {ads && adAt(i) && <li><Ad lang={lang} place="list" /></li>}
             <li><vf-release release={g.key} stock={g.inStock ? 'in' : 'out'} offers={g.offers.length} local="false">
               <a href={`?r=${g.key}`}>
                 {src
