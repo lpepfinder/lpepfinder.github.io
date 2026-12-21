@@ -1,5 +1,4 @@
-/* <vf-artist-profile>: who the artist is (open data), a compact header above their records, so the records stay
-   close: a small photo beside the facts and genres, the Wikipedia lead (the rest under "Read more"), links, credits. */
+/* <vf-artist-profile>: who the artist is (open data), below their records: a small photo beside the facts and genres, the Wikipedia lead (the rest under "Read more"), links, credits. */
 vf-artist-profile { display: grid; gap: var(--space-sm); max-inline-size: var(--profile-max); }
 vf-artist-profile > *, vf-artist-profile p { margin: 0; min-inline-size: 0; }
 vf-artist-head { display: flex; align-items: center; gap: var(--space-sm); }

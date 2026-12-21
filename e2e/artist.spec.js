@@ -23,3 +23,11 @@ test('artist page: a record opens its detail, read from the artist JSON; a ?r= l
   await page.goto(`/artist/${artist.slug}/?r=${key}`);
   await expect(page.locator(`vf-detail[status="ready"][release="${key}"]`)).toBeVisible();
 });
+
+test('artist page: the records come before who the artist is', async ({ page }) => {
+  await page.goto(`/artist/${artist.slug}/`);
+  const top = (selector) => page.locator(selector).first().evaluate((n) => n.getBoundingClientRect().top + scrollY);
+  const row = await top('vf-release-list vf-release');
+  expect(row).toBeLessThan(page.viewportSize().height);
+  if (await page.locator('vf-artist-profile').count()) expect(row).toBeLessThan(await top('vf-artist-profile'));
+});

@@ -48,8 +48,8 @@ export class VfRelease extends HTMLElement {
     }
     const key = selectKey(group);
     // in the collector's collection (Discogs "haves", owned.js)
-    const owned = !!group.watchKey && ownedKeys().has(group.watchKey);
-    const { artist, title } = splitTitle(group.offers[0].title);
+    const owned = [...(group.keys?.keys() || [group.watchKey])].some((k) => ownedKeys().has(k));
+    const { artist, title } = splitTitle(group.title || group.offers[0].title);
     const image = covers ? v.offers.find((o) => o.image)?.image : undefined;
     this.link.href = hrefFor(key);
     this.link.replaceChildren(...[

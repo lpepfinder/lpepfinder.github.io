@@ -7,6 +7,8 @@ import config from '../../data/config.json' with { type: 'json' };
 
 /** Slices one page may load at most, so a query of one record in thousands of copies stays bounded. */
 const MAX_SLICES = 10;
+/** The first slice is one `per-page`, to show something at once; the next ones this many: an album can have 200 copies. */
+const NEXT_SLICE = 5;
 /** Country names in English too, so "germany" finds Germany on every language's page. */
 const english = new Intl.DisplayNames(['en'], { type: 'region' });
 
@@ -117,7 +119,7 @@ export class VfSearch extends HTMLElement {
     const run = this.runs;
     let first = null;
     for (let i = 0; i < MAX_SLICES && this.shown < this.ids.length && run === this.runs; i++) {
-      const slice = this.ids.slice(this.shown, this.shown + this.per);
+      const slice = this.ids.slice(this.shown, this.shown + this.per * (this.shown ? NEXT_SLICE : 1));
       this.shown += slice.length;
       // append every slice: `first ??= await append()` would skip it once there is a first row
       const row = await this.results.append(await this.client.records(slice), this.shown);

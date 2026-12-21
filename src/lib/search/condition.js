@@ -1,3 +1,4 @@
+import { UNKNOWN } from '../comparable.js';
 import facets from '../../../data/facets.json' with { type: 'json' };
 
 /** Grades best first, as listed in data/facets.json, with Mint before Near mint. */
@@ -17,6 +18,9 @@ export function conditionRange(offers) {
 
 /** Lowest and highest of the values (comparable prices), with the offers they belong to. */
 export function priceRange(offers, value) {
-  const priced = offers.filter((o) => o.price != null).sort((a, b) => value(a) - value(b));
+  const all = offers.filter((o) => o.price != null).sort((a, b) => value(a) - value(b));
+  // prices in a currency without a known rate can't be the lowest or the highest, unless there is nothing else
+  const known = all.filter((o) => value(o) < UNKNOWN);
+  const priced = known.length ? known : all;
   return { low: priced[0] || null, high: priced.at(-1) || null };
 }

@@ -57,9 +57,12 @@ export class ReleaseDetail {
   /** Remember the row's group under its ?r= key. */
   add(key, group) { this.byKey.set(key, group); }
 
+  /** The group a ?r= key opens: its own, or the one whose copies include that release (older links, other spellings). */
+  find(key) { return this.byKey.get(key) || [...this.byKey.values()].find((g) => g.keys?.has(key)); }
+
   /** Show a release: draw it, mark its row, open the sheet. False when it isn't loaded. */
   show(key) {
-    const group = this.byKey.get(key);
+    const group = this.find(key);
     if (!group) return false;
     this.current = group;
     this.draw();
@@ -107,7 +110,7 @@ export class ReleaseDetail {
   async restore(more, hasMore) {
     const key = selected();
     if (!key) return;
-    for (let i = 0; i < LOOK_AHEAD && !this.byKey.has(key) && hasMore(); i++) await more();
+    for (let i = 0; i < LOOK_AHEAD && !this.find(key) && hasMore(); i++) await more();
     if (this.show(key)) return;
     forget();
     this.results.live.textContent = t('detail.missing');

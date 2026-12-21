@@ -1,4 +1,5 @@
 import { releaseKey } from './release-key.js';
+import { splitTitle } from './title.js';
 import { detectFormat } from './format.js';
 
 /**
@@ -7,22 +8,41 @@ import { detectFormat } from './format.js';
  * in, which is the rank order (diversified by shop) of the client.
  */
 
-/** Add loaded records to `groups` (Map key → { key, watchKey, offers }); returns the new groups and the ones that grew. */
-export function addToGroups(groups, records) {
+/**
+ * Add loaded records to `groups` (Map key → { key, watchKey, keys, offers }); returns the new groups and the ones that grew.
+ * by: the key that makes a group, the release key, or albumKey (edition.js) where rows are shown to people.
+ * Watchlists only know release keys: `keys` has all those of the group, watchKey is the most common one among the
+ * records it was made from, and stays (rows, links and the ☆ are known by it).
+ */
+export function addToGroups(groups, records, { by = releaseKey } = {}) {
   const added = [];
   const grown = new Set();
   for (const r of records) {
     const watchKey = releaseKey(r.title);
-    const key = watchKey || `url:${r.url}`;
+    const key = by(r.title) || watchKey || `url:${r.url}`;
     let g = groups.get(key);
     if (!g) {
-      g = { key, watchKey, offers: [] };
+      g = { key, watchKey, keys: new Map(), offers: [] };
       groups.set(key, g);
       added.push(g);
     } else if (!added.includes(g)) grown.add(g);
+    if (watchKey) g.keys.set(watchKey, (g.keys.get(watchKey) || 0) + 1);
     g.offers.push({ ...r, ...detectFormat(r.title) });
   }
+  for (const g of added) for (const [k, n] of g.keys) if (n > (g.keys.get(g.watchKey) || 0)) g.watchKey = k;
+  for (const g of added) g.title = plainTitle(g);
   return { added, grown: [...grown] };
+}
+
+/** The title a row shows: the shortest among those with the artist name most copies start with, else the first copy's. */
+function plainTitle(g) {
+  const byArtist = new Map();
+  for (const { title } of g.offers) {
+    const artist = splitTitle(title).artist.toLowerCase();
+    if (artist) byArtist.set(artist, [...(byArtist.get(artist) || []), title]);
+  }
+  const titles = [...byArtist.values()].sort((a, b) => b.length - a.length)[0];
+  return titles ? titles.reduce((a, b) => (b.length < a.length ? b : a)) : g.offers[0].title;
 }
 
 /**

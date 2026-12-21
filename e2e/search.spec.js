@@ -68,3 +68,11 @@ test('a page of results holds a page of releases, and Show more adds another: no
   await page.locator('vf-results button[name="more"]').click();
   await expect.poll(() => rows.count()).toBeGreaterThanOrEqual(before + per);
 });
+
+test('an artist search shows different albums, one row each', async ({ page }) => {
+  await page.goto('/');
+  await search(page, 'radiohead');
+  await expect(page.locator('vf-search')).toHaveAttribute('status', 'done');
+  const titles = (await page.locator('vf-results ol vf-release vf-title').allInnerTexts()).slice(0, 8).join('\n').toLowerCase();
+  for (const album of ['ok computer', 'in rainbows', 'kid a']) expect(titles.split(album).length, album).toBe(2);
+});

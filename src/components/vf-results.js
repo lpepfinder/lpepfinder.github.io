@@ -1,5 +1,6 @@
 import { t, tn, formatNumber, countryName, lang, localPath } from './i18n.js';
 import { addToGroups, groupView, orderGroups, totals } from '../lib/search/group.js';
+import { albumKey } from '../lib/search/edition.js';
 import { region, rates, comparable, currency, CURRENCY_EVENT } from './viewer.js';
 import { el, attrs, listen, unlisten } from './dom.js';
 import './vf-filters.js';
@@ -90,7 +91,7 @@ export class VfResults extends HTMLElement {
     startAds(); // there are results: the page has content to put ads next to
     this.rates = await rates();
     this.shown = shown;
-    const { added, grown } = addToGroups(this.groups, records);
+    const { added, grown } = addToGroups(this.groups, records, { by: albumKey });
     const first = this.render(false, new Set([...added, ...grown]));
     this.moreButton.hidden = shown >= this.total;
     this.live.textContent = t('showingOf', { shown: formatNumber(shown), total: formatNumber(this.total) });

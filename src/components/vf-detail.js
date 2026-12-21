@@ -48,7 +48,7 @@ export class VfDetail extends HTMLElement {
 
   render() {
     const { group, view: v, rates, value, checked } = this.data;
-    const { artist, title } = splitTitle(group.offers[0].title);
+    const { artist, title } = splitTitle(group.title || group.offers[0].title);
     const inStock = v.offers.filter((o) => o.available);
     const sold = v.offers.filter((o) => !o.available);
     const range = priceRange(inStock.length ? inStock : v.offers, value);

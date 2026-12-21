@@ -1,12 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { addToGroups } from './search/group.js';
+import { albumKey } from './search/edition.js';
 import { selectKey } from './search/select-key.js';
-import { convert } from './currency.js';
+import { comparable } from './comparable.js';
 
 /**
  * Build-time release groups for static pages (artist pages): the same grouping as the search
- * (one release key, every copy across shops), from catalog records. Groups come cheapest first.
+ * (one album key, every copy across shops), from catalog records. Groups come cheapest first.
  */
 let rates;
 const euroRates = () => (rates ??= (() => {
@@ -22,13 +23,13 @@ export const clientRecord = (r, shopsById) => {
   };
 };
 
-/** Comparable value of a copy: euro cents when a rate is known, else its own cents. */
-export const value = (o) => (o.price == null ? Infinity : convert(o.price, o.currency, 'EUR', euroRates()) ?? o.price);
+/** Comparable value of a copy (comparable.js). */
+export const value = (o) => comparable(o.price, o.currency, euroRates());
 
 /** [{ key, group, cheapest, shops, formats }] of the records, cheapest release first. */
 export function releaseGroups(records) {
   const groups = new Map();
-  addToGroups(groups, records);
+  addToGroups(groups, records, { by: albumKey });
   return [...groups.values()].map((group) => {
     const offers = [...group.offers].sort((a, b) => value(a) - value(b));
     return {

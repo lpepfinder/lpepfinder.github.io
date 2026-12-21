@@ -10,7 +10,7 @@ import { catalog } from '../../lib/catalog.js';
 import config from '../../../data/config.json' with { type: 'json' };
 import { pageTitle, truncate, breadcrumbLd } from '../../lib/seo.js';
 
-/** Records by one artist in stock across shops, cheapest first: the comparison is the page's value. */
+/** Records by one artist in stock across shops, cheapest first: the comparison is the page's value, so it comes first, who the artist is after it. */
 export function getStaticPaths() {
   return catalog().artists.map((artist) => ({ params: { slug: artist.slug }, props: { artist } }));
 }
@@ -55,9 +55,9 @@ const ld = [{
 <Base ads lang={lang} title={pageTitle(title)} description={t(lang, cheapest ? 'artistDescription' : 'artistDescriptionNoPrice', vars)} ld={ld} data={`/artist/${artist.slug}.json`}>
   <Breadcrumbs lang={lang} items={crumbs} />
   <h1 id="artist-title">{t(lang, 'artistTitle', vars)}</h1>
-  <ArtistProfile lang={lang} profile={profile} />
   <p>{t(lang, 'artistIntro', vars)}</p>
-  <p><a href={`/?q=${encodeURIComponent(artist.name)}`} kind="secondary"><vf-icon name="search"></vf-icon>{t(lang, 'artistSearchAll', vars)}</a></p>
   <ReleaseList lang={lang} records={artist.records} shopsById={c.shopsById} labelledby="artist-title" checked={c.builtAt} src={`/artist/${artist.slug}.json`} />
+  <p><a href={`/?q=${encodeURIComponent(artist.name)}`} kind="secondary"><vf-icon name="search"></vf-icon>{t(lang, 'artistSearchAll', vars)}</a></p>
+  <ArtistProfile lang={lang} profile={profile} />
   <Ad lang={lang} place="end" />
 </Base>

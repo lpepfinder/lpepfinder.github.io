@@ -41,8 +41,7 @@ export function toViewer(cents, from, rateTable) {
   return to && from && to !== from ? convert(cents, from, to, rateTable) : null;
 }
 
-/** Value to compare prices across currencies: euro cents when a rate is known, else the raw cents. */
-export const comparable = (cents, from, rateTable) => (cents == null ? Infinity : convert(cents, from, 'EUR', rateTable) ?? cents);
+export { comparable } from '../lib/comparable.js';
 
 const COVERS = 'vf.covers';
 export function coversOn() {

@@ -28,7 +28,7 @@ const formats = (g) => g.formats.map((f) => t(lang, `formats.${f}`)).join(' / ')
     <section aria-labelledby={labelledby}>
       <ol aria-labelledby={labelledby}>
         {groups.map((g, i) => {
-          const { artist, title } = splitTitle(g.cheapest.title);
+          const { artist, title } = splitTitle(g.group.title);
           const src = thumb(g.offers.find((o) => o.image)?.image, { safe: true });
           const main = price(lang, g.cheapest.price, g.cheapest.currency);
           return (<>

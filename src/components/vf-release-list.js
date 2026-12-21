@@ -1,5 +1,6 @@
 import { t } from './i18n.js';
 import { addToGroups, groupView } from '../lib/search/group.js';
+import { albumKey } from '../lib/search/edition.js';
 import { selectKey } from '../lib/search/select-key.js';
 import { region, rates, comparable, CURRENCY_EVENT } from './viewer.js';
 import { ReleaseDetail } from './release-detail.js';
@@ -34,7 +35,7 @@ export class VfReleaseList extends HTMLElement {
     this.groups = new Map();
     // without its JSON the rows stay as built, linking to the search
     if (!records) return;
-    addToGroups(this.groups, records.records.map(fromApi));
+    addToGroups(this.groups, records.records.map(fromApi), { by: albumKey });
     for (const group of this.groups.values()) {
       const key = selectKey(group);
       group.row = this.list.querySelector(`vf-release[release="${key}"]`);

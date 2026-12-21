@@ -1,5 +1,6 @@
 import { tokenize, normalize, shardKey, shardFile } from './tokenize.js';
-import { pickWindow, diversify } from './rank.js';
+import { pickWindow, rankAlbums } from './rank.js';
+import { albumKey } from './edition.js';
 import { closest } from './suggest.js';
 import { findPlaces } from './places.js';
 import { decodeShard, postingIds, decodeChunk, isGzip } from './codec.js';
@@ -63,7 +64,7 @@ export class SearchClient {
 
   /**
    * Rank order for matched ids: the densest chunks (an artist's records are
-   * neighbours) are loaded and diversified by shop; the rest follow in id order.
+   * neighbours) are loaded and ordered album by album (rank.js); the rest follow in id order.
    * Sold-out records (ids from meta.soldOutFrom on) always come last.
    */
   async rank(ids, query, per = 30) {
@@ -73,7 +74,7 @@ export class SearchClient {
     const window = pickWindow(inStock.length ? inStock : ids, this.meta.docsPerChunk, { min: per });
     const rows = await this.rows(window);
     const docs = window.map((id, i) => rows[i] && { id, shop: rows[i][0], title: rows[i][1], soldOut: isOut(id) }).filter(Boolean);
-    const top = diversify(docs, normalize(query), normalize);
+    const top = rankAlbums(docs, normalize(query), normalize, albumKey);
     const seen = new Set(top);
     const order = [...top, ...ids.filter((id) => !seen.has(id))];
     return [...order.filter((id) => !isOut(id)), ...order.filter(isOut)];
