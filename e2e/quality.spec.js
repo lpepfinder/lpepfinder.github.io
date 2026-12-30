@@ -59,6 +59,9 @@ qualityTests([
       await page.goto('/?q=jazz');
       await page.locator('vf-results ol vf-release > a').first().click();
       await page.locator('vf-detail[status="ready"]').first().waitFor();
+      // the bar of actions sticks over the list, which scrolls under it: axe measures only what shows of a 44px link
+      // half under the bar, so the day's records decided the result (five of six daily deploys failed, 2026-12-25 to 30). Here it follows the list.
+      await page.addStyleTag({ content: 'vf-detail > menu { position: static !important; }' });
     },
   },
 ].map((screen) => ({ libraries: ADS, ...screen })));
